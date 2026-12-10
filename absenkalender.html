@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi &amp; Kalender HR - LEAP Surabaya</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- OverlayScrollbars -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+
+    <!-- AdminLTE 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+
+    <style>
+        :root {
+            --lte-sidebar-width: 275px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* =========================================================
+           CUSTOM SIDEBAR STYLING (Konsisten dengan modul HRD lainnya)
+           ========================================================= */
+        .app-sidebar {
+            background-color: #343a40 !important;
+            border-right: none;
+            width: var(--lte-sidebar-width);
+        }
+
+        .app-sidebar .sidebar-brand {
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 1.25rem;
+        }
+
+        .app-sidebar .brand-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .app-sidebar .brand-text {
+            color: #ffffff;
+            font-size: 1.22rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-menu {
+            padding: 0.4rem 0.85rem 1.25rem;
+        }
+
+        .sidebar-menu .nav-header {
+            font-size: 0.71rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            padding: 0.95rem 0.75rem 0.35rem;
+            margin-top: 0.1rem;
+        }
+
+        .sidebar-menu .nav-header:first-child {
+            padding-top: 0.55rem;
+        }
+
+        .sidebar-menu .nav-item {
+            margin-bottom: 0.2rem;
+        }
+
+        .sidebar-menu .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.56rem 0.85rem;
+            border-radius: 10px;
+            color: #d1d5db;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link .nav-icon {
+            font-size: 1.08rem;
+            width: 1.25rem;
+            text-align: center;
+            color: #9ca3af;
+            flex-shrink: 0;
+            transition: color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link p {
+            margin: 0;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: unset;
+        }
+
+        .sidebar-menu .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link:hover .nav-icon {
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link.active {
+            background-color: #3f5bd8 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(63, 91, 216, 0.35);
+        }
+
+        .sidebar-menu .nav-link.active .nav-icon {
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           TOP NAVBAR STYLING
+           ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            height: 62px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #0b66e4;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =========================================================
+           STAT CARDS & CONTENT CONTAINERS
+           ========================================================= */
+        .stat-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 14px;
+            padding: 1.15rem 1.25rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .dash-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Main Module Tabs */
+        .module-tabs {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 1.25rem;
+            gap: 0.5rem;
+        }
+
+        .module-tabs .nav-link {
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 1rem 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            white-space: nowrap;
+        }
+
+        .module-tabs .nav-link:hover {
+            color: #0f172a;
+        }
+
+        .module-tabs .nav-link.active {
+            color: #0b66e4;
+            border-bottom-color: #0b66e4;
+            background: transparent;
+        }
+
+        /* Table Styling */
+        .hr-table th {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.85rem 1rem;
+            white-space: nowrap;
+        }
+
+        .hr-table td {
+            padding: 0.95rem 1rem;
+            vertical-align: middle;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .hr-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .hr-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Badges & Chips */
+        .badge-entity-mim {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .badge-entity-mum {
+            background-color: #ccfbf1;
+            color: #115e59;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .badge-entity-all {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .status-pill {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.72rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-revision {
+            background-color: #e0f2fe;
+            color: #075985;
+        }
+
+        /* Decision Option Cards in Modal C-05 */
+        .decision-option {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            height: 100%;
+        }
+
+        .decision-option:hover {
+            border-color: #94a3b8;
+            background-color: #f8fafc;
+        }
+
+        .decision-option.selected-approve {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+        }
+
+        .decision-option.selected-revision {
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+        }
+
+        /* Info Box in Modal */
+        .detail-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+            height: 100%;
+        }
+
+        .detail-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+        }
+
+        /* =========================================================
+           KALENDER HR GRID STYLING
+           ========================================================= */
+        .hr-calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            border-top: 1px solid #e2e8f0;
+            border-left: 1px solid #e2e8f0;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .hr-cal-day-header {
+            background-color: #f8fafc;
+            color: #475569;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 0.65rem 0.25rem;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .hr-cal-cell {
+            min-height: 94px;
+            background-color: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.45rem;
+            cursor: pointer;
+            transition: background-color 0.14s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.28rem;
+        }
+
+        .hr-cal-cell:hover {
+            background-color: #f8fafc;
+        }
+
+        .hr-cal-cell.is-weekend {
+            background-color: #fafafa;
+        }
+
+        .hr-cal-cell.is-muted {
+            background-color: #f8fafc;
+            color: #94a3b8;
+            cursor: default;
+        }
+
+        .hr-cal-cell.is-selected {
+            background-color: #eff6ff;
+            box-shadow: inset 0 0 0 2px #3b82f6;
+        }
+
+        .cal-date-num {
+            font-size: 0.82rem;
+            font-weight: 600;
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .cal-date-today {
+            background-color: #0b66e4;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .cal-event-tag {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.18rem 0.42rem;
+            border-radius: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block;
+        }
+
+        .cal-tag-holiday {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .cal-tag-onboarding {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .cal-tag-contract {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .cal-tag-agenda {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        @media (max-width: 767.98px) {
+            .hr-cal-cell {
+                min-height: 66px;
+                padding: 0.3rem;
+            }
+            .cal-event-tag {
+                font-size: 0.62rem;
+                padding: 0.12rem 0.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+
+    <div class="app-wrapper">
+
+        <!-- =========================================================
+             TOP NAVBAR
+             ========================================================= -->
+        <nav class="app-header navbar navbar-expand bg-body">
+            <div class="container-fluid px-3">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                            <i class="bi bi-list fs-5"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Navbar: Entity Switcher & Profile -->
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-building text-secondary"></i>
+                            <span id="currentRoleLabel">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
+                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
+                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
+                            <span class="avatar-circle">KH</span>
+                            <span class="fw-medium d-none d-sm-inline">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                            <li><a class="dropdown-item" href="profil.html"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="absen.html"><i class="bi bi-clock-history me-2"></i>Absensi Pribadi</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+             SIDEBAR KADIV HRD
+             ========================================================= -->
+        <aside class="app-sidebar shadow" data-bs-theme="dark">
+            <div class="sidebar-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-text">Leap Surabaya</span>
+                </a>
+            </div>
+
+            <div class="sidebar-wrapper">
+                <nav class="mt-1">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+
+                        <!-- KELOMPOK 1: HR MANAGEMENT -->
+                        <li class="nav-header">HR MANAGEMENT</li>
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="nav-icon bi bi-grid-1x2"></i>
+                                <p>Dashboard HRD</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 2: MANAJEMEN SDM -->
+                        <li class="nav-header">MANAJEMEN SDM</li>
+                        <li class="nav-item">
+                            <a href="budgetposisi.html" class="nav-link">
+                                <i class="nav-icon bi bi-clipboard-check"></i>
+                                <p>Approval Budget &amp; Posisi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="seleksipelamar.html" class="nav-link">
+                                <i class="nav-icon bi bi-person-plus"></i>
+                                <p>Seleksi Pelamar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="probation.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>Probation &amp; Kontrak</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 3: OPERASIONAL HR -->
+                        <li class="nav-header">OPERASIONAL HR</li>
+                        <li class="nav-item">
+                            <a href="absenkalender.html" class="nav-link active">
+                                <i class="nav-icon bi bi-clock"></i>
+                                <p>Absensi &amp; Kalender HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="perizinan.html" class="nav-link">
+                                <i class="nav-icon bi bi-calendar-check"></i>
+                                <p>Perizinan &amp; Lembur</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="kpi.html" class="nav-link">
+                                <i class="nav-icon bi bi-graph-up-arrow"></i>
+                                <p>KPI &amp; Kinerja</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sp.html" class="nav-link">
+                                <i class="nav-icon bi bi-exclamation-circle"></i>
+                                <p>Surat Peringatan</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 4: TALENTA & KEBIJAKAN -->
+                        <li class="nav-header">TALENTA &amp; KEBIJAKAN</li>
+                        <li class="nav-item">
+                            <a href="talentpool.html" class="nav-link">
+                                <i class="nav-icon bi bi-award"></i>
+                                <p>Pelatihan &amp; Talent Pool</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="resign.html" class="nav-link">
+                                <i class="nav-icon bi bi-box-arrow-right"></i>
+                                <p>Resign &amp; Offboarding</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pengumuman.html" class="nav-link">
+                                <i class="nav-icon bi bi-megaphone"></i>
+                                <p>Pengumuman &amp; SOP</p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN CONTENT
+             ========================================================= -->
+        <main class="app-main">
+
+            <!-- Content Header -->
+            <div class="app-content-header pt-3 pb-2">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div>
+                            <h2 class="fw-bold mb-1" style="font-size: 1.6rem; color: #0f172a;">Absensi &amp; Kalender HR</h2>
+                            <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                                Approval setup master jam kerja, rekap tabungan jam &amp; kalender libur dari Staf HRD (C-05), serta monitoring kehadiran dan deteksi lokasi
+                            </p>
+                        </div>
+
+                        <div class="d-flex flex-column align-items-end gap-2">
+                            <nav aria-label="breadcrumb">
+                                <ol class="breadcrumb mb-0" style="font-size: 0.84rem;">
+                                    <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                                    <li class="breadcrumb-item text-secondary">Operasional HR</li>
+                                    <li class="breadcrumb-item active" aria-current="page">Absensi &amp; Kalender HR</li>
+                                </ol>
+                            </nav>
+
+                            <button type="button" class="btn btn-outline-secondary rounded-3 px-3 py-2 fw-semibold bg-white shadow-sm"
+                                onclick="showToast('Rekap absensi, lokasi & tabungan jam Desember 2026 siap diunduh (XLSX).', 'info')">
+                                <i class="bi bi-download me-1"></i> Export Rekap Live
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Body -->
+            <div class="app-content pb-4">
+                <div class="container-fluid px-3 px-lg-4">
+
+                    <!-- ROW 1: 4 RINGKASAN KPI -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Approval Setup Staf HRD</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countPendingSetup">3</div>
+                                    <div class="text-warning small fw-medium mt-1">
+                                        <i class="bi bi-patch-check me-1"></i>Alur C-05 menunggu ACC
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #fef3c7; color: #b45309;">
+                                    <i class="bi bi-clipboard2-check"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Kehadiran Hari Ini</div>
+                                    <div class="fs-3 fw-bold text-dark">121 <span class="fs-6 fw-normal text-secondary">/ 128</span></div>
+                                    <div class="text-success small fw-medium mt-1">
+                                        <i class="bi bi-check-circle me-1"></i>114 tepat waktu &middot; 7 terlambat
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #dbeafe; color: #1d4ed8;">
+                                    <i class="bi bi-person-check-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Menunggu Konfirmasi Staf HRD</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countUnconfirmedAtt">2</div>
+                                    <div class="text-danger small fw-medium mt-1">
+                                        <i class="bi bi-geo-alt me-1"></i>Fill in the blank &amp; lokasi [I]
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #fee2e2; color: #b91c1c;">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Libur &amp; Cuti Bersama Live</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countLiveHolidays">2</div>
+                                    <div class="text-primary small fw-medium mt-1">
+                                        <i class="bi bi-broadcast me-1"></i>Aktif di kalender karyawan
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #dcfce7; color: #15803d;">
+                                    <i class="bi bi-calendar3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2: TABBED WORKSPACE CARD -->
+                    <div class="dash-card">
+                        <!-- Navigation Tabs -->
+                        <ul class="nav module-tabs flex-nowrap overflow-auto" id="absensiKalenderTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="tab-approval-setup-btn" data-bs-toggle="tab"
+                                    data-bs-target="#tab-approval-setup" type="button" role="tab">
+                                    <i class="bi bi-patch-check"></i>
+                                    <span>Approval Setup &amp; Master (C-05)</span>
+                                    <span class="badge rounded-pill bg-warning text-dark" id="badgeSetupTab">3</span>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="tab-live-data-btn" data-bs-toggle="tab"
+                                    data-bs-target="#tab-live-data" type="button" role="tab">
+                                    <i class="bi bi-calendar-week"></i>
+                                    <span>Kalender Libur &amp; Tabungan Jam Live</span>
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content">
+
+                            <!-- =================================================
+                                 TAB 1: APPROVAL SETUP & MASTER (C-05 - [A])
+                                 ================================================= -->
+                            <div class="tab-pane fade show active" id="tab-approval-setup" role="tabpanel">
+                                <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-12 col-md-4">
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text bg-white border-end-0 text-secondary">
+                                                    <i class="bi bi-search"></i>
+                                                </span>
+                                                <input type="text" id="setupSearchInput" class="form-control border-start-0 ps-0"
+                                                    placeholder="Cari judul pengajuan atau nomor..." oninput="renderSetupTable()">
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <select id="setupCategoryFilter" class="form-select form-select-sm rounded-3" onchange="renderSetupTable()">
+                                                <option value="ALL">Kategori: Semua Hasil Kerja Staf</option>
+                                                <option value="master_jam">Master Jam Kerja &amp; Lokasi</option>
+                                                <option value="tabungan_jam">Rekap Tabungan &amp; Utang Jam</option>
+                                                <option value="kalender_libur">Kalender Libur &amp; Cuti Bersama</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <select id="setupStatusFilter" class="form-select form-select-sm rounded-3" onchange="renderSetupTable()">
+                                                <option value="ALL">Status: Semua Status</option>
+                                                <option value="pending">Menunggu Approval [A]</option>
+                                                <option value="revision">Revisi Staf HRD [R]</option>
+                                                <option value="approved">Disetujui · Aktif Live</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-12 col-md-2 text-md-end">
+                                            <span class="text-secondary small" id="setupCountInfo">Menampilkan 4 pengajuan</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table hr-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Pengajuan Setup &amp; Kategori</th>
+                                                <th>Entitas &amp; Periode Berlaku</th>
+                                                <th>Diajukan Oleh [R]</th>
+                                                <th>Status &amp; Output Sistem</th>
+                                                <th class="text-end">Tindakan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="setupApprovalTableBody">
+                                            <!-- Diisi via JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- =================================================
+                                 TAB 2: KALENDER LIBUR & TABUNGAN JAM LIVE (OUTPUT C-05)
+                                 ================================================= -->
+                            <div class="tab-pane fade" id="tab-live-data" role="tabpanel">
+                                <div class="p-3 p-lg-4">
+                                    <!-- Active Master Strip -->
+                                    <div class="row g-3 mb-4">
+                                        <div class="col-12 col-lg-7">
+                                            <div class="p-3 rounded-4 border bg-light h-100">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <span class="fw-bold small text-dark">
+                                                        <i class="bi bi-clock-fill text-primary me-1"></i>Master Jam Kerja &amp; Deteksi Lokasi Aktif (Live)
+                                                    </span>
+                                                    <span class="badge bg-success-subtle text-success border border-success-subtle" id="liveMasterBadge">
+                                                        Versi Aktif · Des 2026
+                                                    </span>
+                                                </div>
+                                                <div class="small text-secondary" id="liveMasterSummary">
+                                                    Reguler Kantor: Senin–Jumat 08:00–17:00 WIB (Toleransi 10 menit) &middot; Titik Deteksi Lokasi: Kantor Pusat Surabaya (Radius 100m).
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-lg-5">
+                                            <div class="p-3 rounded-4 border bg-light h-100">
+                                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                                    <span class="fw-bold small text-dark">
+                                                        <i class="bi bi-broadcast text-success me-1"></i>Status Sinkronisasi Dashboard [I]
+                                                    </span>
+                                                    <span class="badge bg-primary-subtle text-primary">Tersinkron Live</span>
+                                                </div>
+                                                <div class="small text-secondary">
+                                                    Kalender libur dan saldo tabungan jam yang sudah di-ACC otomatis tampil pada dashboard <strong>Kadiv Divisi Lain</strong> dan <strong>Karyawan</strong>.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Calendar Section -->
+                                    <div class="row g-4 mb-4">
+                                        <div class="col-12 col-xl-8">
+                                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-3" onclick="changeCalendarMonth(-1)">
+                                                        <i class="bi bi-chevron-left"></i>
+                                                    </button>
+                                                    <h5 class="fw-bold mb-0 px-2" id="calendarMonthTitle">Desember 2026</h5>
+                                                    <button type="button" class="btn btn-sm btn-outline-secondary rounded-3" onclick="changeCalendarMonth(1)">
+                                                        <i class="bi bi-chevron-right"></i>
+                                                    </button>
+                                                </div>
+
+                                                <div class="d-flex flex-wrap gap-2 small">
+                                                    <span class="cal-event-tag cal-tag-holiday">Libur / Cuti Bersama</span>
+                                                    <span class="cal-event-tag cal-tag-onboarding">Onboarding</span>
+                                                    <span class="cal-event-tag cal-tag-contract">Kontrak / Probation</span>
+                                                    <span class="cal-event-tag cal-tag-agenda">Agenda HR</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="hr-calendar-grid" id="hrCalendarGrid">
+                                                <!-- Diisi via JavaScript -->
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12 col-xl-4">
+                                            <div class="border rounded-4 p-3 bg-light h-100 d-flex flex-column justify-content-between">
+                                                <div>
+                                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                                        <div>
+                                                            <h6 class="fw-bold mb-0 text-dark">Jadwal &amp; Hari Libur Live</h6>
+                                                            <div class="text-secondary small" id="selectedDateLabel">Menampilkan jadwal Desember 2026</div>
+                                                        </div>
+                                                        <button type="button" class="btn btn-sm btn-outline-primary rounded-3"
+                                                            onclick="resetSelectedCalendarDate()">
+                                                            Semua Bulan Ini
+                                                        </button>
+                                                    </div>
+
+                                                    <div class="d-flex flex-column gap-2" id="calendarEventList">
+                                                        <!-- Diisi via JavaScript -->
+                                                    </div>
+                                                </div>
+
+                                                <div class="mt-3 pt-3 border-top small text-secondary">
+                                                    <i class="bi bi-info-circle me-1"></i>Penambahan atau perubahan hari libur diajukan oleh Staf HRD dan disetujui melalui tab <strong>Approval Setup &amp; Master (C-05)</strong>.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Rekap Tabungan & Utang Jam Kerja Live -->
+                                    <div class="border rounded-4 overflow-hidden">
+                                        <div class="p-3 bg-light border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                            <div>
+                                                <h6 class="fw-bold mb-0 text-dark">Rekap Saldo Tabungan &amp; Utang Jam Kerja (Live)</h6>
+                                                <div class="small text-secondary">Data terverifikasi yang dipublikasikan ke masing-masing karyawan dan Kadiv divisi terkait</div>
+                                            </div>
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-3" id="liveHourBankBatchLabel">
+                                                Batch Aktif: Periode Berjalan Des 2026
+                                            </span>
+                                        </div>
+
+                                        <div class="table-responsive">
+                                            <table class="table hr-table mb-0">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Karyawan &amp; Entitas</th>
+                                                        <th>Hari Hadir</th>
+                                                        <th>Akumulasi Terlambat</th>
+                                                        <th>Izin / Cuti / Alpha</th>
+                                                        <th>Saldo Tabungan / Utang Jam</th>
+                                                        <th>Status Publikasi [I]</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="monthlyRecapTableBody">
+                                                    <!-- Diisi via JavaScript -->
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- =========================================================
+             FOOTER
+             ========================================================= -->
+        <footer class="app-footer d-flex flex-wrap justify-content-between align-items-center px-4 py-3 bg-white border-top">
+            <div>
+                <strong>&copy; 2026 Leap Surabaya.</strong> <span class="text-secondary">All rights reserved.</span>
+            </div>
+            <div class="text-secondary small">
+                Absensi &amp; Kalender HR &middot; C-05
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- =========================================================
+         MODAL: REVIEW & APPROVAL SETUP STAF HRD (C-05 - [A])
+         ========================================================= -->
+    <div class="modal fade" id="modalReviewSetup" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="badge bg-primary-subtle text-primary fw-semibold" id="modalSetupCode">STP-2026-012</span>
+                            <span id="modalSetupCategoryBadge" class="badge bg-info-subtle text-info-emphasis">Kalender Libur &amp; Cuti Bersama</span>
+                            <span id="modalSetupEntityBadge" class="badge-entity-all">MIM &amp; MUM</span>
+                            <span id="modalSetupStatusBadge" class="status-pill status-pending">Menunggu Approval</span>
+                        </div>
+                        <h5 class="modal-title fw-bold mt-2" id="modalSetupTitle">Draf Kalender Libur Nasional &amp; Cuti Bersama Q1 2027</h5>
+                        <div class="text-secondary small mt-1" id="modalSetupMeta">Diajukan oleh Staf HRD pada 4 Desember 2026</div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+
+                <div class="modal-body px-4 py-3 bg-light">
+                    <input type="hidden" id="activeSetupId">
+
+                    <!-- Blok 1: Detail Hasil Setup Staf HRD (Read-Only) -->
+                    <div class="bg-white border rounded-4 p-3 p-lg-4 mb-3">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge bg-primary rounded-2">1</span>
+                            <h6 class="fw-bold mb-0">Rincian Setup yang Diajukan Staf HRD <span class="badge bg-light text-secondary border ms-1">[MANUAL] [R] · Read-only</span></h6>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-12 col-md-4">
+                                <div class="detail-box">
+                                    <div class="detail-label">Entitas Berlaku</div>
+                                    <div class="fw-semibold text-dark small" id="detailSetupEntity">MIM &amp; MUM</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="detail-box">
+                                    <div class="detail-label">Periode Efektif</div>
+                                    <div class="fw-semibold text-dark small" id="detailSetupPeriod">Januari – Maret 2027</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="detail-box">
+                                    <div class="detail-label">Target Penerima Notifikasi [I]</div>
+                                    <div class="fw-semibold text-dark small" id="detailSetupRecipients">Kadiv Divisi Lain &amp; Seluruh Karyawan</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="small text-secondary mb-3" id="detailSetupDescription"></p>
+
+                        <!-- Tabel Rincian Item Setup -->
+                        <div class="table-responsive border rounded-3">
+                            <table class="table table-sm mb-0 align-middle">
+                                <thead class="table-light">
+                                    <tr id="detailSetupTableHead"></tr>
+                                </thead>
+                                <tbody id="detailSetupTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Blok 2: Keputusan Approval Kadiv HRD [A] -->
+                    <div class="bg-white border rounded-4 p-3 p-lg-4">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge bg-primary rounded-2">2</span>
+                            <h6 class="fw-bold mb-0">Keputusan Approval Kadiv HRD <span class="badge bg-success-subtle text-success ms-1">[MANUAL] [A]</span></h6>
+                        </div>
+
+                        <div id="setupDecisionFormArea">
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-6">
+                                    <div class="decision-option selected-approve" id="optSetupApprove" onclick="selectSetupChoice('approved')">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input class="form-check-input mt-0" type="radio" name="setupDecisionRadio" id="radioSetupApprove" value="approved" checked>
+                                            <label class="fw-bold text-success mb-0" for="radioSetupApprove">
+                                                Ya · Setujui &amp; Aktifkan Live
+                                            </label>
+                                        </div>
+                                        <div class="text-secondary small mt-1">
+                                            Sistem menyimpan dan mengaktifkan data secara <strong>live</strong>, serta meneruskan update <strong>[I]</strong> ke dashboard Kadiv Divisi Lain dan Karyawan.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <div class="decision-option" id="optSetupRevision" onclick="selectSetupChoice('revision')">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input class="form-check-input mt-0" type="radio" name="setupDecisionRadio" id="radioSetupRevision" value="revision">
+                                            <label class="fw-bold text-primary mb-0" for="radioSetupRevision">
+                                                Tidak · Minta Revisi Staf HRD
+                                            </label>
+                                        </div>
+                                        <div class="text-secondary small mt-1">
+                                            Kembalikan ke Staf HRD <strong>[R]</strong> untuk memperbaiki input data master, rekap tabungan jam, atau draf kalender libur.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="setupDecisionRemark" class="form-label small fw-semibold">Catatan Keputusan / Arahan Revisi</label>
+                                <textarea class="form-control rounded-3 small" id="setupDecisionRemark" rows="2"
+                                    placeholder="Tuliskan catatan persetujuan atau poin perbaikan (wajib diisi jika meminta revisi)."></textarea>
+                                <div class="invalid-feedback">
+                                    Catatan wajib diisi jika pengajuan dikembalikan ke Staf HRD untuk revisi.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="setupDecisionReadOnly" class="p-3 rounded-3 bg-light border d-none">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                                <strong class="small text-success" id="setupFinalTitle">Disetujui &amp; Aktif Live</strong>
+                                <span class="text-secondary small" id="setupFinalMeta"></span>
+                            </div>
+                            <div class="small text-dark" id="setupFinalNote"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top px-4 py-3 bg-white rounded-bottom-4">
+                    <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Tutup</button>
+                    <button type="button" class="btn btn-primary rounded-3 px-4 fw-semibold" id="btnSubmitSetupDecision" onclick="submitSetupDecision()">
+                        <i class="bi bi-check2-circle me-1"></i> Simpan Keputusan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION CONTAINER
+         ========================================================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="actionToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+                    <span id="toastMessage">Perubahan berhasil disimpan.</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
+
+    <script>
+        // =========================================================
+        // 1. DATA APPROVAL SETUP & MASTER STAF HRD (FLOWCHART C-05)
+        // =========================================================
+        let setupSubmissions = [
+            {
+                id: 'STP-2026-012',
+                category: 'kalender_libur',
+                categoryLabel: 'Kalender Libur & Cuti Bersama',
+                title: 'Draf Kalender Libur Nasional & Cuti Bersama Q1 2027',
+                entity: 'ALL',
+                period: '1 Januari – 31 Maret 2027',
+                submittedBy: 'Dewi Lestari (Staf HRD)',
+                submittedAt: '5 Des 2026, 09:30 WIB',
+                recipients: 'Kadiv Divisi Lain & Seluruh Karyawan [I]',
+                description: 'Penetapan jadwal libur nasional dan cuti bersama triwulan pertama tahun 2027 untuk sinkronisasi jadwal operasional kantor dan jadwal kelas.',
+                status: 'pending',
+                decisionRemark: '',
+                decisionAt: '',
+                tableHeaders: ['Tanggal', 'Keterangan Hari Libur / Cuti Bersama', 'Entitas Berlaku'],
+                tableRows: [
+                    ['1 Januari 2027', 'Libur Nasional: Tahun Baru 2027 Masehi', 'MIM & MUM'],
+                    ['27 Januari 2027', 'Libur Nasional: Isra Mikraj Nabi Muhammad SAW', 'MIM & MUM'],
+                    ['17 Februari 2027', 'Libur Nasional: Tahun Baru Imlek 2578 Kongzili', 'MIM & MUM'],
+                    ['19 Maret 2027', 'Libur Nasional: Hari Suci Nyepi Tahun Baru Saka 1949', 'MIM & MUM']
+                ],
+                calendarItemsToActivate: [
+                    { date: '2027-01-01', category: 'holiday', entity: 'ALL', title: 'Libur Nasional: Tahun Baru 2027', desc: 'Libur nasional awal tahun (Disetujui via C-05).' },
+                    { date: '2027-01-27', category: 'holiday', entity: 'ALL', title: 'Libur Nasional: Isra Mikraj', desc: 'Libur nasional sesuai SKB (Disetujui via C-05).' },
+                    { date: '2027-02-17', category: 'holiday', entity: 'ALL', title: 'Libur Nasional: Tahun Baru Imlek', desc: 'Libur nasional Imlek 2578 (Disetujui via C-05).' }
+                ]
+            },
+            {
+                id: 'STP-2026-011',
+                category: 'tabungan_jam',
+                categoryLabel: 'Rekap Tabungan & Utang Jam',
+                title: 'Rekapitulasi Saldo Tabungan & Utang Jam Kerja Periode Nov 2026',
+                entity: 'ALL',
+                period: '1 – 30 November 2026 (Final)',
+                submittedBy: 'Dewi Lestari (Staf HRD)',
+                submittedAt: '4 Des 2026, 16:15 WIB',
+                recipients: 'Kadiv Divisi Lain & Seluruh Karyawan [I]',
+                description: 'Rekap akhir konversi lembur, pengganti jam event akhir pekan, serta pengurangan keterlambatan/izin jam kerja seluruh karyawan MIM & MUM.',
+                status: 'pending',
+                decisionRemark: '',
+                decisionAt: '',
+                tableHeaders: ['Entitas', 'Jumlah Karyawan', 'Karyawan Saldo Positif (+)', 'Karyawan Utang Jam (-)', 'Total Saldo Bersih'],
+                tableRows: [
+                    ['MIM', '74 Karyawan', '68 Orang (+142j 30m)', '6 Orang (-8j 15m)', '+134j 15m'],
+                    ['MUM', '54 Karyawan', '49 Orang (+96j 45m)', '5 Orang (-6j 00m)', '+90j 45m']
+                ]
+            },
+            {
+                id: 'STP-2026-010',
+                category: 'master_jam',
+                categoryLabel: 'Master Jam Kerja & Lokasi',
+                title: 'Setup Master Jam Shift Akademik & Titik Deteksi Lokasi Cabang Ngagel',
+                entity: 'MIM',
+                period: 'Mulai Efektif 8 Desember 2026',
+                submittedBy: 'Dewi Lestari (Staf HRD)',
+                submittedAt: '4 Des 2026, 11:00 WIB',
+                recipients: 'Sistem Absensi & Divisi Akademik MIM',
+                description: 'Penambahan titik deteksi lokasi (geofencing radius 100 meter) untuk operasional kelas di area Ngagel serta penyesuaian shift sore mentor.',
+                status: 'pending',
+                decisionRemark: '',
+                decisionAt: '',
+                tableHeaders: ['Parameter Master', 'Konfigurasi Lama', 'Konfigurasi Baru yang Diajukan'],
+                tableRows: [
+                    ['Jam Kerja Reguler Kantor', 'Sen–Jum, 08:00 – 17:00 WIB', 'Sen–Jum, 08:00 – 17:00 WIB (Tetap)'],
+                    ['Shift Akademik Sore', 'Sel–Sab, 12:00 – 20:00 WIB', 'Sel–Sab, 12:30 – 20:30 WIB (Toleransi 10m)'],
+                    ['Titik Deteksi Lokasi (Geofencing)', 'Kantor Pusat Surabaya (Radius 100m)', 'Kantor Pusat Surabaya + Lokasi Kelas Ngagel (Radius 100m)']
+                ]
+            },
+            {
+                id: 'STP-2026-009',
+                category: 'kalender_libur',
+                categoryLabel: 'Kalender Libur & Cuti Bersama',
+                title: 'Penetapan Libur Nasional & Cuti Bersama Natal Desember 2026',
+                entity: 'ALL',
+                period: 'Desember 2026',
+                submittedBy: 'Dewi Lestari (Staf HRD)',
+                submittedAt: '27 Nov 2026, 14:10 WIB',
+                recipients: 'Kadiv Divisi Lain & Seluruh Karyawan [I]',
+                description: 'Penetapan libur hari raya Natal dan cuti bersama operasional akhir tahun.',
+                status: 'approved',
+                decisionRemark: 'Disetujui dan diaktifkan secara live ke kalender operasional MIM & MUM.',
+                decisionAt: '28 Nov 2026, 10:05 WIB',
+                tableHeaders: ['Tanggal', 'Keterangan', 'Entitas'],
+                tableRows: [
+                    ['25 Desember 2026', 'Libur Nasional: Hari Raya Natal', 'MIM & MUM'],
+                    ['26 Desember 2026', 'Cuti Bersama Hari Raya Natal', 'MIM & MUM']
+                ]
+            }
+        ];
+
+        // =========================================================
+        // 2. DATA KALENDER HR LIVE (DESEMBER 2026)
+        // =========================================================
+        let hrCalendarEvents = [
+            {
+                id: 'EVT-01',
+                date: '2026-12-04',
+                category: 'onboarding',
+                entity: 'MIM',
+                title: 'Karyawan Mulai Bekerja (2 Org)',
+                desc: 'Onboarding 2 staf baru Divisi IT di Kantor Pusat Surabaya.'
+            },
+            {
+                id: 'EVT-02',
+                date: '2026-12-07',
+                category: 'contract',
+                entity: 'MUM',
+                title: 'Akhir Probation: Rizky Pratama',
+                desc: 'Batas keputusan kelulusan probation Digital Marketing Specialist.'
+            },
+            {
+                id: 'EVT-03',
+                date: '2026-12-12',
+                category: 'contract',
+                entity: 'ALL',
+                title: 'Kontrak Berakhir (3 Karyawan)',
+                desc: 'Evaluasi perpanjangan kontrak Divisi IT & Finance.'
+            },
+            {
+                id: 'EVT-04',
+                date: '2026-12-15',
+                category: 'onboarding',
+                entity: 'MUM',
+                title: 'Mulai Training: Clarissa Putri',
+                desc: 'Hari pertama kontrak training Staff Pajak & Akuntansi (Finance).'
+            },
+            {
+                id: 'EVT-05',
+                date: '2026-12-18',
+                category: 'agenda',
+                entity: 'ALL',
+                title: 'Townhall & Evaluasi KPI Q4',
+                desc: 'Pertemuan seluruh divisi MIM & MUM bersama Kepala LEAP pukul 14.00 WIB.'
+            },
+            {
+                id: 'EVT-06',
+                date: '2026-12-25',
+                category: 'holiday',
+                entity: 'ALL',
+                title: 'Libur Nasional: Hari Raya Natal',
+                desc: 'Seluruh kegiatan operasional kantor & kelas diliburkan (Live C-05).'
+            },
+            {
+                id: 'EVT-07',
+                date: '2026-12-26',
+                category: 'holiday',
+                entity: 'ALL',
+                title: 'Cuti Bersama Hari Raya Natal',
+                desc: 'Cuti bersama sesuai kalender kerja resmi LEAP Surabaya (Live C-05).'
+            }
+        ];
+
+        // =========================================================
+        // 3. DATA REKAP TABUNGAN & UTANG JAM LIVE (OUTPUT C-05)
+        // =========================================================
+        const monthlyRecapList = [
+            {
+                leapId: 'LEAP-2026-089',
+                nama: 'Bagas Kara',
+                divisi: 'Divisi IT',
+                entitas: 'MIM',
+                hadir: '5 / 5 Hari',
+                terlambatMenit: '0 Menit',
+                izinAlpha: '0 Izin · 0 Alpha',
+                tabunganJam: '+4j 15m',
+                isPositive: true
+            },
+            {
+                leapId: 'LEAP-2026-091',
+                nama: 'Sinta Bella',
+                divisi: 'Finance',
+                entitas: 'MUM',
+                hadir: '5 / 5 Hari',
+                terlambatMenit: '5 Menit',
+                izinAlpha: '0 Izin · 0 Alpha',
+                tabunganJam: '+1j 15m',
+                isPositive: true
+            },
+            {
+                leapId: 'LEAP-2026-114',
+                nama: 'Rizky Pratama',
+                divisi: 'Marketing',
+                entitas: 'MUM',
+                hadir: '5 / 5 Hari',
+                terlambatMenit: '48 Menit (3x)',
+                izinAlpha: '0 Izin · 0 Alpha',
+                tabunganJam: '-0j 48m (Utang Jam)',
+                isPositive: false
+            },
+            {
+                leapId: 'LEAP-2026-108',
+                nama: 'Larasati Ningrum',
+                divisi: 'Akademik',
+                entitas: 'MIM',
+                hadir: '5 / 5 Hari',
+                terlambatMenit: '0 Menit',
+                izinAlpha: '0 Izin · 0 Alpha',
+                tabunganJam: '+4j 40m',
+                isPositive: true
+            },
+            {
+                leapId: 'LEAP-2026-074',
+                nama: 'Siti Aminah',
+                divisi: 'HRD',
+                entitas: 'MIM',
+                hadir: '3 / 5 Hari',
+                terlambatMenit: '0 Menit',
+                izinAlpha: '2 Izin Sakit · 0 Alpha',
+                tabunganJam: '+2j 00m',
+                isPositive: true
+            }
+        ];
+
+        // State Global & Kalender
+        let globalEntity = 'ALL';
+        let activeSetupDecision = 'approved';
+        let calYear = 2026;
+        let calMonth = 11; // Desember 2026
+        let selectedCalDate = null;
+
+        const monthNamesID = [
+            'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+            'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+        ];
+
+        // Switcher Entitas Top Navbar
+        function switchEntity(event, entityCode, label) {
+            if (event) event.preventDefault();
+            globalEntity = entityCode;
+            document.getElementById('currentRoleLabel').textContent = label;
+
+            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            renderAll();
+        }
+
+        // Update Ringkasan KPI Cards
+        function updateKPIStats() {
+            const pendingSetups = setupSubmissions.filter(s => s.status === 'pending').length;
+            const liveHolidays = hrCalendarEvents.filter(e => e.category === 'holiday').length;
+
+            document.getElementById('countPendingSetup').textContent = pendingSetups;
+            document.getElementById('badgeSetupTab').textContent = pendingSetups;
+            document.getElementById('countLiveHolidays').textContent = liveHolidays;
+        }
+
+        // =========================================================
+        // RENDER TAB 1: APPROVAL SETUP & MASTER (C-05)
+        // =========================================================
+        function renderSetupTable() {
+            const tbody = document.getElementById('setupApprovalTableBody');
+            const query = document.getElementById('setupSearchInput').value.toLowerCase().trim();
+            const catVal = document.getElementById('setupCategoryFilter').value;
+            const statusVal = document.getElementById('setupStatusFilter').value;
+
+            const filtered = setupSubmissions.filter(item => {
+                const matchEntity = globalEntity === 'ALL' || item.entity === 'ALL' || item.entity === globalEntity;
+                const matchCat = catVal === 'ALL' || item.category === catVal;
+                const matchStatus = statusVal === 'ALL' || item.status === statusVal;
+                const matchQuery = !query ||
+                    item.title.toLowerCase().includes(query) ||
+                    item.id.toLowerCase().includes(query) ||
+                    item.categoryLabel.toLowerCase().includes(query);
+                return matchEntity && matchCat && matchStatus && matchQuery;
+            });
+
+            document.getElementById('setupCountInfo').textContent = `Menampilkan ${filtered.length} pengajuan`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-secondary">Tidak ada pengajuan setup yang sesuai dengan filter.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                let entityBadge = '<span class="badge-entity-all">MIM &amp; MUM</span>';
+                if (item.entity === 'MIM') entityBadge = '<span class="badge-entity-mim">MIM</span>';
+                if (item.entity === 'MUM') entityBadge = '<span class="badge-entity-mum">MUM</span>';
+
+                let catBadge = '<span class="badge bg-info-subtle text-info-emphasis">Kalender Libur &amp; Cuti</span>';
+                if (item.category === 'master_jam') catBadge = '<span class="badge bg-primary-subtle text-primary">Master Jam &amp; Lokasi</span>';
+                if (item.category === 'tabungan_jam') catBadge = '<span class="badge bg-purple-subtle text-dark border">Rekap Tabungan Jam</span>';
+
+                let statusHtml = '';
+                let btnHtml = '';
+
+                if (item.status === 'pending') {
+                    statusHtml = '<span class="status-pill status-pending"><i class="bi bi-hourglass-split"></i>Menunggu Approval [A]</span>';
+                    btnHtml = `<button class="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onclick="openSetupModal('${item.id}')">Tinjau &amp; Putuskan</button>`;
+                } else if (item.status === 'revision') {
+                    statusHtml = '<span class="status-pill status-revision"><i class="bi bi-arrow-repeat"></i>Revisi Staf HRD [R]</span>';
+                    btnHtml = `<button class="btn btn-outline-primary btn-sm rounded-3 px-3" onclick="openSetupModal('${item.id}')">Tinjau Ulang</button>`;
+                } else {
+                    statusHtml = `
+                        <span class="status-pill status-approved"><i class="bi bi-check-circle-fill"></i>Disetujui · Live</span>
+                        <div class="text-success small mt-1" style="font-size: 0.72rem;"><i class="bi bi-broadcast me-1"></i>Notif [I] terkirim</div>
+                    `;
+                    btnHtml = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openSetupModal('${item.id}')">Detail</button>`;
+                }
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <span class="text-secondary small fw-bold">${item.id}</span>
+                                ${catBadge}
+                            </div>
+                            <div class="fw-bold text-dark">${item.title}</div>
+                        </td>
+                        <td>
+                            <div class="mb-1">${entityBadge}</div>
+                            <div class="small text-secondary">${item.period}</div>
+                        </td>
+                        <td>
+                            <div class="small fw-semibold text-dark">${item.submittedBy}</div>
+                            <div class="small text-secondary">${item.submittedAt}</div>
+                        </td>
+                        <td>${statusHtml}</td>
+                        <td class="text-end">${btnHtml}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Buka Modal Review Setup (C-05)
+        function openSetupModal(setupId) {
+            const item = setupSubmissions.find(s => s.id === setupId);
+            if (!item) return;
+
+            document.getElementById('activeSetupId').value = item.id;
+            document.getElementById('modalSetupCode').textContent = item.id;
+            document.getElementById('modalSetupCategoryBadge').textContent = item.categoryLabel;
+            document.getElementById('modalSetupTitle').textContent = item.title;
+            document.getElementById('modalSetupMeta').textContent = `Diajukan oleh ${item.submittedBy} pada ${item.submittedAt}`;
+
+            const entBadge = document.getElementById('modalSetupEntityBadge');
+            if (item.entity === 'MIM') {
+                entBadge.className = 'badge-entity-mim';
+                entBadge.textContent = 'MIM';
+            } else if (item.entity === 'MUM') {
+                entBadge.className = 'badge-entity-mum';
+                entBadge.textContent = 'MUM';
+            } else {
+                entBadge.className = 'badge-entity-all';
+                entBadge.textContent = 'MIM & MUM';
+            }
+
+            const statusBadge = document.getElementById('modalSetupStatusBadge');
+            if (item.status === 'pending') {
+                statusBadge.className = 'status-pill status-pending';
+                statusBadge.textContent = 'Menunggu Approval [A]';
+            } else if (item.status === 'revision') {
+                statusBadge.className = 'status-pill status-revision';
+                statusBadge.textContent = 'Revisi Staf HRD [R]';
+            } else {
+                statusBadge.className = 'status-pill status-approved';
+                statusBadge.textContent = 'Disetujui · Aktif Live';
+            }
+
+            // Blok 1: Detail
+            document.getElementById('detailSetupEntity').textContent = item.entity === 'ALL' ? 'Semua Entitas (MIM & MUM)' : `Entitas ${item.entity}`;
+            document.getElementById('detailSetupPeriod').textContent = item.period;
+            document.getElementById('detailSetupRecipients').textContent = item.recipients;
+            document.getElementById('detailSetupDescription').textContent = item.description;
+
+            document.getElementById('detailSetupTableHead').innerHTML = item.tableHeaders
+                .map(h => `<th class="small fw-bold text-secondary">${h}</th>`).join('');
+            document.getElementById('detailSetupTableBody').innerHTML = item.tableRows
+                .map(row => `<tr>${row.map(cell => `<td class="small">${cell}</td>`).join('')}</tr>`).join('');
+
+            // Blok 2: Keputusan Kadiv HRD [A]
+            const canDecide = item.status === 'pending' || item.status === 'revision';
+            const formArea = document.getElementById('setupDecisionFormArea');
+            const readOnlyArea = document.getElementById('setupDecisionReadOnly');
+            const btnSubmit = document.getElementById('btnSubmitSetupDecision');
+            const remarkInput = document.getElementById('setupDecisionRemark');
+
+            remarkInput.classList.remove('is-invalid');
+            remarkInput.value = item.decisionRemark || '';
+
+            if (canDecide) {
+                formArea.classList.remove('d-none');
+                readOnlyArea.classList.add('d-none');
+                btnSubmit.classList.remove('d-none');
+                selectSetupChoice('approved');
+            } else {
+                formArea.classList.add('d-none');
+                readOnlyArea.classList.remove('d-none');
+                btnSubmit.classList.add('d-none');
+                document.getElementById('setupFinalTitle').textContent = 'Disetujui & Diaktifkan Secara Live';
+                document.getElementById('setupFinalMeta').textContent = `Kadiv HRD · ${item.decisionAt}`;
+                document.getElementById('setupFinalNote').textContent = item.decisionRemark || 'Disetujui untuk diaktifkan secara live.';
+            }
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalReviewSetup')).show();
+        }
+
+        function selectSetupChoice(choice) {
+            activeSetupDecision = choice;
+            document.getElementById('optSetupApprove').classList.remove('selected-approve');
+            document.getElementById('optSetupRevision').classList.remove('selected-revision');
+
+            if (choice === 'approved') {
+                document.getElementById('radioSetupApprove').checked = true;
+                document.getElementById('optSetupApprove').classList.add('selected-approve');
+            } else {
+                document.getElementById('radioSetupRevision').checked = true;
+                document.getElementById('optSetupRevision').classList.add('selected-revision');
+            }
+        }
+
+        function submitSetupDecision() {
+            const setupId = document.getElementById('activeSetupId').value;
+            const item = setupSubmissions.find(s => s.id === setupId);
+            if (!item) return;
+
+            const remarkEl = document.getElementById('setupDecisionRemark');
+            const remark = remarkEl.value.trim();
+
+            if (activeSetupDecision === 'revision' && !remark) {
+                remarkEl.classList.add('is-invalid');
+                remarkEl.focus();
+                return;
+            }
+
+            item.status = activeSetupDecision;
+            item.decisionRemark = remark || 'Setup disetujui Kadiv HRD dan diaktifkan secara live.';
+            item.decisionAt = '5 Des 2026, 22:02 WIB';
+
+            // Efek Live jika disetujui (C-05 -> [SISTEM] aktifkan live & notif [I])
+            if (activeSetupDecision === 'approved') {
+                if (item.category === 'kalender_libur' && Array.isArray(item.calendarItemsToActivate)) {
+                    item.calendarItemsToActivate.forEach(ev => {
+                        const exists = hrCalendarEvents.some(existing => existing.date === ev.date && existing.title === ev.title);
+                        if (!exists) {
+                            hrCalendarEvents.push({
+                                id: 'EVT-' + Date.now() + Math.floor(Math.random() * 100),
+                                ...ev
+                            });
+                        }
+                    });
+                } else if (item.category === 'master_jam') {
+                    document.getElementById('liveMasterBadge').textContent = 'Diperbarui Live · 5 Des 2026';
+                    document.getElementById('liveMasterSummary').textContent =
+                        'Reguler Kantor: 08:00–17:00 WIB · Shift Akademik: 12:30–20:30 WIB · Deteksi Lokasi: Kantor Pusat Surabaya & Area Ngagel (Radius 100m).';
+                } else if (item.category === 'tabungan_jam') {
+                    document.getElementById('liveHourBankBatchLabel').textContent = 'Batch Aktif: Final Nov 2026 & Berjalan Des 2026';
+                }
+            }
+
+            renderAll();
+            bootstrap.Modal.getInstance(document.getElementById('modalReviewSetup')).hide();
+
+            if (activeSetupDecision === 'approved') {
+                showToast(`Setup "${item.title}" disetujui & aktif live! Notifikasi [I] dikirim ke Kadiv Divisi Lain dan Karyawan.`, 'success');
+            } else {
+                showToast(`Setup "${item.title}" dikembalikan ke Staf HRD [R] untuk direvisi.`, 'info');
+            }
+        }
+
+        // =========================================================
+        // RENDER TAB 2: KALENDER HR & TABUNGAN JAM LIVE
+        // =========================================================
+        function changeCalendarMonth(delta) {
+            calMonth += delta;
+            if (calMonth > 11) {
+                calMonth = 0;
+                calYear++;
+            } else if (calMonth < 0) {
+                calMonth = 11;
+                calYear--;
+            }
+            selectedCalDate = null;
+            renderCalendar();
+        }
+
+        function selectCalendarDate(dateStr) {
+            selectedCalDate = dateStr;
+            renderCalendar();
+        }
+
+        function resetSelectedCalendarDate() {
+            selectedCalDate = null;
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const gridEl = document.getElementById('hrCalendarGrid');
+            document.getElementById('calendarMonthTitle').textContent = `${monthNamesID[calMonth]} ${calYear}`;
+
+            const dayHeaders = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+            let html = dayHeaders.map(d => `<div class="hr-cal-day-header">${d}</div>`).join('');
+
+            const firstDayObj = new Date(calYear, calMonth, 1);
+            let startOffset = firstDayObj.getDay() - 1;
+            if (startOffset < 0) startOffset = 6;
+
+            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+            const prevMonthDays = new Date(calYear, calMonth, 0).getDate();
+
+            for (let i = startOffset - 1; i >= 0; i--) {
+                html += `<div class="hr-cal-cell is-muted"><span class="cal-date-num">${prevMonthDays - i}</span></div>`;
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const mm = String(calMonth + 1).padStart(2, '0');
+                const dd = String(day).padStart(2, '0');
+                const dateStr = `${calYear}-${mm}-${dd}`;
+
+                const dayOfWeek = new Date(calYear, calMonth, day).getDay();
+                const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+                const isToday = dateStr === '2026-12-05';
+                const isSelected = selectedCalDate === dateStr;
+
+                const dayEvents = hrCalendarEvents.filter(ev => {
+                    const matchDate = ev.date === dateStr;
+                    const matchEntity = globalEntity === 'ALL' || ev.entity === 'ALL' || ev.entity === globalEntity;
+                    return matchDate && matchEntity;
+                });
+
+                const eventTagsHtml = dayEvents.map(ev => {
+                    let cls = 'cal-tag-agenda';
+                    if (ev.category === 'holiday') cls = 'cal-tag-holiday';
+                    else if (ev.category === 'onboarding') cls = 'cal-tag-onboarding';
+                    else if (ev.category === 'contract') cls = 'cal-tag-contract';
+                    return `<span class="cal-event-tag ${cls}" title="${ev.title}">${ev.title}</span>`;
+                }).join('');
+
+                html += `
+                    <div class="hr-cal-cell ${isWeekend ? 'is-weekend' : ''} ${isSelected ? 'is-selected' : ''}"
+                         onclick="selectCalendarDate('${dateStr}')">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="cal-date-num ${isToday ? 'cal-date-today' : ''}">${day}</span>
+                            ${isToday ? '<span class="badge bg-primary-subtle text-primary" style="font-size:0.65rem;">Hari Ini</span>' : ''}
+                        </div>
+                        ${eventTagsHtml}
+                    </div>
+                `;
+            }
+
+            const totalCells = startOffset + daysInMonth;
+            const trailingCells = (7 - (totalCells % 7)) % 7;
+            for (let t = 1; t <= trailingCells; t++) {
+                html += `<div class="hr-cal-cell is-muted"><span class="cal-date-num">${t}</span></div>`;
+            }
+
+            gridEl.innerHTML = html;
+            renderCalendarEventSideList();
+        }
+
+        function renderCalendarEventSideList() {
+            const listEl = document.getElementById('calendarEventList');
+            const labelEl = document.getElementById('selectedDateLabel');
+            const monthPrefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+
+            const filteredEvents = hrCalendarEvents.filter(ev => {
+                const matchEntity = globalEntity === 'ALL' || ev.entity === 'ALL' || ev.entity === globalEntity;
+                if (selectedCalDate) return ev.date === selectedCalDate && matchEntity;
+                return ev.date.startsWith(monthPrefix) && matchEntity;
+            }).sort((a, b) => a.date.localeCompare(b.date));
+
+            labelEl.textContent = selectedCalDate
+                ? `Jadwal pada tanggal ${selectedCalDate}`
+                : `Menampilkan ${filteredEvents.length} jadwal di ${monthNamesID[calMonth]} ${calYear}`;
+
+            if (filteredEvents.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-4 text-center bg-white rounded-3 border text-secondary small">
+                        <i class="bi bi-calendar2-x fs-4 d-block mb-1"></i>
+                        Tidak ada jadwal khusus pada tanggal/periode ini.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filteredEvents.map(ev => {
+                let badgeClass = 'bg-primary-subtle text-primary';
+                let catLabel = 'Agenda HR';
+                if (ev.category === 'holiday') {
+                    badgeClass = 'bg-danger-subtle text-danger';
+                    catLabel = 'Libur / Cuti Bersama';
+                } else if (ev.category === 'onboarding') {
+                    badgeClass = 'bg-success-subtle text-success';
+                    catLabel = 'Onboarding';
+                } else if (ev.category === 'contract') {
+                    badgeClass = 'bg-warning-subtle text-warning-emphasis';
+                    catLabel = 'Kontrak / Probation';
+                }
+
+                const dayNum = ev.date.split('-')[2];
+                const monthShort = monthNamesID[parseInt(ev.date.split('-')[1], 10) - 1].slice(0, 3);
+
+                return `
+                    <div class="p-3 bg-white rounded-3 border">
+                        <div class="d-flex align-items-start gap-3">
+                            <div class="rounded-3 px-2 py-1 text-center bg-light border flex-shrink-0" style="min-width: 46px;">
+                                <div class="fw-bold text-dark small">${dayNum}</div>
+                                <div class="text-secondary" style="font-size: 0.7rem;">${monthShort}</div>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+                                    <span class="badge ${badgeClass}" style="font-size: 0.68rem;">${catLabel}</span>
+                                    <span class="badge bg-light text-secondary border" style="font-size: 0.68rem;">${ev.entity === 'ALL' ? 'MIM & MUM' : ev.entity}</span>
+                                </div>
+                                <div class="fw-bold text-dark small">${ev.title}</div>
+                                <div class="text-secondary mt-1" style="font-size: 0.78rem;">${ev.desc}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderMonthlyRecap() {
+            const tbody = document.getElementById('monthlyRecapTableBody');
+            const filtered = monthlyRecapList.filter(item => globalEntity === 'ALL' || item.entitas === globalEntity);
+
+            tbody.innerHTML = filtered.map(item => {
+                const entityBadge = item.entitas === 'MIM'
+                    ? '<span class="badge-entity-mim">MIM</span>'
+                    : '<span class="badge-entity-mum">MUM</span>';
+
+                const hourBankBadge = item.isPositive
+                    ? `<span class="badge bg-primary-subtle text-primary fw-bold px-2 py-1">${item.tabunganJam}</span>`
+                    : `<span class="badge bg-danger-subtle text-danger fw-bold px-2 py-1">${item.tabunganJam}</span>`;
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="fw-bold text-dark">${item.nama}</div>
+                            <div class="small text-secondary">${item.leapId} &middot; ${item.divisi} ${entityBadge}</div>
+                        </td>
+                        <td class="fw-semibold text-dark">${item.hadir}</td>
+                        <td>${item.terlambatMenit}</td>
+                        <td class="small text-secondary">${item.izinAlpha}</td>
+                        <td>${hourBankBadge}</td>
+                        <td>
+                            <span class="status-pill status-approved"><i class="bi bi-broadcast"></i>Live di Dashboard [I]</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderAll() {
+            updateKPIStats();
+            renderSetupTable();
+            renderCalendar();
+            renderMonthlyRecap();
+        }
+
+        // Toast Helper
+        function showToast(message, type) {
+            const toastEl = document.getElementById('actionToast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = 'fs-5 bi ';
+            if (type === 'success') {
+                toastIcon.className += 'bi-check-circle-fill text-success';
+            } else if (type === 'info') {
+                toastIcon.className += 'bi-info-circle-fill text-info';
+            } else {
+                toastIcon.className += 'bi-x-circle-fill text-danger';
+            }
+
+            bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 4400 }).show();
+        }
+
+        // Inisialisasi Awal
+        window.addEventListener('DOMContentLoaded', renderAll);
+    </script>
+
+</body>
+</html>

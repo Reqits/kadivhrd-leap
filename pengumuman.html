@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman &amp; SOP - LEAP Surabaya</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- OverlayScrollbars -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+
+    <!-- AdminLTE 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+
+    <style>
+        :root {
+            --lte-sidebar-width: 275px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* =========================================================
+           CUSTOM SIDEBAR STYLING (Konsisten dengan seluruh modul HRD)
+           ========================================================= */
+        .app-sidebar {
+            background-color: #343a40 !important;
+            border-right: none;
+            width: var(--lte-sidebar-width);
+        }
+
+        .app-sidebar .sidebar-brand {
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 1.25rem;
+        }
+
+        .app-sidebar .brand-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .app-sidebar .brand-text {
+            color: #ffffff;
+            font-size: 1.22rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-menu {
+            padding: 0.4rem 0.85rem 1.25rem;
+        }
+
+        .sidebar-menu .nav-header {
+            font-size: 0.71rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            padding: 0.95rem 0.75rem 0.35rem;
+            margin-top: 0.1rem;
+        }
+
+        .sidebar-menu .nav-header:first-child {
+            padding-top: 0.55rem;
+        }
+
+        .sidebar-menu .nav-item {
+            margin-bottom: 0.2rem;
+        }
+
+        .sidebar-menu .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.56rem 0.85rem;
+            border-radius: 10px;
+            color: #d1d5db;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link .nav-icon {
+            font-size: 1.08rem;
+            width: 1.25rem;
+            text-align: center;
+            color: #9ca3af;
+            flex-shrink: 0;
+            transition: color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link p {
+            margin: 0;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: unset;
+        }
+
+        .sidebar-menu .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link:hover .nav-icon {
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link.active {
+            background-color: #3f5bd8 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(63, 91, 216, 0.35);
+        }
+
+        .sidebar-menu .nav-link.active .nav-icon {
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           TOP NAVBAR STYLING
+           ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            height: 62px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #0b66e4;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =========================================================
+           STAT CARDS & CONTENT CONTAINERS
+           ========================================================= */
+        .stat-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 14px;
+            padding: 1.15rem 1.25rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .dash-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Main Module Tabs */
+        .module-tabs {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 1.25rem;
+            gap: 0.5rem;
+        }
+
+        .module-tabs .nav-link {
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 1rem 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            white-space: nowrap;
+        }
+
+        .module-tabs .nav-link:hover {
+            color: #0f172a;
+        }
+
+        .module-tabs .nav-link.active {
+            color: #0b66e4;
+            border-bottom-color: #0b66e4;
+            background: transparent;
+        }
+
+        /* Table Styling */
+        .hr-table th {
+            font-size: 0.79rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.85rem 1rem;
+            white-space: nowrap;
+        }
+
+        .hr-table td {
+            padding: 1rem;
+            vertical-align: middle;
+            font-size: 0.89rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .hr-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .hr-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Badges & Flow Pills */
+        .badge-flow-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: #eef2ff;
+            color: #3730a3;
+            padding: 0.18rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #c7d2fe;
+        }
+
+        .badge-raci {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 0.16rem 0.45rem;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .badge-entity-mim {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .badge-entity-mum {
+            background-color: #ccfbf1;
+            color: #115e59;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .badge-entity-all {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .doc-code-box {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            display: inline-block;
+        }
+
+        .grouping-pill {
+            font-size: 0.74rem;
+            font-weight: 600;
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            padding: 0.24rem 0.58rem;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .status-pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.32rem 0.75rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-published {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-revision {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Decision Radio Cards in Modal */
+        .decision-option {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            height: 100%;
+        }
+
+        .decision-option:hover {
+            border-color: #94a3b8;
+            background-color: #f8fafc;
+        }
+
+        .decision-option.selected-approve {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+        }
+
+        .decision-option.selected-revision {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+
+        .doc-preview-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #3f5bd8;
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+            line-height: 1.6;
+        }
+
+        /* Konsultasi Kepala Leap [C] Box */
+        .consult-leap-box {
+            background-color: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+        }
+
+        /* Grouping Config Card inside Approval Modal */
+        .grouping-config-box {
+            background-color: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+        }
+    </style>
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+
+    <div class="app-wrapper">
+
+        <!-- =========================================================
+             TOP NAVBAR
+             ========================================================= -->
+        <nav class="app-header navbar navbar-expand bg-body">
+            <div class="container-fluid px-3">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                            <i class="bi bi-list fs-5"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Navbar: Entity Switcher & Profile -->
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-building text-secondary"></i>
+                            <span id="currentRoleLabel">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
+                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
+                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
+                            <span class="avatar-circle">KH</span>
+                            <span class="fw-medium d-none d-sm-inline">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-clock-history me-2"></i>Absensi Pribadi</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+             SIDEBAR KADIV HRD
+             ========================================================= -->
+        <aside class="app-sidebar shadow" data-bs-theme="dark">
+            <div class="sidebar-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-text">Leap Surabaya</span>
+                </a>
+            </div>
+
+            <div class="sidebar-wrapper">
+                <nav class="mt-1">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+
+                        <!-- KELOMPOK 1: HR MANAGEMENT -->
+                        <li class="nav-header">HR MANAGEMENT</li>
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="nav-icon bi bi-grid-1x2"></i>
+                                <p>Dashboard HRD</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 2: MANAJEMEN SDM -->
+                        <li class="nav-header">MANAJEMEN SDM</li>
+                        <li class="nav-item">
+                            <a href="budgetposisi.html" class="nav-link">
+                                <i class="nav-icon bi bi-clipboard-check"></i>
+                                <p>Approval Budget &amp; Posisi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="seleksipelamar.html" class="nav-link">
+                                <i class="nav-icon bi bi-person-plus"></i>
+                                <p>Seleksi Pelamar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="probation.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>Probation &amp; Kontrak</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 3: OPERASIONAL HR -->
+                        <li class="nav-header">OPERASIONAL HR</li>
+                        <li class="nav-item">
+                            <a href="absenkalender.html" class="nav-link">
+                                <i class="nav-icon bi bi-clock"></i>
+                                <p>Absensi &amp; Kalender HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="perizinan.html" class="nav-link">
+                                <i class="nav-icon bi bi-calendar-check"></i>
+                                <p>Perizinan &amp; Lembur</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="kpi.html" class="nav-link">
+                                <i class="nav-icon bi bi-graph-up-arrow"></i>
+                                <p>KPI &amp; Kinerja</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sp.html" class="nav-link">
+                                <i class="nav-icon bi bi-exclamation-circle"></i>
+                                <p>Surat Peringatan</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 4: TALENTA & KEBIJAKAN -->
+                        <li class="nav-header">TALENTA &amp; KEBIJAKAN</li>
+                        <li class="nav-item">
+                            <a href="talentpool.html" class="nav-link">
+                                <i class="nav-icon bi bi-award"></i>
+                                <p>Pelatihan &amp; Talent Pool</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="resign.html" class="nav-link">
+                                <i class="nav-icon bi bi-box-arrow-right"></i>
+                                <p>Resign &amp; Offboarding</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pengumuman.html" class="nav-link active">
+                                <i class="nav-icon bi bi-megaphone"></i>
+                                <p>Pengumuman &amp; SOP</p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN CONTENT
+             ========================================================= -->
+        <main class="app-main">
+
+            <!-- Content Header -->
+            <div class="app-content-header pt-3 pb-2">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <h2 class="fw-bold mb-0" style="font-size: 1.6rem; color: #0f172a;">Pengumuman &amp; SOP</h2>
+                                <span class="badge-flow-code">Modul C-11 &middot; Publish Pengumuman HR &amp; Approval SOP/Kebijakan</span>
+                            </div>
+                            <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                                Review &amp; approve draf pengumuman HR dari Staf HRD (<span class="fw-semibold text-dark">[A]</span>), approval dokumen SOP/Kebijakan lintas divisi dengan masukan Kepala Leap (<span class="fw-semibold text-dark">[C]</span>), pengaturan hak akses SOP, serta penentuan grouping audiens Dashboard Home
+                            </p>
+                        </div>
+
+                        <nav aria-label="breadcrumb" class="ms-auto">
+                            <ol class="breadcrumb mb-0" style="font-size: 0.84rem;">
+                                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                                <li class="breadcrumb-item text-secondary">Talenta &amp; Kebijakan</li>
+                                <li class="breadcrumb-item active" aria-current="page">Pengumuman &amp; SOP</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Body -->
+            <div class="app-content pb-4">
+                <div class="container-fluid px-3 px-lg-4">
+
+                    <!-- ROW 1: 4 RINGKASAN KPI SESUAI ALUR C-11 -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Draf Pengumuman HR <span class="badge-raci">[A]</span></div>
+                                    <div class="fs-3 fw-bold text-dark" id="countAnnPending">2</div>
+                                    <div class="text-warning small fw-medium mt-1">
+                                        <i class="bi bi-pencil-square me-1"></i>Diajukan Staf HRD [R]
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #fef3c7; color: #b45309;">
+                                    <i class="bi bi-megaphone-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Usulan SOP &amp; Kebijakan <span class="badge-raci">[A]</span></div>
+                                    <div class="fs-3 fw-bold text-dark" id="countSopPending">2</div>
+                                    <div class="text-primary small fw-medium mt-1">
+                                        <i class="bi bi-chat-left-quote-fill me-1"></i>Dengan masukan Kepala Leap [C]
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #e0e7ff; color: #3730a3;">
+                                    <i class="bi bi-journal-check"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Dikembalikan Revisi</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countRevision">0</div>
+                                    <div class="text-danger small fw-medium mt-1">
+                                        <i class="bi bi-arrow-return-left me-1"></i>Kembali ke Staf HRD / PIC / Kadiv
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #fee2e2; color: #b91c1c;">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Tayang di Dashboard Home <span class="badge-raci">[I]</span></div>
+                                    <div class="fs-3 fw-bold text-dark" id="countPublishedHome">5</div>
+                                    <div class="text-success small fw-medium mt-1">
+                                        <i class="bi bi-broadcast me-1"></i>Terfilter sesuai grouping [SISTEM]
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #dcfce7; color: #15803d;">
+                                    <i class="bi bi-check2-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2: TABBED WORKSPACE CARD -->
+                    <div class="dash-card">
+                        <!-- Navigation Tabs -->
+                        <ul class="nav module-tabs flex-nowrap overflow-auto" id="c11ModuleTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="tab-pengumuman-btn" data-bs-toggle="tab"
+                                    data-bs-target="#tab-pengumuman" type="button" role="tab">
+                                    <i class="bi bi-megaphone"></i>
+                                    <span>1. Review Pengumuman HR (Dari Staf HRD)</span>
+                                    <span class="badge rounded-pill bg-warning text-dark" id="badgeAnnTab">2</span>
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="tab-sop-btn" data-bs-toggle="tab"
+                                    data-bs-target="#tab-sop" type="button" role="tab">
+                                    <i class="bi bi-file-earmark-medical"></i>
+                                    <span>2. Approval SOP &amp; Kebijakan (Lintas Divisi)</span>
+                                    <span class="badge rounded-pill bg-primary" id="badgeSopTab">2</span>
+                                </button>
+                            </li>
+                        </ul>
+
+                        <!-- Global Filter Bar -->
+                        <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-12 col-md-4">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-white border-end-0 text-secondary">
+                                            <i class="bi bi-search"></i>
+                                        </span>
+                                        <input type="text" id="globalSearchInput" class="form-control border-start-0 ps-0"
+                                            placeholder="Cari kode dokumen, judul, penyusun, atau grouping..." oninput="renderAllTables()">
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <select id="globalEntitasFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
+                                        <option value="ALL">Entitas: Semua (MIM &amp; MUM)</option>
+                                        <option value="MIM">Entitas: MIM</option>
+                                        <option value="MUM">Entitas: MUM</option>
+                                    </select>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <select id="globalPengajuFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
+                                        <option value="ALL">Sumber Pengaju: Semua Role</option>
+                                        <option value="Staf HRD">Staf HRD [R]</option>
+                                        <option value="Kadiv Divisi Lain">Kadiv Divisi Lain [R]</option>
+                                        <option value="PIC Divisi">PIC Divisi [R]</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-2">
+                                    <select id="globalStatusFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
+                                        <option value="ALL">Status: Semua</option>
+                                        <option value="pending">Menunggu Review [A]</option>
+                                        <option value="published">Disetujui &amp; Tayang</option>
+                                        <option value="revision">Dikembalikan Revisi</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content">
+
+                            <!-- =================================================
+                                 TAB 1: REVIEW PENGUMUMAN HR (STAF HRD -> KADIV HRD)
+                                 ================================================= -->
+                            <div class="tab-pane fade show active" id="tab-pengumuman" role="tabpanel">
+                                <div class="p-3 px-lg-4 border-bottom bg-light-subtle d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="small text-secondary">
+                                        <i class="bi bi-diagram-3 text-primary me-1"></i>
+                                        <strong>Alur Jalur Pengumuman HR:</strong> Staf HRD membuat draf (<span class="fw-semibold text-dark">[R]</span>) &rarr; Kadiv HRD melakukan review &amp; approval (<span class="fw-semibold text-dark">[A]</span>). Jika disetujui, Kadiv HRD menentukan <strong>grouping target audiens</strong> lalu Sistem mempublikasikannya ke <strong>Dashboard Home</strong>.
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table hr-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Kode &amp; Judul Draf Pengumuman</th>
+                                                <th>Penyusun [R] &amp; Entitas</th>
+                                                <th>Ringkasan Isi Draf</th>
+                                                <th>Grouping Target [A]</th>
+                                                <th>Status</th>
+                                                <th class="text-end">Tindakan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="announcementDraftTableBody">
+                                            <!-- Diisi otomatis via JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- =================================================
+                                 TAB 2: APPROVAL SOP & KEBIJAKAN (LINTAS DIVISI + KEPALA LEAP)
+                                 ================================================= -->
+                            <div class="tab-pane fade" id="tab-sop" role="tabpanel">
+                                <div class="p-3 px-lg-4 border-bottom bg-light-subtle d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="small text-secondary">
+                                        <i class="bi bi-diagram-3 text-primary me-1"></i>
+                                        <strong>Alur Jalur SOP / Kebijakan Publik:</strong> Diajukan oleh Kadiv Divisi Lain / PIC Divisi / Staf HRD (<span class="fw-semibold text-dark">[R]</span>) &rarr; Konsultasi masukan dari <strong>Kepala Leap (<span class="fw-semibold text-dark">[C]</span>)</strong> &rarr; Kadiv HRD me-review, menetapkan <strong>hak akses SOP</strong>, &amp; menentukan <strong>grouping audiens (<span class="fw-semibold text-dark">[A]</span>)</strong>.
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table hr-table mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th>Nomor &amp; Judul Dokumen SOP</th>
+                                                <th>Pengaju [R] &amp; Divisi</th>
+                                                <th>Masukan Kepala Leap [C]</th>
+                                                <th>Hak Akses SOP [A]</th>
+                                                <th>Status</th>
+                                                <th class="text-end">Tindakan</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="sopDraftTableBody">
+                                            <!-- Diisi otomatis via JavaScript -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- =========================================================
+             FOOTER
+             ========================================================= -->
+        <footer class="app-footer d-flex flex-wrap justify-content-between align-items-center px-4 py-3 bg-white border-top">
+            <div>
+                <strong>&copy; 2026 Leap Surabaya.</strong> <span class="text-secondary">All rights reserved.</span>
+            </div>
+            <div class="text-secondary small">
+                Pengumuman &amp; SOP (C-11)
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- =========================================================
+         MODAL 1: REVIEW & APPROVE PENGUMUMAN HR + GROUPING [A]
+         ========================================================= -->
+    <div class="modal fade" id="modalReviewPengumuman" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="doc-code-box" id="mAnnCode">ANN-2026-024</span>
+                            <span class="badge bg-info-subtle text-info-emphasis">Jalur Pengumuman HR</span>
+                            <span id="mAnnEntityBadge" class="badge-entity-all">MIM &amp; MUM</span>
+                        </div>
+                        <h5 class="modal-title fw-bold mt-1" id="mAnnTitle">Judul Pengumuman HR</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+
+                <form id="formReviewPengumuman" onsubmit="submitAnnDecision(event)">
+                    <input type="hidden" id="activeAnnId">
+                    <div class="modal-body px-4 py-3">
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 rounded-3 bg-light h-100">
+                                    <div class="text-secondary small">Penyusun Draf <span class="badge-raci">[R]</span></div>
+                                    <div class="fw-semibold text-dark mt-1" id="mAnnAuthor">Dewi Lestari (Staf HRD)</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="p-3 rounded-3 bg-light h-100">
+                                    <div class="text-secondary small">Tanggal Pengajuan &amp; Usulan Tayang</div>
+                                    <div class="fw-semibold text-dark mt-1" id="mAnnDate">4 Des 2026 &middot; Tayang Segera</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <h6 class="fw-bold small text-uppercase text-secondary mb-2">
+                                <i class="bi bi-file-text me-1 text-primary"></i>Isi Draf Pengumuman HR (Dari Staf HRD)
+                            </h6>
+                            <div class="doc-preview-box small text-dark" id="mAnnFullContent"></div>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <!-- Belah Ketupat C-11: Pengumuman Disetujui? [A] -->
+                        <h6 class="fw-bold mb-2">Keputusan Kadiv HRD: Pengumuman Disetujui? <span class="badge-raci">[A]</span></h6>
+                        <div class="row g-2 mb-3">
+                            <div class="col-12 col-md-6">
+                                <div class="decision-option selected-approve" id="optAnnApprove" onclick="selectAnnChoice('published')">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-check-input mt-0" type="radio" name="annDecisionRadio" id="radioAnnApprove" value="published" checked>
+                                        <label class="fw-bold text-success mb-0" for="radioAnnApprove">Ya — Setujui &amp; Atur Grouping</label>
+                                    </div>
+                                    <div class="text-secondary small mt-1">
+                                        Lanjut menentukan grouping target audiens agar Sistem mempublikasikannya ke Dashboard Home karyawan terkait.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="decision-option" id="optAnnRevision" onclick="selectAnnChoice('revision')">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-check-input mt-0" type="radio" name="annDecisionRadio" id="radioAnnRevision" value="revision">
+                                        <label class="fw-bold text-danger mb-0" for="radioAnnRevision">Tidak / Revisi — Kembalikan ke Staf HRD</label>
+                                    </div>
+                                    <div class="text-secondary small mt-1">
+                                        Mengembalikan draf ke Staf HRD ([R]) untuk perbaikan redaksi atau informasi sebelum dipublikasikan.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP LANJUTAN JIKA YA: MENENTUKAN GROUPING / TARGET AUDIENS [A] -->
+                        <div class="grouping-config-box mb-3" id="annGroupingWrapper">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="fw-bold text-dark small text-uppercase">
+                                    <i class="bi bi-people-fill text-primary me-1"></i>Penentuan Grouping / Target Audiens <span class="badge-raci">[A]</span>
+                                </span>
+                                <span class="badge bg-primary-subtle text-primary" style="font-size: 0.7rem;">Wajib sebelum Publish [SISTEM]</span>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-semibold mb-1">Entitas Sasaran</label>
+                                    <select class="form-select form-select-sm rounded-3" id="annGroupEntity">
+                                        <option value="MIM & MUM">Semua Entitas (MIM &amp; MUM)</option>
+                                        <option value="MIM">Khusus Entitas MIM</option>
+                                        <option value="MUM">Khusus Entitas MUM</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-semibold mb-1">Cakupan Grouping Audiens</label>
+                                    <select class="form-select form-select-sm rounded-3" id="annGroupScope" onchange="toggleGroupingDetail('ann')">
+                                        <option value="ALL">Semua Karyawan</option>
+                                        <option value="DIVISI">Divisi Tertentu</option>
+                                        <option value="ROLE">Role Tertentu</option>
+                                    </select>
+                                </div>
+
+                                <!-- Sub-opsi Divisi Tertentu -->
+                                <div class="col-12 mt-2 d-none" id="annDivisiChecks">
+                                    <div class="small fw-semibold text-secondary mb-1">Pilih Divisi Target:</div>
+                                    <div class="d-flex flex-wrap gap-3 bg-white p-2 rounded-3 border">
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input ann-div-chk" type="checkbox" value="Akademik" id="annDivAkd" checked>
+                                            <label class="form-check-label small" for="annDivAkd">Akademik</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input ann-div-chk" type="checkbox" value="Divisi IT" id="annDivIt">
+                                            <label class="form-check-label small" for="annDivIt">Divisi IT</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input ann-div-chk" type="checkbox" value="Finance" id="annDivFin">
+                                            <label class="form-check-label small" for="annDivFin">Finance</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input ann-div-chk" type="checkbox" value="Marketing" id="annDivMkt">
+                                            <label class="form-check-label small" for="annDivMkt">Marketing</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input ann-div-chk" type="checkbox" value="HRD" id="annDivHrd">
+                                            <label class="form-check-label small" for="annDivHrd">HRD</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sub-opsi Role Tertentu -->
+                                <div class="col-12 mt-2 d-none" id="annRoleChecks">
+                                    <div class="small fw-semibold text-secondary mb-1">Pilih Role Target:</div>
+                                    <div class="d-flex flex-wrap gap-3 bg-white p-2 rounded-3 border">
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input ann-role-chk" type="checkbox" value="Kadiv Divisi" id="annRoleKadiv" checked>
+                                            <label class="form-check-label small" for="annRoleKadiv">Kadiv Divisi</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input ann-role-chk" type="checkbox" value="PIC Divisi" id="annRolePic" checked>
+                                            <label class="form-check-label small" for="annRolePic">PIC Divisi</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input ann-role-chk" type="checkbox" value="Staf / Instruktur" id="annRoleStaf">
+                                            <label class="form-check-label small" for="annRoleStaf">Staf / Instruktur</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="mAnnNote" class="form-label small fw-semibold" id="mAnnNoteLabel">
+                                Catatan Pengesahan / Instruksi Revisi ke Staf HRD
+                            </label>
+                            <input type="text" class="form-control rounded-3" id="mAnnNote"
+                                placeholder="Tuliskan catatan persetujuan atau poin revisi untuk Staf HRD...">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
+                        <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold">
+                            <i class="bi bi-send-check me-1"></i> Simpan &amp; Proses Alur
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: APPROVAL DOKUMEN SOP / KEBIJAKAN + HAK AKSES + GROUPING [A]
+         ========================================================= -->
+    <div class="modal fade" id="modalApprovalSOP" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="doc-code-box" id="mSopCode">SOP-AKD-004</span>
+                            <span class="badge bg-primary-subtle text-primary">Jalur SOP / Kebijakan Publik</span>
+                            <span id="mSopEntityBadge" class="badge-entity-mim">MIM</span>
+                        </div>
+                        <h5 class="modal-title fw-bold mt-1" id="mSopTitle">Judul Dokumen SOP</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+
+                <form id="formApprovalSOP" onsubmit="submitSopDecision(event)">
+                    <input type="hidden" id="activeSopId">
+                    <div class="modal-body px-4 py-3">
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 rounded-3 bg-light h-100">
+                                    <div class="text-secondary small">Pengaju Dokumen <span class="badge-raci">[R]</span></div>
+                                    <div class="fw-semibold text-dark mt-1" id="mSopAuthor">Hendra Saputra</div>
+                                    <div class="text-secondary small mt-1" id="mSopAuthorRole">Kadiv Divisi Lain (Akademik)</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 rounded-3 bg-light h-100">
+                                    <div class="text-secondary small">Versi &amp; Tanggal Berlaku</div>
+                                    <div class="fw-semibold text-dark mt-1" id="mSopVersion">Rev. 1.0 &middot; Berlaku 1 Jan 2027</div>
+                                    <div class="text-secondary small mt-1" id="mSopDate">Diajukan: 3 Des 2026</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-4">
+                                <div class="p-3 rounded-3 bg-light h-100">
+                                    <label for="mSopAccessRight" class="text-secondary small d-block mb-1">
+                                        Hak Akses SOP <span class="badge-raci">[A]</span>
+                                    </label>
+                                    <select class="form-select form-select-sm fw-semibold rounded-3" id="mSopAccessRight">
+                                        <option value="View-Only di Dashboard Home">View-Only di Dashboard Home</option>
+                                        <option value="View & Unduh Salinan PDF">View &amp; Unduh Salinan PDF</option>
+                                        <option value="Akses Terbatas Internal Divisi">Akses Terbatas Internal Divisi</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Konsultasi Masukan dari Kepala Leap [C] -->
+                        <div class="mb-3">
+                            <h6 class="fw-bold small text-uppercase text-warning-emphasis mb-1">
+                                <i class="bi bi-chat-square-quote-fill me-1"></i>Masukan / Pertimbangan Kepala Leap <span class="badge-raci">[C]</span>
+                            </h6>
+                            <div class="consult-leap-box small text-dark" id="mSopKepalaLeapNote"></div>
+                        </div>
+
+                        <!-- Pratinjau Isi SOP -->
+                        <div class="mb-3">
+                            <h6 class="fw-bold small text-uppercase text-secondary mb-1">
+                                <i class="bi bi-file-earmark-text me-1 text-primary"></i>Isi Pokok Dokumen SOP / Kebijakan
+                            </h6>
+                            <div class="doc-preview-box small text-dark" id="mSopFullContent"></div>
+                        </div>
+
+                        <hr class="my-3">
+
+                        <!-- Belah Ketupat C-11: SOP / Kebijakan Disetujui? [A] -->
+                        <h6 class="fw-bold mb-2">Keputusan Kadiv HRD: SOP / Kebijakan Disetujui? <span class="badge-raci">[A]</span></h6>
+                        <div class="row g-2 mb-3">
+                            <div class="col-12 col-md-6">
+                                <div class="decision-option selected-approve" id="optSopApprove" onclick="selectSopChoice('published')">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-check-input mt-0" type="radio" name="sopDecisionRadio" id="radioSopApprove" value="published" checked>
+                                        <label class="fw-bold text-success mb-0" for="radioSopApprove">Ya — Sahkan SOP &amp; Atur Grouping</label>
+                                    </div>
+                                    <div class="text-secondary small mt-1">
+                                        Mengesahkan SOP beserta hak aksesnya, lalu menentukan grouping audiens agar Sistem menayangkannya di Dashboard Home.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="decision-option" id="optSopRevision" onclick="selectSopChoice('revision')">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-check-input mt-0" type="radio" name="sopDecisionRadio" id="radioSopRevision" value="revision">
+                                        <label class="fw-bold text-danger mb-0" for="radioSopRevision">Tidak / Revisi — Kembalikan ke Pengaju</label>
+                                    </div>
+                                    <div class="text-secondary small mt-1">
+                                        Mengembalikan dokumen SOP ke pengaju (Kadiv Divisi Lain / PIC / Staf HRD) sesuai hasil review dan masukan Kepala Leap.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP LANJUTAN JIKA YA: MENENTUKAN GROUPING / TARGET AUDIENS [A] -->
+                        <div class="grouping-config-box mb-3" id="sopGroupingWrapper">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="fw-bold text-dark small text-uppercase">
+                                    <i class="bi bi-people-fill text-primary me-1"></i>Penentuan Grouping / Target Audiens <span class="badge-raci">[A]</span>
+                                </span>
+                                <span class="badge bg-primary-subtle text-primary" style="font-size: 0.7rem;">Filter Hak Akses [SISTEM]</span>
+                            </div>
+
+                            <div class="row g-2">
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-semibold mb-1">Entitas Sasaran</label>
+                                    <select class="form-select form-select-sm rounded-3" id="sopGroupEntity">
+                                        <option value="MIM & MUM">Semua Entitas (MIM &amp; MUM)</option>
+                                        <option value="MIM">Khusus Entitas MIM</option>
+                                        <option value="MUM">Khusus Entitas MUM</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label small fw-semibold mb-1">Cakupan Grouping Audiens</label>
+                                    <select class="form-select form-select-sm rounded-3" id="sopGroupScope" onchange="toggleGroupingDetail('sop')">
+                                        <option value="ALL">Semua Karyawan</option>
+                                        <option value="DIVISI">Divisi Tertentu</option>
+                                        <option value="ROLE">Role Tertentu</option>
+                                    </select>
+                                </div>
+
+                                <!-- Sub-opsi Divisi Tertentu -->
+                                <div class="col-12 mt-2 d-none" id="sopDivisiChecks">
+                                    <div class="small fw-semibold text-secondary mb-1">Pilih Divisi Target:</div>
+                                    <div class="d-flex flex-wrap gap-3 bg-white p-2 rounded-3 border">
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input sop-div-chk" type="checkbox" value="Akademik" id="sopDivAkd" checked>
+                                            <label class="form-check-label small" for="sopDivAkd">Akademik</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input sop-div-chk" type="checkbox" value="Divisi IT" id="sopDivIt">
+                                            <label class="form-check-label small" for="sopDivIt">Divisi IT</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input sop-div-chk" type="checkbox" value="Finance" id="sopDivFin">
+                                            <label class="form-check-label small" for="sopDivFin">Finance</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input sop-div-chk" type="checkbox" value="Marketing" id="sopDivMkt">
+                                            <label class="form-check-label small" for="sopDivMkt">Marketing</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input sop-div-chk" type="checkbox" value="HRD" id="sopDivHrd">
+                                            <label class="form-check-label small" for="sopDivHrd">HRD</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Sub-opsi Role Tertentu -->
+                                <div class="col-12 mt-2 d-none" id="sopRoleChecks">
+                                    <div class="small fw-semibold text-secondary mb-1">Pilih Role Target:</div>
+                                    <div class="d-flex flex-wrap gap-3 bg-white p-2 rounded-3 border">
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input sop-role-chk" type="checkbox" value="Kadiv Divisi" id="sopRoleKadiv" checked>
+                                            <label class="form-check-label small" for="sopRoleKadiv">Kadiv Divisi</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input sop-role-chk" type="checkbox" value="PIC Divisi" id="sopRolePic" checked>
+                                            <label class="form-check-label small" for="sopRolePic">PIC Divisi</label>
+                                        </div>
+                                        <div class="form-check form-check-inline mb-0">
+                                            <input class="form-check-input sop-role-chk" type="checkbox" value="Staf / Instruktur" id="sopRoleStaf">
+                                            <label class="form-check-label small" for="sopRoleStaf">Staf / Instruktur</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="mSopNote" class="form-label small fw-semibold" id="mSopNoteLabel">
+                                Catatan Pengesahan / Instruksi Revisi ke Pengaju SOP
+                            </label>
+                            <input type="text" class="form-control rounded-3" id="mSopNote"
+                                placeholder="Tuliskan catatan pengesahan atau poin yang wajib direvisi pengaju SOP...">
+                        </div>
+                    </div>
+
+                    <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
+                        <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold">
+                            <i class="bi bi-check2-circle me-1"></i> Simpan Keputusan SOP
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION CONTAINER
+         ========================================================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="actionToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+                    <span id="toastMessage">Perubahan berhasil disimpan.</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
+
+    <script>
+        // =========================================================
+        // 1. DATA TAB 1: DRAF PENGUMUMAN HR (STAF HRD [R] -> KADIV HRD [A])
+        // =========================================================
+        let announcementDrafts = [
+            {
+                id: 'ANN-01',
+                kode: 'ANN-2026-024',
+                judul: 'Jadwal Townhall Akhir Tahun Q4 2026 & Libur Natal',
+                entitas: 'ALL',
+                penyusun: 'Dewi Lestari (Staf HRD)',
+                rolePengaju: 'Staf HRD',
+                tglAjuan: '4 Des 2026',
+                ringkasan: 'Pemberitahuan pelaksanaan Townhall Q4 pada 18 Des 2026 di Aula Pusat Surabaya serta jadwal libur Natal 25–26 Des 2026.',
+                isiLengkap: 'Kepada seluruh rekan karyawan LEAP Surabaya (Entitas MIM & MUM),\n\nDengan ini diinformasikan bahwa:\n1. Townhall & Evaluasi Kinerja Q4 2026 akan dilaksanakan pada Jumat, 18 Desember 2026 pukul 14.00 WIB di Aula Utama Kantor Pusat Surabaya.\n2. Sehubungan dengan Hari Raya Natal, kegiatan operasional kantor dan kelas diliburkan pada tanggal 25–26 Desember 2026.',
+                groupingLabel: '',
+                status: 'pending', // pending | published | revision
+                catatanHRD: ''
+            },
+            {
+                id: 'ANN-02',
+                kode: 'ANN-2026-025',
+                judul: 'Penyesuaian Jam Shift & Piket Layanan Kelas Intensif Desember',
+                entitas: 'MIM',
+                penyusun: 'Dewi Lestari (Staf HRD)',
+                rolePengaju: 'Staf HRD',
+                tglAjuan: '5 Des 2026',
+                ringkasan: 'Pengaturan jadwal check-in instruktur dan staf akademik MIM selama periode kelas persiapan IELTS & TOEFL akhir tahun.',
+                isiLengkap: 'Khusus rekan-rekan divisi Akademik & operasional entitas MIM, selama periode kelas intensif Desember 2026 presensi kehadiran mengikuti jadwal sesi kelas masing-masing sesuai kalender akademik.',
+                groupingLabel: '',
+                status: 'pending',
+                catatanHRD: ''
+            },
+            {
+                id: 'ANN-03',
+                kode: 'ANN-2026-023',
+                judul: 'Batas Akhir Pengumpulan Penilaian KPI Kuartal IV 2026',
+                entitas: 'ALL',
+                penyusun: 'Dewi Lestari (Staf HRD)',
+                rolePengaju: 'Staf HRD',
+                tglAjuan: '1 Des 2026',
+                ringkasan: 'Seluruh Kadiv Divisi dan PIC dimohon menyelesaikan input skor KPI anggota tim paling lambat 10 Desember 2026.',
+                isiLengkap: 'Dalam rangka evaluasi kinerja akhir tahun 2026 dan pemetaan Talent Pool 2027, seluruh Kepala Divisi dan PIC pendamping diharapkan melengkapi penilaian KPI tim melalui modul KPI & Kinerja maksimal tanggal 10 Desember 2026.',
+                groupingLabel: 'Role Tertentu (Kadiv Divisi, PIC Divisi) · MIM & MUM',
+                status: 'published',
+                catatanHRD: 'Disetujui khusus untuk role Kadiv Divisi dan PIC Divisi.'
+            }
+        ];
+
+        // =========================================================
+        // 2. DATA TAB 2: DOKUMEN SOP / KEBIJAKAN PUBLIK (LINTAS DIVISI + KEPALA LEAP [C])
+        // =========================================================
+        let sopDrafts = [
+            {
+                id: 'SOP-01',
+                kode: 'SOP-AKD-004',
+                judul: 'SOP Penanganan Kelas Pengganti & Absensi Siswa Kelas Intensif',
+                entitas: 'MIM',
+                pengaju: 'Hendra Saputra (Kadiv Akademik)',
+                rolePengaju: 'Kadiv Divisi Lain',
+                divisiPengaju: 'Akademik',
+                versi: 'Rev. 1.0 · Berlaku 1 Jan 2027',
+                tglAjuan: '3 Des 2026',
+                masukanKepalaLeap: 'Kepala Leap [C]: "Setuju untuk diterapkan mulai Januari 2027. Pastikan batas konfirmasi instruktur pengganti maksimal H-2 jam sebelum sesi kelas dimulai agar admin akademik sempat mengabari siswa."',
+                hakAkses: 'View-Only di Dashboard Home',
+                isiLengkap: '1. Instruktur yang berhalangan hadir wajib mengajukan permohonan penggantian jadwal minimal H-2 jam sebelum sesi dimulai.\n2. PIC Akademik menunjuk instruktur pengganti yang memiliki sertifikasi setara.\n3. Seluruh jam mengajar pengganti dicatat otomatis untuk perhitungan tabungan jam kerja.',
+                groupingLabel: '',
+                status: 'pending', // pending | published | revision
+                catatanHRD: ''
+            },
+            {
+                id: 'SOP-02',
+                kode: 'SOP-IT-003',
+                judul: 'Kebijakan Keamanan Akun Leap, Akses Server & Serah Terima Perangkat',
+                entitas: 'ALL',
+                pengaju: 'Dimas Pratama (PIC Divisi IT)',
+                rolePengaju: 'PIC Divisi',
+                divisiPengaju: 'Divisi IT',
+                versi: 'Rev. 2.0 · Berlaku 10 Des 2026',
+                tglAjuan: '4 Des 2026',
+                masukanKepalaLeap: 'Kepala Leap [C]: "Pastikan prosedur pencabutan akses email dan sistem internal terhubung langsung dengan notifikasi Trigger IT pada modul Resign & Offboarding (C-10)."',
+                hakAkses: 'View & Unduh Salinan PDF',
+                isiLengkap: '1. Setiap karyawan wajib menjaga kerahasiaan kredensial akun Leap Surabaya dan mengaktifkan autentikasi dua langkah.\n2. Perubahan hak akses maupun pencabutan akun pasca-resign dilakukan oleh PIC IT berdasarkan persetujuan resmi Kadiv HRD.',
+                groupingLabel: '',
+                status: 'pending',
+                catatanHRD: ''
+            },
+            {
+                id: 'SOP-03',
+                kode: 'SOP-HR-006',
+                judul: 'SOP Pengajuan Lembur & Konversi Tabungan Jam Kerja',
+                entitas: 'ALL',
+                pengaju: 'Dewi Lestari (Staf HRD)',
+                rolePengaju: 'Staf HRD',
+                divisiPengaju: 'HRD',
+                versi: 'Rev. 2.1 · Berlaku 1 Des 2026',
+                tglAjuan: '28 Nov 2026',
+                masukanKepalaLeap: 'Kepala Leap [C]: "Sudah selaras dengan kebijakan operasional dan aturan ketenagakerjaan."',
+                hakAkses: 'View & Unduh Salinan PDF',
+                isiLengkap: 'Pengajuan lembur wajib disetujui Kadiv Divisi maksimal H-1 sebelum pelaksanaan. Kelebihan jam kerja terverifikasi masuk ke saldo Tabungan Jam Kerja karyawan.',
+                groupingLabel: 'Semua Karyawan · MIM & MUM',
+                status: 'published',
+                catatanHRD: 'Disahkan untuk seluruh karyawan MIM dan MUM.'
+            }
+        ];
+
+        // Switcher Entitas Top Navbar
+        function switchEntity(event, entityCode, label) {
+            if (event) event.preventDefault();
+            document.getElementById('currentRoleLabel').textContent = label;
+
+            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            const filterEntitasEl = document.getElementById('globalEntitasFilter');
+            if (filterEntitasEl) {
+                filterEntitasEl.value = entityCode;
+                renderAllTables();
+            }
+        }
+
+        // Helper Badge Entitas
+        function renderEntityBadge(entitas) {
+            if (entitas === 'MIM') return '<span class="badge-entity-mim">MIM</span>';
+            if (entitas === 'MUM') return '<span class="badge-entity-mum">MUM</span>';
+            return '<span class="badge-entity-all">MIM &amp; MUM</span>';
+        }
+
+        // Update Ringkasan KPI Cards & Tab Badges
+        function updateSummaryKPI() {
+            const annPending = announcementDrafts.filter(i => i.status === 'pending').length;
+            const sopPending = sopDrafts.filter(i => i.status === 'pending').length;
+            const revCount = announcementDrafts.filter(i => i.status === 'revision').length +
+                             sopDrafts.filter(i => i.status === 'revision').length;
+
+            document.getElementById('countAnnPending').textContent = annPending;
+            document.getElementById('badgeAnnTab').textContent = annPending;
+
+            document.getElementById('countSopPending').textContent = sopPending;
+            document.getElementById('badgeSopTab').textContent = sopPending;
+
+            document.getElementById('countRevision').textContent = revCount;
+        }
+
+        // Render Semua Tabel
+        function renderAllTables() {
+            const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
+            const entitas = document.getElementById('globalEntitasFilter').value;
+            const pengaju = document.getElementById('globalPengajuFilter').value;
+            const status = document.getElementById('globalStatusFilter').value;
+
+            renderAnnouncementDraftsTable(query, entitas, pengaju, status);
+            renderSopDraftsTable(query, entitas, pengaju, status);
+        }
+
+        // Render Tab 1: Review Pengumuman HR (Dari Staf HRD [R])
+        function renderAnnouncementDraftsTable(query, entitas, pengaju, status) {
+            const tbody = document.getElementById('announcementDraftTableBody');
+            const filtered = announcementDrafts.filter(item => {
+                const matchEntitas = entitas === 'ALL' || item.entitas === 'ALL' || item.entitas === entitas;
+                const matchPengaju = pengaju === 'ALL' || item.rolePengaju === pengaju;
+                const matchStatus = status === 'ALL' || item.status === status;
+                const matchQuery = !query ||
+                    item.judul.toLowerCase().includes(query) ||
+                    item.kode.toLowerCase().includes(query) ||
+                    item.penyusun.toLowerCase().includes(query);
+                return matchEntitas && matchPengaju && matchStatus && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada draf pengumuman HR yang sesuai filter.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                let statusBadge = '';
+                let btnHtml = '';
+
+                if (item.status === 'pending') {
+                    statusBadge = '<span class="status-pill status-pending"><i class="bi bi-hourglass-split"></i>Menunggu Review [A]</span>';
+                    btnHtml = `<button class="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onclick="openAnnModal('${item.id}')">Tinjau &amp; Setujui [A]</button>`;
+                } else if (item.status === 'published') {
+                    statusBadge = '<span class="status-pill status-published"><i class="bi bi-check-circle-fill"></i>Disetujui &amp; Tayang</span>';
+                    btnHtml = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openAnnModal('${item.id}')">Detail</button>`;
+                } else {
+                    statusBadge = '<span class="status-pill status-revision"><i class="bi bi-arrow-return-left"></i>Revisi ke Staf HRD</span>';
+                    btnHtml = `<button class="btn btn-outline-danger btn-sm rounded-3 px-3" onclick="openAnnModal('${item.id}')">Lihat Catatan</button>`;
+                }
+
+                const groupDisplay = item.groupingLabel
+                    ? `<span class="grouping-pill"><i class="bi bi-people-fill"></i>${item.groupingLabel}</span>`
+                    : '<span class="small text-secondary fst-italic">Ditentukan saat ACC [A]</span>';
+
+                return `
+                    <tr>
+                        <td style="max-width: 260px;">
+                            <span class="doc-code-box mb-1">${item.kode}</span>
+                            <div class="fw-bold text-dark">${item.judul}</div>
+                            <div class="small text-secondary">Diajukan: ${item.tglAjuan}</div>
+                        </td>
+                        <td>
+                            <div class="fw-semibold text-dark small">${item.penyusun}</div>
+                            <div class="mt-1">${renderEntityBadge(item.entitas)}</div>
+                        </td>
+                        <td style="max-width: 250px;">
+                            <div class="small text-secondary">${item.ringkasan}</div>
+                        </td>
+                        <td>${groupDisplay}</td>
+                        <td>${statusBadge}</td>
+                        <td class="text-end">${btnHtml}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Render Tab 2: Approval SOP & Kebijakan (Lintas Divisi + Konsultasi Kepala Leap [C])
+        function renderSopDraftsTable(query, entitas, pengaju, status) {
+            const tbody = document.getElementById('sopDraftTableBody');
+            const filtered = sopDrafts.filter(item => {
+                const matchEntitas = entitas === 'ALL' || item.entitas === 'ALL' || item.entitas === entitas;
+                const matchPengaju = pengaju === 'ALL' || item.rolePengaju === pengaju;
+                const matchStatus = status === 'ALL' || item.status === status;
+                const matchQuery = !query ||
+                    item.judul.toLowerCase().includes(query) ||
+                    item.kode.toLowerCase().includes(query) ||
+                    item.pengaju.toLowerCase().includes(query);
+                return matchEntitas && matchPengaju && matchStatus && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada usulan SOP / Kebijakan yang sesuai filter.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                let statusBadge = '';
+                let btnHtml = '';
+
+                if (item.status === 'pending') {
+                    statusBadge = '<span class="status-pill status-pending"><i class="bi bi-hourglass-split"></i>Menunggu ACC SOP [A]</span>';
+                    btnHtml = `<button class="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onclick="openSopModal('${item.id}')">Review &amp; ACC [A]</button>`;
+                } else if (item.status === 'published') {
+                    statusBadge = '<span class="status-pill status-published"><i class="bi bi-patch-check-fill"></i>Disahkan &amp; Tayang</span>';
+                    btnHtml = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openSopModal('${item.id}')">Detail</button>`;
+                } else {
+                    statusBadge = '<span class="status-pill status-revision"><i class="bi bi-arrow-return-left"></i>Dikembalikan Revisi</span>';
+                    btnHtml = `<button class="btn btn-outline-danger btn-sm rounded-3 px-3" onclick="openSopModal('${item.id}')">Lihat Revisi</button>`;
+                }
+
+                return `
+                    <tr>
+                        <td style="max-width: 250px;">
+                            <span class="doc-code-box mb-1">${item.kode}</span>
+                            <div class="fw-bold text-dark">${item.judul}</div>
+                            <div class="small text-secondary">${item.versi}</div>
+                        </td>
+                        <td>
+                            <div class="fw-semibold text-dark small">${item.pengaju}</div>
+                            <div class="mt-1">${renderEntityBadge(item.entitas)} <span class="small text-secondary ms-1">${item.divisiPengaju}</span></div>
+                        </td>
+                        <td style="max-width: 250px;">
+                            <div class="small text-warning-emphasis bg-warning-subtle p-2 rounded-3 border border-warning-subtle">
+                                <i class="bi bi-chat-left-quote-fill me-1"></i>${item.masukanKepalaLeap}
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge bg-light text-dark border" style="font-size: 0.74rem;">${item.hakAkses}</span>
+                        </td>
+                        <td>${statusBadge}</td>
+                        <td class="text-end">${btnHtml}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // =========================================================
+        // HELPER GROUPING DINAMIS (ALL / DIVISI TERTENTU / ROLE TERTENTU)
+        // =========================================================
+        function toggleGroupingDetail(prefix) {
+            const scope = document.getElementById(`${prefix}GroupScope`).value;
+            const divBox = document.getElementById(`${prefix}DivisiChecks`);
+            const roleBox = document.getElementById(`${prefix}RoleChecks`);
+
+            divBox.classList.add('d-none');
+            roleBox.classList.add('d-none');
+
+            if (scope === 'DIVISI') {
+                divBox.classList.remove('d-none');
+            } else if (scope === 'ROLE') {
+                roleBox.classList.remove('d-none');
+            }
+        }
+
+        function buildGroupingText(prefix) {
+            const entity = document.getElementById(`${prefix}GroupEntity`).value;
+            const scope = document.getElementById(`${prefix}GroupScope`).value;
+
+            if (scope === 'DIVISI') {
+                const checked = Array.from(document.querySelectorAll(`.${prefix}-div-chk:checked`)).map(c => c.value);
+                const listStr = checked.length > 0 ? checked.join(', ') : 'Semua Divisi';
+                return `Divisi Tertentu (${listStr}) · ${entity}`;
+            }
+            if (scope === 'ROLE') {
+                const checked = Array.from(document.querySelectorAll(`.${prefix}-role-chk:checked`)).map(c => c.value);
+                const listStr = checked.length > 0 ? checked.join(', ') : 'Semua Role';
+                return `Role Tertentu (${listStr}) · ${entity}`;
+            }
+            return `Semua Karyawan · ${entity}`;
+        }
+
+        // =========================================================
+        // MODAL 1 HANDLER: PENGUMUMAN HR (STAF HRD -> KADIV HRD [A])
+        // =========================================================
+        function openAnnModal(annId) {
+            const item = announcementDrafts.find(i => i.id === annId);
+            if (!item) return;
+
+            document.getElementById('activeAnnId').value = item.id;
+            document.getElementById('mAnnCode').textContent = item.kode;
+
+            const badge = document.getElementById('mAnnEntityBadge');
+            badge.textContent = item.entitas === 'ALL' ? 'MIM & MUM' : item.entitas;
+            badge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : (item.entitas === 'MUM' ? 'badge-entity-mum' : 'badge-entity-all');
+
+            document.getElementById('mAnnTitle').textContent = item.judul;
+            document.getElementById('mAnnAuthor').textContent = item.penyusun;
+            document.getElementById('mAnnDate').textContent = `Diajukan: ${item.tglAjuan}`;
+            document.getElementById('mAnnFullContent').innerHTML = item.isiLengkap.replace(/\n/g, '<br>');
+            document.getElementById('mAnnNote').value = item.catatanHRD || '';
+
+            document.getElementById('annGroupEntity').value = item.entitas === 'ALL' ? 'MIM & MUM' : item.entitas;
+            document.getElementById('annGroupScope').value = 'ALL';
+            toggleGroupingDetail('ann');
+
+            const defaultChoice = item.status === 'revision' ? 'revision' : 'published';
+            selectAnnChoice(defaultChoice);
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalReviewPengumuman')).show();
+        }
+
+        function selectAnnChoice(choice) {
+            document.getElementById('optAnnApprove').classList.remove('selected-approve');
+            document.getElementById('optAnnRevision').classList.remove('selected-revision');
+
+            const groupWrapper = document.getElementById('annGroupingWrapper');
+            const noteInput = document.getElementById('mAnnNote');
+
+            if (choice === 'published') {
+                document.getElementById('radioAnnApprove').checked = true;
+                document.getElementById('optAnnApprove').classList.add('selected-approve');
+                groupWrapper.classList.remove('d-none');
+                noteInput.required = false;
+            } else {
+                document.getElementById('radioAnnRevision').checked = true;
+                document.getElementById('optAnnRevision').classList.add('selected-revision');
+                groupWrapper.classList.add('d-none');
+                noteInput.required = true;
+            }
+        }
+
+        function submitAnnDecision(event) {
+            event.preventDefault();
+            const annId = document.getElementById('activeAnnId').value;
+            const choice = document.querySelector('input[name="annDecisionRadio"]:checked').value;
+            const note = document.getElementById('mAnnNote').value.trim();
+
+            const item = announcementDrafts.find(i => i.id === annId);
+            if (!item) return;
+
+            item.status = choice;
+            item.catatanHRD = note;
+
+            if (choice === 'published') {
+                const groupingText = buildGroupingText('ann');
+                const selectedEntity = document.getElementById('annGroupEntity').value;
+                item.groupingLabel = groupingText;
+                item.entitas = selectedEntity === 'MIM & MUM' ? 'ALL' : selectedEntity;
+
+                updateSummaryKPI();
+                renderAllTables();
+                bootstrap.Modal.getInstance(document.getElementById('modalReviewPengumuman')).hide();
+                showToast(`Pengumuman "${item.judul}" DISETUJUI! Sistem memfilter grouping (${groupingText}) & menayangkannya di Dashboard Home.`, 'success');
+            } else {
+                updateSummaryKPI();
+                renderAllTables();
+                bootstrap.Modal.getInstance(document.getElementById('modalReviewPengumuman')).hide();
+                showToast(`Draf "${item.judul}" dikembalikan ke Staf HRD ([R]) untuk revisi.`, 'danger');
+            }
+        }
+
+        // =========================================================
+        // MODAL 2 HANDLER: SOP / KEBIJAKAN (LINTAS DIVISI + KEPALA LEAP [C])
+        // =========================================================
+        function openSopModal(sopId) {
+            const item = sopDrafts.find(i => i.id === sopId);
+            if (!item) return;
+
+            document.getElementById('activeSopId').value = item.id;
+            document.getElementById('mSopCode').textContent = item.kode;
+
+            const badge = document.getElementById('mSopEntityBadge');
+            badge.textContent = item.entitas === 'ALL' ? 'MIM & MUM' : item.entitas;
+            badge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : (item.entitas === 'MUM' ? 'badge-entity-mum' : 'badge-entity-all');
+
+            document.getElementById('mSopTitle').textContent = item.judul;
+            document.getElementById('mSopAuthor').textContent = item.pengaju;
+            document.getElementById('mSopAuthorRole').textContent = `Peran Pengaju: ${item.rolePengaju} [R]`;
+            document.getElementById('mSopVersion').textContent = item.versi;
+            document.getElementById('mSopDate').textContent = `Diajukan: ${item.tglAjuan}`;
+            document.getElementById('mSopAccessRight').value = item.hakAkses;
+            document.getElementById('mSopKepalaLeapNote').textContent = item.masukanKepalaLeap;
+            document.getElementById('mSopFullContent').innerHTML = item.isiLengkap.replace(/\n/g, '<br>');
+            document.getElementById('mSopNote').value = item.catatanHRD || '';
+
+            document.getElementById('sopGroupEntity').value = item.entitas === 'ALL' ? 'MIM & MUM' : item.entitas;
+            document.getElementById('sopGroupScope').value = 'ALL';
+            toggleGroupingDetail('sop');
+
+            const defaultChoice = item.status === 'revision' ? 'revision' : 'published';
+            selectSopChoice(defaultChoice);
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalApprovalSOP')).show();
+        }
+
+        function selectSopChoice(choice) {
+            document.getElementById('optSopApprove').classList.remove('selected-approve');
+            document.getElementById('optSopRevision').classList.remove('selected-revision');
+
+            const groupWrapper = document.getElementById('sopGroupingWrapper');
+            const noteInput = document.getElementById('mSopNote');
+
+            if (choice === 'published') {
+                document.getElementById('radioSopApprove').checked = true;
+                document.getElementById('optSopApprove').classList.add('selected-approve');
+                groupWrapper.classList.remove('d-none');
+                noteInput.required = false;
+            } else {
+                document.getElementById('radioSopRevision').checked = true;
+                document.getElementById('optSopRevision').classList.add('selected-revision');
+                groupWrapper.classList.add('d-none');
+                noteInput.required = true;
+            }
+        }
+
+        function submitSopDecision(event) {
+            event.preventDefault();
+            const sopId = document.getElementById('activeSopId').value;
+            const choice = document.querySelector('input[name="sopDecisionRadio"]:checked').value;
+            const accessRight = document.getElementById('mSopAccessRight').value;
+            const note = document.getElementById('mSopNote').value.trim();
+
+            const item = sopDrafts.find(i => i.id === sopId);
+            if (!item) return;
+
+            item.hakAkses = accessRight;
+            item.status = choice;
+            item.catatanHRD = note;
+
+            if (choice === 'published') {
+                const groupingText = buildGroupingText('sop');
+                const selectedEntity = document.getElementById('sopGroupEntity').value;
+                item.groupingLabel = groupingText;
+                item.entitas = selectedEntity === 'MIM & MUM' ? 'ALL' : selectedEntity;
+
+                updateSummaryKPI();
+                renderAllTables();
+                bootstrap.Modal.getInstance(document.getElementById('modalApprovalSOP')).hide();
+                showToast(`SOP "${item.judul}" DISAHKAN! Sistem memfilter hak akses (${accessRight}) untuk grouping (${groupingText}) ke Dashboard Home.`, 'success');
+            } else {
+                updateSummaryKPI();
+                renderAllTables();
+                bootstrap.Modal.getInstance(document.getElementById('modalApprovalSOP')).hide();
+                showToast(`Dokumen SOP "${item.judul}" dikembalikan ke ${item.pengaju} untuk revisi.`, 'danger');
+            }
+        }
+
+        // Toast Helper
+        function showToast(message, type) {
+            const toastEl = document.getElementById('actionToast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = 'fs-5 bi ';
+            if (type === 'success') {
+                toastIcon.className += 'bi-check-circle-fill text-success';
+            } else if (type === 'info') {
+                toastIcon.className += 'bi-info-circle-fill text-info';
+            } else {
+                toastIcon.className += 'bi-exclamation-circle-fill text-danger';
+            }
+
+            const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 4600 });
+            toast.show();
+        }
+
+        // Inisialisasi awal
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSummaryKPI();
+            renderAllTables();
+        });
+    </script>
+
+</body>
+</html>

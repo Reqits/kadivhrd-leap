@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seleksi Pelamar - LEAP Surabaya</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- OverlayScrollbars -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+
+    <!-- AdminLTE 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+
+    <style>
+        :root {
+            --lte-sidebar-width: 275px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* =========================================================
+           CUSTOM SIDEBAR STYLING (Konsisten dengan index.html)
+           ========================================================= */
+        .app-sidebar {
+            background-color: #343a40 !important;
+            border-right: none;
+            width: var(--lte-sidebar-width);
+        }
+
+        .app-sidebar .sidebar-brand {
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 1.25rem;
+        }
+
+        .app-sidebar .brand-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .app-sidebar .brand-text {
+            color: #ffffff;
+            font-size: 1.22rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-menu {
+            padding: 0.4rem 0.85rem 1.25rem;
+        }
+
+        .sidebar-menu .nav-header {
+            font-size: 0.71rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            padding: 0.95rem 0.75rem 0.35rem;
+            margin-top: 0.1rem;
+        }
+
+        .sidebar-menu .nav-header:first-child {
+            padding-top: 0.55rem;
+        }
+
+        .sidebar-menu .nav-item {
+            margin-bottom: 0.2rem;
+        }
+
+        .sidebar-menu .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.56rem 0.85rem;
+            border-radius: 10px;
+            color: #d1d5db;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link .nav-icon {
+            font-size: 1.08rem;
+            width: 1.25rem;
+            text-align: center;
+            color: #9ca3af;
+            flex-shrink: 0;
+            transition: color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link p {
+            margin: 0;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: unset;
+        }
+
+        .sidebar-menu .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link:hover .nav-icon {
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link.active {
+            background-color: #3f5bd8 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(63, 91, 216, 0.35);
+        }
+
+        .sidebar-menu .nav-link.active .nav-icon {
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           TOP NAVBAR STYLING
+           ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            height: 62px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #0b66e4;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .candidate-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           STAT CARDS & CONTENT CONTAINERS
+           ========================================================= */
+        .stat-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 14px;
+            padding: 1.15rem 1.25rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .dash-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Filter Tabs */
+        .status-filter-pills .nav-link {
+            border-radius: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: #475569;
+            padding: 0.45rem 0.9rem;
+            border: 1px solid transparent;
+        }
+
+        .status-filter-pills .nav-link:hover {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .status-filter-pills .nav-link.active {
+            background-color: #eff6ff;
+            color: #0b66e4;
+            border-color: #bfdbfe;
+        }
+
+        /* Table Styling */
+        .applicant-table th {
+            font-size: 0.79rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.85rem 1rem;
+            white-space: nowrap;
+        }
+
+        .applicant-table td {
+            padding: 1rem;
+            vertical-align: middle;
+            font-size: 0.89rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .applicant-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .applicant-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Entity & Score Badges */
+        .badge-entity-mim {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .badge-entity-mum {
+            background-color: #ccfbf1;
+            color: #115e59;
+            font-weight: 700;
+            font-size: 0.72rem;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+        }
+
+        .score-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.25rem 0.65rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* Status Pills */
+        .status-pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.32rem 0.75rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-interview {
+            background-color: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .status-accepted {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-rejected {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Evaluator Card & Decision Radio Cards in Modal */
+        .evaluator-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+        }
+
+        .probing-box {
+            background-color: #fffbeb;
+            border-left: 3px solid #f59e0b;
+            border-radius: 0 10px 10px 0;
+            padding: 0.75rem 1rem;
+        }
+
+        .decision-option {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .decision-option:hover {
+            border-color: #94a3b8;
+            background-color: #f8fafc;
+        }
+
+        .decision-option.selected-accepted {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+        }
+
+        .decision-option.selected-rejected {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+    </style>
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+
+    <div class="app-wrapper">
+
+        <!-- =========================================================
+             TOP NAVBAR
+             ========================================================= -->
+        <nav class="app-header navbar navbar-expand bg-body">
+            <div class="container-fluid px-3">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                            <i class="bi bi-list fs-5"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Navbar: Entity Switcher & Profile -->
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-building text-secondary"></i>
+                            <span id="currentRoleLabel">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
+                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
+                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
+                            <span class="avatar-circle">KH</span>
+                            <span class="fw-medium d-none d-sm-inline">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-clock-history me-2"></i>Absensi Pribadi</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+             SIDEBAR KADIV HRD
+             ========================================================= -->
+        <aside class="app-sidebar shadow" data-bs-theme="dark">
+            <div class="sidebar-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-text">Leap Surabaya</span>
+                </a>
+            </div>
+
+            <div class="sidebar-wrapper">
+                <nav class="mt-1">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+
+                        <!-- KELOMPOK 1: HR MANAGEMENT -->
+                        <li class="nav-header">HR MANAGEMENT</li>
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="nav-icon bi bi-grid-1x2"></i>
+                                <p>Dashboard HRD</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 2: MANAJEMEN SDM -->
+                        <li class="nav-header">MANAJEMEN SDM</li>
+                        <li class="nav-item">
+                            <a href="budgetposisi.html" class="nav-link">
+                                <i class="nav-icon bi bi-clipboard-check"></i>
+                                <p>Approval Budget &amp; Posisi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="seleksipelamar.html" class="nav-link active">
+                                <i class="nav-icon bi bi-person-plus"></i>
+                                <p>Seleksi Pelamar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="probation.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>Probation &amp; Kontrak</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 3: OPERASIONAL HR -->
+                        <li class="nav-header">OPERASIONAL HR</li>
+                        <li class="nav-item">
+                            <a href="absenkalender.html" class="nav-link">
+                                <i class="nav-icon bi bi-clock"></i>
+                                <p>Absensi &amp; Kalender HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="perizinan.html" class="nav-link">
+                                <i class="nav-icon bi bi-calendar-check"></i>
+                                <p>Perizinan &amp; Lembur</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="kpi.html" class="nav-link">
+                                <i class="nav-icon bi bi-graph-up-arrow"></i>
+                                <p>KPI &amp; Kinerja</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sp.html" class="nav-link">
+                                <i class="nav-icon bi bi-exclamation-circle"></i>
+                                <p>Surat Peringatan</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 4: TALENTA & KEBIJAKAN -->
+                        <li class="nav-header">TALENTA &amp; KEBIJAKAN</li>
+                        <li class="nav-item">
+                            <a href="talentpool.html" class="nav-link">
+                                <i class="nav-icon bi bi-award"></i>
+                                <p>Pelatihan &amp; Talent Pool</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="resign.html" class="nav-link">
+                                <i class="nav-icon bi bi-box-arrow-right"></i>
+                                <p>Resign &amp; Offboarding</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pengumuman.html" class="nav-link">
+                                <i class="nav-icon bi bi-megaphone"></i>
+                                <p>Pengumuman &amp; SOP</p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN CONTENT
+             ========================================================= -->
+        <main class="app-main">
+
+            <!-- Content Header -->
+            <div class="app-content-header pt-3 pb-2">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div>
+                            <h2 class="fw-bold mb-1" style="font-size: 1.6rem; color: #0f172a;">Seleksi Pelamar</h2>
+                            <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                                Evaluasi hasil tes, catatan wawancara PIC, dan keputusan akhir penerimaan kandidat
+                            </p>
+                        </div>
+
+                        <nav aria-label="breadcrumb" class="ms-auto">
+                            <ol class="breadcrumb mb-0" style="font-size: 0.84rem;">
+                                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                                <li class="breadcrumb-item text-secondary">Manajemen SDM</li>
+                                <li class="breadcrumb-item active" aria-current="page">Seleksi Pelamar</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Body -->
+            <div class="app-content pb-4">
+                <div class="container-fluid px-3 px-lg-4">
+
+                    <!-- ROW 1: 4 RINGKASAN SELEKSI PELAMAR -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Menunggu Keputusan Akhir</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countPendingDecision">3</div>
+                                    <div class="text-warning small fw-medium mt-1">
+                                        <i class="bi bi-person-check me-1"></i>Siap diputuskan diterima/ditolak
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #fef3c7; color: #b45309;">
+                                    <i class="bi bi-hourglass-split"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Jadwal Wawancara Saya</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countMyInterview">2</div>
+                                    <div class="text-primary small fw-medium mt-1">
+                                        <i class="bi bi-mic me-1"></i>Ditugaskan sebagai PIC penilai
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #e0e7ff; color: #3730a3;">
+                                    <i class="bi bi-chat-square-text"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Kandidat Diterima</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countAccepted">2</div>
+                                    <div class="text-success small fw-medium mt-1">
+                                        <i class="bi bi-send-check me-1"></i>Notif IT &amp; GA otomatis terkirim
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #dcfce7; color: #15803d;">
+                                    <i class="bi bi-person-check-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Total Pelamar Aktif</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countTotalApplicants">6</div>
+                                    <div class="text-secondary small mt-1">
+                                        Dari 4 lowongan terbuka
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #ccfbf1; color: #0f766e;">
+                                    <i class="bi bi-people-fill"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2: FILTER & DATA TABLE PELAMAR -->
+                    <div class="dash-card">
+                        <div class="p-3 p-lg-4 border-bottom">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                                <!-- Status Pills -->
+                                <ul class="nav status-filter-pills gap-1" id="statusTabs">
+                                    <li class="nav-item">
+                                        <button class="nav-link active" data-status="ALL" onclick="setStatusFilter(this, 'ALL')">
+                                            Semua Pelamar
+                                        </button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link" data-status="pending_decision" onclick="setStatusFilter(this, 'pending_decision')">
+                                            Menunggu Keputusan
+                                        </button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link" data-status="my_interview" onclick="setStatusFilter(this, 'my_interview')">
+                                            Wawancara Saya
+                                        </button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link" data-status="accepted" onclick="setStatusFilter(this, 'accepted')">
+                                            Diterima
+                                        </button>
+                                    </li>
+                                    <li class="nav-item">
+                                        <button class="nav-link" data-status="rejected" onclick="setStatusFilter(this, 'rejected')">
+                                            Ditolak
+                                        </button>
+                                    </li>
+                                </ul>
+
+                                <!-- Search Box -->
+                                <div class="input-group input-group-sm" style="max-width: 270px;">
+                                    <span class="input-group-text bg-white border-end-0 text-secondary">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                    <input type="text" id="searchInput" class="form-control border-start-0 ps-0"
+                                        placeholder="Cari nama pelamar atau posisi..." oninput="renderTable()">
+                                </div>
+                            </div>
+
+                            <!-- Secondary Filters -->
+                            <div class="row g-2 align-items-center">
+                                <div class="col-12 col-sm-4 col-md-3">
+                                    <select id="filterEntitas" class="form-select form-select-sm rounded-3" onchange="renderTable()">
+                                        <option value="ALL">Entitas: Semua (MIM &amp; MUM)</option>
+                                        <option value="MIM">Entitas: MIM</option>
+                                        <option value="MUM">Entitas: MUM</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-4 col-md-4">
+                                    <select id="filterPosisi" class="form-select form-select-sm rounded-3" onchange="renderTable()">
+                                        <option value="ALL">Posisi: Semua Lowongan Aktif</option>
+                                        <option value="Frontend Developer (React)">Frontend Developer (React)</option>
+                                        <option value="Staff Pajak & Akuntansi">Staff Pajak &amp; Akuntansi</option>
+                                        <option value="Content Creator & Social Media">Content Creator &amp; Social Media</option>
+                                        <option value="Intern Graphic Designer">Intern Graphic Designer</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-4 col-md-3">
+                                    <select id="filterDivisi" class="form-select form-select-sm rounded-3" onchange="renderTable()">
+                                        <option value="ALL">Divisi: Semua Divisi</option>
+                                        <option value="Divisi IT">Divisi IT</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Marketing">Marketing</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-2 text-md-end">
+                                    <span class="text-secondary small" id="tableCountInfo">Menampilkan 6 pelamar</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Responsive Table -->
+                        <div class="table-responsive">
+                            <table class="table applicant-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Kandidat &amp; Posisi</th>
+                                        <th>Skor Tes &amp; Probing HR</th>
+                                        <th>Penilaian Pewawancara</th>
+                                        <th>Status &amp; Onboarding IT/GA</th>
+                                        <th class="text-end">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="applicantTableBody">
+                                    <!-- Diisi otomatis via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- =========================================================
+             FOOTER
+             ========================================================= -->
+        <footer class="app-footer d-flex flex-wrap justify-content-between align-items-center px-4 py-3 bg-white border-top">
+            <div>
+                <strong>&copy; 2026 Leap Surabaya.</strong> <span class="text-secondary">All rights reserved.</span>
+            </div>
+            <div class="text-secondary small">
+                Seleksi Pelamar
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- =========================================================
+         MODAL 1: EVALUASI WAWANCARA & KEPUTUSAN AKHIR PELAMAR
+         ========================================================= -->
+    <div class="modal fade" id="modalEvaluasiPelamar" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="candidate-avatar bg-primary-subtle text-primary fs-6" id="modalCandInitials">BS</div>
+                        <div>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <h5 class="modal-title fw-bold mb-0" id="modalCandName">Budi Santoso</h5>
+                                <span class="badge bg-light text-secondary border" id="modalCandCode">PEL-2026-081</span>
+                                <span id="modalCandEntity" class="badge-entity-mim">MIM</span>
+                                <span id="modalCandStatusBadge" class="status-pill status-pending">Menunggu Keputusan</span>
+                            </div>
+                            <div class="text-secondary small mt-1" id="modalCandSubtitle">
+                                Melamar posisi <strong>Frontend Developer (React)</strong> &middot; Divisi IT
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+
+                <div class="modal-body px-4 py-3">
+                    <!-- Strip Biodata, Skor Tes & Berkas -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-md-4">
+                            <div class="p-3 rounded-3 bg-light h-100">
+                                <div class="text-secondary small">Pendidikan &amp; Pengalaman</div>
+                                <div class="fw-semibold text-dark mt-1" id="modalCandEdu">S1 Teknik Informatika &middot; 2 Thn</div>
+                                <div class="text-secondary small" id="modalCandContact">budi.santoso@email.com &middot; 0812-3456-7890</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="p-3 rounded-3 bg-light h-100">
+                                <div class="text-secondary small">Skor Tes Skill</div>
+                                <div class="fs-5 fw-bold text-primary mt-1" id="modalCandTestScore">88 / 100</div>
+                                <div class="text-success small fw-medium">Lulus Passing Grade (75)</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-5">
+                            <div class="p-3 rounded-3 bg-light h-100 d-flex flex-column justify-content-between">
+                                <div class="text-secondary small mb-2">Berkas Lamaran &amp; Hasil Tes</div>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-dark rounded-3"
+                                        onclick="showToast('Membuka pratinjau berkas CV pelamar...', 'info')">
+                                        <i class="bi bi-file-earmark-pdf text-danger me-1"></i>Lihat CV
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-outline-dark rounded-3"
+                                        onclick="showToast('Membuka portofolio & lembar jawaban tes skill...', 'info')">
+                                        <i class="bi bi-folder2-open text-primary me-1"></i>Hasil Tes &amp; Portofolio
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Catatan Probing Awal Staf HRD -->
+                    <div class="mb-4">
+                        <h6 class="fw-bold small text-uppercase text-secondary mb-2">
+                            <i class="bi bi-journal-text me-1 text-warning"></i>Catatan Probing Awal (Staf HRD)
+                        </h6>
+                        <div class="probing-box small text-dark" id="modalProbingNote">
+                            <!-- Diisi via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Rekap Penilaian PIC & Kadiv Divisi + Form Wawancara Kadiv HRD -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-12 col-lg-7">
+                            <h6 class="fw-bold small text-uppercase text-secondary mb-2">
+                                <i class="bi bi-people me-1 text-primary"></i>Rekap Penilaian &amp; Masukan Pewawancara
+                            </h6>
+                            <div class="d-flex flex-column gap-2" id="modalEvaluatorList">
+                                <!-- Diisi via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Form Input Catatan Wawancara Kadiv HRD (Jika Kadiv HRD menjadi PIC Penilai) -->
+                        <div class="col-12 col-lg-5">
+                            <div class="border rounded-4 p-3 bg-light h-100">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <h6 class="fw-bold small text-uppercase text-primary mb-0">
+                                        <i class="bi bi-pencil-square me-1"></i>Catatan Wawancara Kadiv HRD
+                                    </h6>
+                                    <span class="badge bg-primary-subtle text-primary" id="badgeKadivInterviewer">PIC Penilai</span>
+                                </div>
+                                <p class="text-secondary small mb-2">
+                                    Isi skor dan observasi wawancara akhir sebelum menetapkan keputusan penerimaan.
+                                </p>
+
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold mb-1">Skor Wawancara HRD (1 - 100)</label>
+                                    <input type="number" class="form-control form-control-sm rounded-3" id="kadivInterviewScore"
+                                        min="1" max="100" placeholder="Contoh: 90">
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small fw-semibold mb-1">Observasi Budaya &amp; Komitmen</label>
+                                    <textarea class="form-control form-control-sm rounded-3" id="kadivInterviewNote" rows="3"
+                                        placeholder="Tuliskan hasil probing budaya kerja, kesiapan bergabung, dan negosiasi ekspektasi..."></textarea>
+                                </div>
+                                <button type="button" class="btn btn-sm btn-outline-primary rounded-3 w-100 fw-semibold"
+                                    onclick="saveKadivInterviewNote()">
+                                    <i class="bi bi-save me-1"></i> Simpan Catatan Wawancara
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-3">
+
+                    <!-- Keputusan Akhir Kadiv HRD -->
+                    <form id="formKeputusanPelamar" onsubmit="submitApplicantDecision(event)">
+                        <input type="hidden" id="activeCandidateId">
+                        <h6 class="fw-bold mb-2">Keputusan Akhir Penerimaan Kandidat</h6>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-md-6">
+                                <div class="decision-option selected-accepted" id="optAcceptCand" onclick="selectCandDecision('accepted')">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-check-input mt-0" type="radio" name="candDecisionRadio" id="radioAcceptCand" value="accepted" checked>
+                                        <label class="fw-bold text-success mb-0" for="radioAcceptCand">
+                                            Terima Kandidat (Lolos Seleksi)
+                                        </label>
+                                    </div>
+                                    <div class="text-secondary small mt-1">
+                                        Sistem otomatis mengirim notifikasi persiapan fasilitas ke <strong>Tim IT &amp; GA</strong>, serta meneruskan ke Staf HRD untuk penerbitan LEAP ID &amp; kontrak training.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="decision-option" id="optRejectCand" onclick="selectCandDecision('rejected')">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-check-input mt-0" type="radio" name="candDecisionRadio" id="radioRejectCand" value="rejected">
+                                        <label class="fw-bold text-danger mb-0" for="radioRejectCand">
+                                            Tolak Kandidat
+                                        </label>
+                                    </div>
+                                    <div class="text-secondary small mt-1">
+                                        Kandidat dinyatakan belum memenuhi kualifikasi posisi. Notifikasi penolakan resmi akan dikirimkan kepada pelamar.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-1">
+                            <label for="candDecisionRemark" class="form-label small fw-semibold">Catatan Keputusan &amp; Tanggal Mulai Rencana</label>
+                            <input type="text" class="form-control rounded-3" id="candDecisionRemark"
+                                placeholder="Contoh: Diterima mulai tanggal 15 Desember 2026, mohon Staf HRD siapkan kontrak training 3 bulan.">
+                        </div>
+                    </form>
+                </div>
+
+                <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
+                    <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Tutup</button>
+                    <button type="submit" form="formKeputusanPelamar" class="btn btn-primary rounded-3 px-4 fw-semibold">
+                        <i class="bi bi-check2-circle me-1"></i> Tetapkan Keputusan Akhir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         TOAST NOTIFICATION CONTAINER
+         ========================================================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="actionToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+                    <span id="toastMessage">Keputusan berhasil disimpan.</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
+
+    <script>
+        // Data Simulasi Pelamar (Sinkron dengan Modul 1 RACI, C-02, dan C-03)
+        let applicantsData = [
+            {
+                id: 'PEL-2026-081',
+                nama: 'Budi Santoso',
+                inisial: 'BS',
+                avatarBg: '#dbeafe',
+                avatarColor: '#1d4ed8',
+                posisi: 'Frontend Developer (React)',
+                entitas: 'MIM',
+                divisi: 'Divisi IT',
+                pendidikan: 'S1 Teknik Informatika · Pengalaman 2 Tahun',
+                kontak: 'budi.santoso@email.com · 0812-3456-7890',
+                skorTes: 88,
+                probingHR: 'Staf HRD: "Komunikasi sangat jelas, domisili Surabaya Timur, siap bergabung dalam 2 minggu (notice period selesai 14 Des)."',
+                isKadivInterviewer: true,
+                kadivScore: '',
+                kadivNote: '',
+                evaluators: [
+                    {
+                        role: 'PIC Teknis IT (Dimas)',
+                        skor: 90,
+                        rekomendasi: 'Direkomendasikan',
+                        catatan: 'Penguasaan React & integrasi REST API sangat rapi. Selesai live coding lebih cepat dari durasi.'
+                    },
+                    {
+                        role: 'Kadiv IT (Rendra Wijaya)',
+                        skor: 87,
+                        rekomendasi: 'Direkomendasikan',
+                        catatan: 'Cocok dengan ritme kerja tim produk MIM. Siap handle dashboard internal.'
+                    }
+                ],
+                status: 'pending_decision',
+                notifITGA: false,
+                waktuTrigger: '',
+                catatanKeputusan: ''
+            },
+            {
+                id: 'PEL-2026-080',
+                nama: 'Anisa Rahmawati',
+                inisial: 'AR',
+                avatarBg: '#fce7f3',
+                avatarColor: '#be185d',
+                posisi: 'Content Creator & Social Media',
+                entitas: 'MUM',
+                divisi: 'Marketing',
+                pendidikan: 'S1 Ilmu Komunikasi · Pengalaman 1,5 Tahun',
+                kontak: 'anisa.rahma@email.com · 0857-9910-2211',
+                skorTes: 85,
+                probingHR: 'Staf HRD: "Portofolio video edukasi relevan dengan audiens MUM, bersedia liputan event di luar jam reguler dengan skema tabungan jam."',
+                isKadivInterviewer: true,
+                kadivScore: '',
+                kadivNote: '',
+                evaluators: [
+                    {
+                        role: 'Kadiv Marketing (Nadia Kusuma)',
+                        skor: 89,
+                        rekomendasi: 'Sangat Direkomendasikan',
+                        catatan: 'Ide konten segar dan cepat tangkap brief brand MUM.'
+                    }
+                ],
+                status: 'my_interview',
+                notifITGA: false,
+                waktuTrigger: '',
+                catatanKeputusan: ''
+            },
+            {
+                id: 'PEL-2026-079',
+                nama: 'Fajar Nugroho',
+                inisial: 'FN',
+                avatarBg: '#fef3c7',
+                avatarColor: '#b45309',
+                posisi: 'Frontend Developer (React)',
+                entitas: 'MIM',
+                divisi: 'Divisi IT',
+                pendidikan: 'D4 Teknik Komputer · Pengalaman 1 Tahun',
+                kontak: 'fajar.nugroho@email.com · 0813-5544-1122',
+                skorTes: 79,
+                probingHR: 'Staf HRD: "Domisili Sidoarjo, ekspektasi gaji sesuai plafon yang disetujui."',
+                isKadivInterviewer: false,
+                kadivScore: '',
+                kadivNote: '',
+                evaluators: [
+                    {
+                        role: 'PIC Teknis IT (Dimas)',
+                        skor: 78,
+                        rekomendasi: 'Cadangan',
+                        catatan: 'Fundamental CSS baik, namun masih perlu pendampingan untuk manajemen state kompleks.'
+                    },
+                    {
+                        role: 'Kadiv IT (Rendra Wijaya)',
+                        skor: 80,
+                        rekomendasi: 'Cadangan',
+                        catatan: 'Bisa dipertimbangkan jika kuota 2 orang dibuka penuh.'
+                    }
+                ],
+                status: 'pending_decision',
+                notifITGA: false,
+                waktuTrigger: '',
+                catatanKeputusan: ''
+            },
+            {
+                id: 'PEL-2026-078',
+                nama: 'Clarissa Putri',
+                inisial: 'CP',
+                avatarBg: '#dcfce7',
+                avatarColor: '#15803d',
+                posisi: 'Staff Pajak & Akuntansi',
+                entitas: 'MUM',
+                divisi: 'Finance',
+                pendidikan: 'S1 Akuntansi (Brevet A & B) · Pengalaman 3 Tahun',
+                kontak: 'clarissa.putri@email.com · 0821-7788-3344',
+                skorTes: 92,
+                probingHR: 'Staf HRD: "Sangat teliti, terbiasa menggunakan e-Faktur dan rekonsiliasi pajak bulanan."',
+                isKadivInterviewer: true,
+                kadivScore: '91',
+                kadivNote: 'Integritas baik, siap mulai tanggal 15 Desember 2026.',
+                evaluators: [
+                    {
+                        role: 'Kadiv Finance (Ratna Dewi)',
+                        skor: 93,
+                        rekomendasi: 'Direkomendasikan',
+                        catatan: 'Hasil studi kasus pajak akurat 100%, siap langsung bekerja.'
+                    }
+                ],
+                status: 'accepted',
+                notifITGA: true,
+                waktuTrigger: '3 Des 2026, 14:20 WIB',
+                catatanKeputusan: 'Diterima mulai 15 Des 2026. Kontrak training 3 bulan.'
+            },
+            {
+                id: 'PEL-2026-077',
+                nama: 'Galih Pratama',
+                inisial: 'GP',
+                avatarBg: '#e0e7ff',
+                avatarColor: '#3730a3',
+                posisi: 'Intern Graphic Designer',
+                entitas: 'MIM',
+                divisi: 'Marketing',
+                pendidikan: 'Mahasiswa Semester 7 DKV',
+                kontak: 'galih.dkv@email.com · 0896-1122-3344',
+                skorTes: 86,
+                probingHR: 'Staf HRD: "Jadwal kuliah sudah tinggal skripsi, bisa hadir penuh Senin-Jumat."',
+                isKadivInterviewer: false,
+                kadivScore: '',
+                kadivNote: '',
+                evaluators: [
+                    {
+                        role: 'Kadiv Marketing (Nadia Kusuma)',
+                        skor: 88,
+                        rekomendasi: 'Direkomendasikan',
+                        catatan: 'Layout desain bersih dan cepat mengeksekusi revisi.'
+                    }
+                ],
+                status: 'accepted',
+                notifITGA: true,
+                waktuTrigger: '2 Des 2026, 10:15 WIB',
+                catatanKeputusan: 'Diterima untuk program magang 3 bulan mulai 10 Des 2026.'
+            },
+            {
+                id: 'PEL-2026-076',
+                nama: 'Kevin Wijaya',
+                inisial: 'KW',
+                avatarBg: '#f1f5f9',
+                avatarColor: '#475569',
+                posisi: 'Staff Pajak & Akuntansi',
+                entitas: 'MUM',
+                divisi: 'Finance',
+                pendidikan: 'S1 Manajemen · Pengalaman 1 Tahun',
+                kontak: 'kevin.wijaya@email.com · 0878-6655-4433',
+                skorTes: 64,
+                probingHR: 'Staf HRD: "Belum memiliki sertifikat Brevet A & B."',
+                isKadivInterviewer: false,
+                kadivScore: '',
+                kadivNote: '',
+                evaluators: [
+                    {
+                        role: 'Kadiv Finance (Ratna Dewi)',
+                        skor: 65,
+                        rekomendasi: 'Tidak Direkomendasikan',
+                        catatan: 'Belum memenuhi syarat kualifikasi perpajakan.'
+                    }
+                ],
+                status: 'rejected',
+                notifITGA: false,
+                waktuTrigger: '',
+                catatanKeputusan: 'Belum memenuhi syarat minimal Brevet A & B.'
+            }
+        ];
+
+        let currentStatusFilter = 'ALL';
+
+        // Switcher Entitas di Top Navbar
+        function switchEntity(event, entityCode, label) {
+            if (event) event.preventDefault();
+            document.getElementById('currentRoleLabel').textContent = label;
+
+            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            const filterEntitasEl = document.getElementById('filterEntitas');
+            if (filterEntitasEl) {
+                filterEntitasEl.value = entityCode;
+                renderTable();
+            }
+        }
+
+        // Filter Status Tabs
+        function setStatusFilter(btnEl, status) {
+            currentStatusFilter = status;
+            document.querySelectorAll('#statusTabs .nav-link').forEach(btn => btn.classList.remove('active'));
+            btnEl.classList.add('active');
+            renderTable();
+        }
+
+        // Update Ringkasan KPI Cards
+        function updateSummaryAndLogs() {
+            const pendingCount = applicantsData.filter(a => a.status === 'pending_decision').length;
+            const myInterviewCount = applicantsData.filter(a => a.status === 'my_interview' || (a.isKadivInterviewer && a.status === 'pending_decision' && !a.kadivNote)).length;
+            const acceptedList = applicantsData.filter(a => a.status === 'accepted');
+
+            document.getElementById('countPendingDecision').textContent = pendingCount;
+            document.getElementById('countMyInterview').textContent = myInterviewCount;
+            document.getElementById('countAccepted').textContent = acceptedList.length;
+            document.getElementById('countTotalApplicants').textContent = applicantsData.length;
+        }
+
+        // Render Tabel Pelamar
+        function renderTable() {
+            const tbody = document.getElementById('applicantTableBody');
+            const entitasFilter = document.getElementById('filterEntitas').value;
+            const posisiFilter = document.getElementById('filterPosisi').value;
+            const divisiFilter = document.getElementById('filterDivisi').value;
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+
+            const filtered = applicantsData.filter(item => {
+                let matchStatus = true;
+                if (currentStatusFilter === 'my_interview') {
+                    matchStatus = item.isKadivInterviewer && item.status !== 'accepted' && item.status !== 'rejected';
+                } else if (currentStatusFilter !== 'ALL') {
+                    matchStatus = item.status === currentStatusFilter;
+                }
+
+                const matchEntitas = entitasFilter === 'ALL' || item.entitas === entitasFilter;
+                const matchPosisi = posisiFilter === 'ALL' || item.posisi === posisiFilter;
+                const matchDivisi = divisiFilter === 'ALL' || item.divisi === divisiFilter;
+                const matchSearch = !searchQuery ||
+                    item.nama.toLowerCase().includes(searchQuery) ||
+                    item.posisi.toLowerCase().includes(searchQuery) ||
+                    item.id.toLowerCase().includes(searchQuery);
+
+                return matchStatus && matchEntitas && matchPosisi && matchDivisi && matchSearch;
+            });
+
+            document.getElementById('tableCountInfo').textContent = `Menampilkan ${filtered.length} pelamar`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-secondary">
+                            <i class="bi bi-person-x fs-2 d-block mb-2"></i>
+                            Tidak ada data pelamar yang sesuai dengan filter saat ini.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                const entityBadge = item.entitas === 'MIM'
+                    ? '<span class="badge-entity-mim">MIM</span>'
+                    : '<span class="badge-entity-mum">MUM</span>';
+
+                const scoreClass = item.skorTes >= 80
+                    ? 'bg-success-subtle text-success'
+                    : (item.skorTes >= 75 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-danger-subtle text-danger');
+
+                const avgEvalScore = item.evaluators.length > 0
+                    ? Math.round(item.evaluators.reduce((sum, e) => sum + e.skor, 0) / item.evaluators.length)
+                    : '-';
+
+                let statusBadge = '';
+                let notifBadge = '<span class="text-secondary small">&mdash;</span>';
+                let actionBtn = '';
+
+                if (item.status === 'pending_decision') {
+                    statusBadge = '<span class="status-pill status-pending"><i class="bi bi-clock-fill"></i>Menunggu Keputusan</span>';
+                    actionBtn = `<button class="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onclick="openEvaluationModal('${item.id}')">Evaluasi &amp; Putuskan</button>`;
+                } else if (item.status === 'my_interview') {
+                    statusBadge = '<span class="status-pill status-interview"><i class="bi bi-mic-fill"></i>Jadwal Wawancara Anda</span>';
+                    actionBtn = `<button class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-medium" onclick="openEvaluationModal('${item.id}')">Input Nilai &amp; Putuskan</button>`;
+                } else if (item.status === 'accepted') {
+                    statusBadge = '<span class="status-pill status-accepted"><i class="bi bi-check-circle-fill"></i>Diterima</span>';
+                    notifBadge = `<div class="small text-success fw-semibold"><i class="bi bi-bell-fill me-1"></i>Notif IT &amp; GA Terkirim</div>`;
+                    actionBtn = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openEvaluationModal('${item.id}')">Detail</button>`;
+                } else {
+                    statusBadge = '<span class="status-pill status-rejected"><i class="bi bi-x-circle-fill"></i>Ditolak</span>';
+                    actionBtn = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openEvaluationModal('${item.id}')">Detail</button>`;
+                }
+
+                const kadivTag = item.isKadivInterviewer
+                    ? `<span class="badge bg-primary-subtle text-primary border border-primary-subtle mt-1"><i class="bi bi-person-badge me-1"></i>Anda Pewawancara</span>`
+                    : '';
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="candidate-avatar" style="background-color: ${item.avatarBg}; color: ${item.avatarColor};">
+                                    ${item.inisial}
+                                </div>
+                                <div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="fw-bold text-dark">${item.nama}</span>
+                                        <span class="text-secondary small">${item.id}</span>
+                                    </div>
+                                    <div class="small text-dark mt-0.5">${item.posisi}</div>
+                                    <div class="d-flex align-items-center gap-2 mt-1">
+                                        ${entityBadge}
+                                        <span class="text-secondary small">${item.divisi}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="score-pill ${scoreClass}">Tes Skill: ${item.skorTes}/100</span>
+                            <div class="text-secondary small mt-1 text-truncate" style="max-width: 240px;" title="${item.probingHR}">
+                                ${item.probingHR}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="fw-semibold text-dark">Rata-rata PIC: <span class="text-primary">${avgEvalScore}/100</span> (${item.evaluators.length} penilai)</div>
+                            ${kadivTag}
+                        </td>
+                        <td>
+                            <div>${statusBadge}</div>
+                            <div class="mt-1">${notifBadge}</div>
+                        </td>
+                        <td class="text-end">${actionBtn}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Buka Modal Evaluasi & Keputusan Akhir
+        function openEvaluationModal(candId) {
+            const cand = applicantsData.find(a => a.id === candId);
+            if (!cand) return;
+
+            document.getElementById('activeCandidateId').value = cand.id;
+            document.getElementById('modalCandInitials').textContent = cand.inisial;
+            document.getElementById('modalCandInitials').style.backgroundColor = cand.avatarBg;
+            document.getElementById('modalCandInitials').style.color = cand.avatarColor;
+            document.getElementById('modalCandName').textContent = cand.nama;
+            document.getElementById('modalCandCode').textContent = cand.id;
+
+            const entityBadge = document.getElementById('modalCandEntity');
+            entityBadge.textContent = cand.entitas;
+            entityBadge.className = cand.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
+
+            const statusBadge = document.getElementById('modalCandStatusBadge');
+            if (cand.status === 'pending_decision') {
+                statusBadge.className = 'status-pill status-pending';
+                statusBadge.textContent = 'Menunggu Keputusan';
+            } else if (cand.status === 'my_interview') {
+                statusBadge.className = 'status-pill status-interview';
+                statusBadge.textContent = 'Jadwal Wawancara Anda';
+            } else if (cand.status === 'accepted') {
+                statusBadge.className = 'status-pill status-accepted';
+                statusBadge.textContent = 'Diterima';
+            } else {
+                statusBadge.className = 'status-pill status-rejected';
+                statusBadge.textContent = 'Ditolak';
+            }
+
+            document.getElementById('modalCandSubtitle').innerHTML = `Melamar posisi <strong>${cand.posisi}</strong> &middot; ${cand.divisi}`;
+            document.getElementById('modalCandEdu').textContent = cand.pendidikan;
+            document.getElementById('modalCandContact').textContent = cand.kontak;
+            document.getElementById('modalCandTestScore').textContent = `${cand.skorTes} / 100`;
+            document.getElementById('modalProbingNote').textContent = cand.probingHR;
+
+            // Render Daftar Evaluasi Pewawancara
+            document.getElementById('modalEvaluatorList').innerHTML = cand.evaluators.map(ev => `
+                <div class="evaluator-card">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-bold text-dark small">${ev.role}</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-primary-subtle text-primary">Skor: ${ev.skor}/100</span>
+                            <span class="badge bg-light text-dark border">${ev.rekomendasi}</span>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mb-0">${ev.catatan}</p>
+                </div>
+            `).join('');
+
+            // Isi form wawancara Kadiv HRD
+            document.getElementById('kadivInterviewScore').value = cand.kadivScore || '';
+            document.getElementById('kadivInterviewNote').value = cand.kadivNote || '';
+            document.getElementById('badgeKadivInterviewer').textContent = cand.isKadivInterviewer ? 'Ditugaskan PIC Penilai' : 'Opsional';
+
+            document.getElementById('candDecisionRemark').value = cand.catatanKeputusan || '';
+
+            const defaultDecision = cand.status === 'rejected' ? 'rejected' : 'accepted';
+            selectCandDecision(defaultDecision);
+
+            const modalEl = document.getElementById('modalEvaluasiPelamar');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        // Simpan Catatan Wawancara Kadiv HRD
+        function saveKadivInterviewNote() {
+            const candId = document.getElementById('activeCandidateId').value;
+            const cand = applicantsData.find(a => a.id === candId);
+            if (!cand) return;
+
+            const scoreVal = document.getElementById('kadivInterviewScore').value.trim();
+            const noteVal = document.getElementById('kadivInterviewNote').value.trim();
+
+            if (!scoreVal && !noteVal) {
+                showToast('Isi skor atau catatan wawancara terlebih dahulu.', 'info');
+                return;
+            }
+
+            cand.kadivScore = scoreVal;
+            cand.kadivNote = noteVal;
+
+            if (cand.status === 'my_interview') {
+                cand.status = 'pending_decision';
+            }
+
+            updateSummaryAndLogs();
+            renderTable();
+            showToast(`Catatan wawancara Kadiv HRD untuk ${cand.nama} berhasil disimpan.`, 'success');
+        }
+
+        // Pilih Opsi Keputusan Akhir
+        function selectCandDecision(choice) {
+            document.getElementById('optAcceptCand').classList.remove('selected-accepted');
+            document.getElementById('optRejectCand').classList.remove('selected-rejected');
+
+            if (choice === 'accepted') {
+                document.getElementById('radioAcceptCand').checked = true;
+                document.getElementById('optAcceptCand').classList.add('selected-accepted');
+            } else {
+                document.getElementById('radioRejectCand').checked = true;
+                document.getElementById('optRejectCand').classList.add('selected-rejected');
+            }
+        }
+
+        // Tetapkan Keputusan Akhir Kandidat (Diterima -> Trigger IT & GA)
+        function submitApplicantDecision(event) {
+            event.preventDefault();
+            const candId = document.getElementById('activeCandidateId').value;
+            const choice = document.querySelector('input[name="candDecisionRadio"]:checked').value;
+            const remark = document.getElementById('candDecisionRemark').value.trim();
+
+            const cand = applicantsData.find(a => a.id === candId);
+            if (!cand) return;
+
+            // Simpan juga catatan wawancara jika sempat diisi sebelum klik simpan akhir
+            const scoreVal = document.getElementById('kadivInterviewScore').value.trim();
+            const noteVal = document.getElementById('kadivInterviewNote').value.trim();
+            if (scoreVal) cand.kadivScore = scoreVal;
+            if (noteVal) cand.kadivNote = noteVal;
+
+            cand.status = choice;
+            cand.catatanKeputusan = remark;
+
+            if (choice === 'accepted') {
+                cand.notifITGA = true;
+                cand.waktuTrigger = '4 Des 2026, 13:20 WIB';
+            } else {
+                cand.notifITGA = false;
+                cand.waktuTrigger = '';
+            }
+
+            updateSummaryAndLogs();
+            renderTable();
+
+            bootstrap.Modal.getInstance(document.getElementById('modalEvaluasiPelamar')).hide();
+
+            if (choice === 'accepted') {
+                showToast(`${cand.nama} resmi DITERIMA! Notifikasi otomatis terkirim ke Tim IT, GA, dan Staf HRD.`, 'success');
+            } else {
+                showToast(`Status ${cand.nama} diperbarui menjadi Ditolak.`, 'danger');
+            }
+        }
+
+        // Toast Notification Helper
+        function showToast(message, type) {
+            const toastEl = document.getElementById('actionToast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = 'fs-5 bi ';
+            if (type === 'success') {
+                toastIcon.className += 'bi-check-circle-fill text-success';
+            } else if (type === 'info') {
+                toastIcon.className += 'bi-info-circle-fill text-info';
+            } else {
+                toastIcon.className += 'bi-x-circle-fill text-danger';
+            }
+
+            const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 4400 });
+            toast.show();
+        }
+
+        // Inisialisasi awal
+        window.addEventListener('DOMContentLoaded', () => {
+            updateSummaryAndLogs();
+            renderTable();
+        });
+    </script>
+
+</body>
+</html>

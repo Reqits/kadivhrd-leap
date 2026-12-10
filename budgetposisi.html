@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Budget & Posisi - LEAP Surabaya</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- OverlayScrollbars -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+
+    <!-- AdminLTE 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+
+    <style>
+        :root {
+            --lte-sidebar-width: 275px;
+            --leap-blue: #3f5bd8;
+            --leap-blue-dark: #2847c7;
+            --page-bg: #f4f6f9;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-soft: #e8edf3;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--page-bg);
+            color: var(--text-main);
+        }
+
+        /* SIDEBAR */
+        .app-sidebar {
+            width: var(--lte-sidebar-width);
+            background: #343a40 !important;
+            border-right: 0;
+        }
+
+        .app-sidebar .sidebar-brand {
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            padding: 0 1.25rem;
+        }
+
+        .app-sidebar .brand-link {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .app-sidebar .brand-text {
+            color: #fff;
+            font-size: 1.22rem;
+            font-weight: 600;
+            letter-spacing: -.01em;
+        }
+
+        .sidebar-menu { padding: .4rem .85rem 1.25rem; }
+
+        .sidebar-menu .nav-header {
+            padding: .95rem .75rem .35rem;
+            margin-top: .1rem;
+            color: #9ca3af;
+            font-size: .71rem;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        .sidebar-menu .nav-header:first-child { padding-top: .55rem; }
+        .sidebar-menu .nav-item { margin-bottom: .2rem; }
+
+        .sidebar-menu .nav-link {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: .56rem .85rem;
+            border-radius: 10px;
+            color: #d1d5db;
+            font-size: .9rem;
+            font-weight: 500;
+            transition: background-color .16s ease, color .16s ease;
+        }
+
+        .sidebar-menu .nav-link .nav-icon {
+            width: 1.25rem;
+            flex-shrink: 0;
+            color: #9ca3af;
+            font-size: 1.08rem;
+            text-align: center;
+        }
+
+        .sidebar-menu .nav-link p {
+            margin: 0;
+            line-height: 1.3;
+            white-space: nowrap;
+        }
+
+        .sidebar-menu .nav-link:hover {
+            color: #fff;
+            background: rgba(255,255,255,.07);
+        }
+
+        .sidebar-menu .nav-link:hover .nav-icon { color: #fff; }
+
+        .sidebar-menu .nav-link.active {
+            color: #fff !important;
+            background: var(--leap-blue) !important;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(63,91,216,.30);
+        }
+
+        .sidebar-menu .nav-link.active .nav-icon { color: #fff !important; }
+
+        /* NAVBAR */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            height: 62px;
+            background: #fff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #0b66e4;
+            color: #fff;
+            font-size: .8rem;
+            font-weight: 700;
+        }
+
+        /* PAGE HEADER */
+        .page-title {
+            margin-bottom: .25rem;
+            color: #0f172a;
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: -.035em;
+        }
+
+        .page-description {
+            max-width: 760px;
+            color: var(--text-muted);
+            font-size: .88rem;
+        }
+
+        /* SUMMARY CARDS */
+        .summary-card {
+            position: relative;
+            min-height: 124px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.05rem 1.15rem;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 13px;
+            box-shadow: 0 2px 8px rgba(15,23,42,.035);
+        }
+
+        .summary-card::after {
+            position: absolute;
+            top: -25px;
+            right: -25px;
+            width: 90px;
+            height: 90px;
+            content: '';
+            border-radius: 50%;
+            background: var(--card-soft, #f1f5f9);
+            opacity: .55;
+        }
+
+        .summary-card > * { position: relative; z-index: 1; }
+        .summary-label { color: #64748b; font-size: .78rem; font-weight: 600; }
+        .summary-value { margin: .2rem 0; color: #0f172a; font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+        .summary-caption { color: #94a3b8; font-size: .72rem; }
+
+        .summary-icon {
+            width: 45px;
+            height: 45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: var(--icon-bg, #eff6ff);
+            color: var(--icon-color, #2563eb);
+            font-size: 1.25rem;
+        }
+
+        /* CONTENT PANELS */
+        .content-panel {
+            background: #fff;
+            border: 1px solid var(--border-soft);
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(15,23,42,.035);
+        }
+
+        .panel-heading {
+            padding: 1.1rem 1.25rem;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .panel-heading h5 {
+            margin: 0;
+            color: #172033;
+            font-size: .98rem;
+            font-weight: 700;
+        }
+
+        .panel-subtitle {
+            margin-top: .25rem;
+            color: #94a3b8;
+            font-size: .76rem;
+        }
+
+        /* STATUS TABS */
+        .status-tabs { gap: .35rem; border-bottom: 0; }
+
+        .status-tabs .nav-link {
+            padding: .58rem .85rem;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            color: #64748b;
+            font-size: .82rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-tabs .nav-link:hover {
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        .status-tabs .nav-link.active {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1d4ed8;
+        }
+
+        .tab-count { margin-left: .25rem; font-size: .7rem; opacity: .8; }
+
+        /* TABLE */
+        .budget-table { margin: 0; }
+
+        .budget-table thead th {
+            padding: .82rem .9rem;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .035em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .budget-table tbody td {
+            padding: .95rem .9rem;
+            border-bottom: 1px solid #f1f5f9;
+            color: #334155;
+            font-size: .82rem;
+            vertical-align: middle;
+        }
+
+        .budget-table tbody tr:hover { background: #fbfdff; }
+        .budget-table tbody tr:last-child td { border-bottom: 0; }
+        .position-name { color: #172033; font-weight: 700; }
+        .muted-line { margin-top: .22rem; color: #94a3b8; font-size: .72rem; }
+
+        .entity-badge, .work-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: .2rem .48rem;
+            border-radius: 6px;
+            font-size: .68rem;
+            font-weight: 700;
+        }
+
+        .entity-mim { background: #e0e7ff; color: #3730a3; }
+        .entity-mum { background: #ccfbf1; color: #115e59; }
+        .work-badge { background: #f1f5f9; color: #475569; font-weight: 600; }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: .35rem;
+            padding: .32rem .58rem;
+            border-radius: 999px;
+            font-size: .69rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-pending { background: #fff1d6; color: #92400e; }
+        .status-approved { background: #dcfce7; color: #166534; }
+        .status-revision { background: #e0f2fe; color: #075985; }
+        .status-rejected { background: #fee2e2; color: #991b1b; }
+
+        /* FILTERS */
+        .filter-label {
+            margin-bottom: .28rem;
+            color: #64748b;
+            font-size: .69rem;
+            font-weight: 700;
+        }
+
+        .filter-control {
+            min-width: 145px;
+            border-color: #e2e8f0;
+            border-radius: 8px;
+            font-size: .78rem;
+        }
+
+        /* MODAL WORKSPACE */
+        .review-modal .modal-content {
+            overflow: hidden;
+            border: 0;
+            border-radius: 15px;
+            box-shadow: 0 18px 60px rgba(15,23,42,.2);
+        }
+
+        .review-modal .modal-header {
+            padding: 1.15rem 1.4rem;
+            background: #fff;
+            border-bottom: 1px solid #e9eef4;
+        }
+
+        .review-modal .modal-body {
+            padding: 1.25rem 1.4rem;
+            background: #f8fafc;
+        }
+
+        .review-modal .modal-footer {
+            padding: 1rem 1.4rem;
+            background: #fff;
+            border-top: 1px solid #e9eef4;
+        }
+
+        .modal-position-title {
+            margin: .45rem 0 0;
+            color: #172033;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .request-code {
+            padding: .28rem .5rem;
+            background: #eff6ff;
+            border-radius: 6px;
+            color: #1d4ed8;
+            font-size: .7rem;
+            font-weight: 700;
+        }
+
+        .workspace-block {
+            margin-bottom: 1rem;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #e7edf3;
+            border-radius: 12px;
+        }
+
+        .workspace-block:last-child { margin-bottom: 0; }
+
+        .block-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: .75rem;
+            padding: .9rem 1rem;
+            border-bottom: 1px solid #edf1f5;
+        }
+
+        .block-number {
+            width: 27px;
+            height: 27px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 8px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .block-title { margin: 0; color: #172033; font-size: .86rem; font-weight: 700; }
+        .block-description { margin: .16rem 0 0; color: #94a3b8; font-size: .71rem; }
+        .block-content { padding: 1rem; }
+        .detail-label { margin-bottom: .23rem; color: #94a3b8; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .025em; }
+        .detail-value { color: #334155; font-size: .82rem; font-weight: 600; }
+        .detail-box { height: 100%; padding: .72rem .8rem; background: #f8fafc; border: 1px solid #edf1f5; border-radius: 9px; }
+        .detail-list { margin: 0; padding-left: 1.15rem; color: #475569; font-size: .79rem; }
+        .detail-list li { margin-bottom: .32rem; }
+        .detail-list li:last-child { margin-bottom: 0; }
+
+        .note-textarea {
+            min-height: 94px;
+            border-color: #e2e8f0;
+            border-radius: 9px;
+            font-size: .78rem;
+            resize: vertical;
+        }
+
+        .decision-option {
+            height: 100%;
+            padding: .85rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: .15s ease;
+        }
+
+        .decision-option:hover { background: #f8fafc; border-color: #94a3b8; }
+        .decision-option.selected-approved { background: #f0fdf4; border-color: #16a34a; }
+        .decision-option.selected-revision { background: #f0f9ff; border-color: #0284c7; }
+        .decision-option.selected-rejected { background: #fef2f2; border-color: #dc2626; }
+        .decision-option input { margin-top: .18rem; }
+        .decision-title { font-size: .77rem; font-weight: 700; }
+        .decision-description { margin: .35rem 0 0 1.35rem; color: #64748b; font-size: .68rem; line-height: 1.45; }
+
+        .decision-summary {
+            padding: .85rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9px;
+        }
+
+        .table-empty {
+            padding: 2.5rem 1rem !important;
+            color: #94a3b8 !important;
+            text-align: center;
+        }
+
+        /* FOOTER & RESPONSIVE */
+        .app-footer {
+            background: #fff;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: .78rem;
+        }
+
+        @media (max-width: 767.98px) {
+            .page-title { font-size: 1.3rem; }
+            .status-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; }
+            .status-tabs .nav-link { font-size: .75rem; }
+            .review-modal .modal-body { padding: 1rem; }
+            .review-modal .modal-header,
+            .review-modal .modal-footer { padding: 1rem; }
+        }
+    </style>
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<div class="app-wrapper">
+
+    <!-- TOP NAVBAR -->
+    <nav class="app-header navbar navbar-expand bg-body">
+        <div class="container-fluid px-3">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="Toggle sidebar">
+                        <i class="bi bi-list fs-5"></i>
+                    </a>
+                </li>
+                <li class="nav-item d-none d-md-block">
+                    <span class="nav-link fw-semibold text-secondary">Portal Manajemen HR</span>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item dropdown">
+                    <a class="nav-link position-relative" href="#" data-bs-toggle="dropdown" aria-label="Notifikasi">
+                        <i class="bi bi-bell fs-5"></i>
+                        <span class="navbar-badge badge text-bg-danger">1</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end shadow-sm border-0" style="min-width: 260px;">
+                        <span class="dropdown-item-text fw-semibold">Notifikasi</span>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item small"><i class="bi bi-clipboard-check text-primary me-2"></i>Pengajuan budget menunggu keputusan</a>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
+                        <span class="avatar-circle">KH</span>
+                        <span class="fw-medium d-none d-sm-inline">Kadiv HRD</span>
+                        <i class="bi bi-chevron-down small"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                        <li><a class="dropdown-item" href="profil.html"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
+                        <li><a class="dropdown-item" href="absen.html"><i class="bi bi-clock-history me-2"></i>Absensi Pribadi</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR KADIV HRD -->
+    <aside class="app-sidebar shadow" data-bs-theme="dark">
+        <div class="sidebar-brand">
+            <a href="index.html" class="brand-link">
+                <span class="brand-text">Leap Surabaya</span>
+            </a>
+        </div>
+
+        <div class="sidebar-wrapper">
+            <nav class="mt-1">
+                <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+
+                    <li class="nav-header">HR MANAGEMENT</li>
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">
+                            <i class="nav-icon bi bi-grid-1x2"></i>
+                            <p>Dashboard HRD</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">MANAJEMEN SDM</li>
+                    <li class="nav-item">
+                        <a href="budgetposisi.html" class="nav-link active">
+                            <i class="nav-icon bi bi-clipboard-check"></i>
+                            <p>Approval Budget &amp; Posisi</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="seleksipelamar.html" class="nav-link">
+                            <i class="nav-icon bi bi-person-plus"></i>
+                            <p>Seleksi Pelamar</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="probation.html" class="nav-link">
+                            <i class="nav-icon bi bi-file-earmark-text"></i>
+                            <p>Probation &amp; Kontrak</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">OPERASIONAL HR</li>
+                    <li class="nav-item">
+                        <a href="absenkalender.html" class="nav-link">
+                            <i class="nav-icon bi bi-clock"></i>
+                            <p>Absensi &amp; Kalender HR</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="perizinan.html" class="nav-link">
+                            <i class="nav-icon bi bi-calendar-check"></i>
+                            <p>Perizinan &amp; Lembur</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="kpi.html" class="nav-link">
+                            <i class="nav-icon bi bi-graph-up-arrow"></i>
+                            <p>KPI &amp; Kinerja</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sp.html" class="nav-link">
+                            <i class="nav-icon bi bi-exclamation-circle"></i>
+                            <p>Surat Peringatan</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">TALENTA &amp; KEBIJAKAN</li>
+                    <li class="nav-item">
+                        <a href="talentpool.html" class="nav-link">
+                            <i class="nav-icon bi bi-award"></i>
+                            <p>Pelatihan &amp; Talent Pool</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="resign.html" class="nav-link">
+                            <i class="nav-icon bi bi-box-arrow-right"></i>
+                            <p>Resign &amp; Offboarding</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="pengumuman.html" class="nav-link">
+                            <i class="nav-icon bi bi-megaphone"></i>
+                            <p>Pengumuman &amp; SOP</p>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+        <div class="app-content-header pt-3 pb-2">
+            <div class="container-fluid px-3 px-lg-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                    <div>
+                        <h1 class="page-title">Approval Budget &amp; Posisi</h1>
+                        <p class="page-description mb-0">
+                            Tinjau permintaan kebutuhan tenaga kerja dan berikan keputusan sebelum lowongan dibuka.
+                        </p>
+                    </div>
+
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0" style="font-size:.78rem;">
+                            <li class="breadcrumb-item">
+                                <a href="index.html" class="text-decoration-none">Dashboard</a>
+                            </li>
+                            <li class="breadcrumb-item">Manajemen SDM</li>
+                            <li class="breadcrumb-item active" aria-current="page">Approval Budget &amp; Posisi</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="app-content pb-4">
+            <div class="container-fluid px-3 px-lg-4">
+
+                <!-- 1. THREE SUMMARY CARDS -->
+                <div class="row g-3 mb-4">
+
+                    <div class="col-12 col-md-4">
+                        <div class="summary-card" style="--card-soft:#fef3c7;--icon-bg:#fef3c7;--icon-color:#b45309;">
+                            <div>
+                                <div class="summary-label">Menunggu Keputusan</div>
+                                <div class="summary-value" id="countPending">0</div>
+                                <div class="summary-caption">Pengajuan dari Kadiv divisi</div>
+                            </div>
+                            <span class="summary-icon"><i class="bi bi-hourglass-split"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="summary-card" style="--card-soft:#dcfce7;--icon-bg:#dcfce7;--icon-color:#15803d;">
+                            <div>
+                                <div class="summary-label">Disetujui · Lanjut B-01</div>
+                                <div class="summary-value" id="countApproved">0</div>
+                                <div class="summary-caption">Diteruskan ke Staf HRD</div>
+                            </div>
+                            <span class="summary-icon"><i class="bi bi-check2-circle"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="summary-card" style="--card-soft:#e0f2fe;--icon-bg:#e0f2fe;--icon-color:#0369a1;">
+                            <div>
+                                <div class="summary-label">Ditolak / Revisi · Kembali D-01</div>
+                                <div class="summary-value" id="countReturned">0</div>
+                                <div class="summary-caption">Dikembalikan ke Kadiv pengaju</div>
+                            </div>
+                            <span class="summary-icon"><i class="bi bi-arrow-return-left"></i></span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 2. STATUS TABS, FILTERS, AND QUEUE TABLE -->
+                <section class="content-panel">
+
+                    <div class="panel-heading d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <h5>Antrean Pengajuan</h5>
+                            <div class="panel-subtitle">
+                                Daftar permintaan posisi yang diteruskan Kadiv Divisi Lain untuk ditinjau Kadiv HRD.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-3 p-lg-4 pb-3">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+                            <ul class="nav status-tabs" id="statusTabs">
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link active" data-tab="waiting" onclick="setStatusTab('waiting')">
+                                        Menunggu Keputusan <span class="tab-count" id="tabWaitingCount">0</span>
+                                    </button>
+                                </li>
+
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link" data-tab="approved" onclick="setStatusTab('approved')">
+                                        Disetujui <span class="tab-count" id="tabApprovedCount">0</span>
+                                    </button>
+                                </li>
+
+                                <li class="nav-item">
+                                    <button type="button" class="nav-link" data-tab="returned" onclick="setStatusTab('returned')">
+                                        Ditolak / Revisi <span class="tab-count" id="tabReturnedCount">0</span>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="row g-2 align-items-end">
+                            <div class="col-12 col-sm-4 col-lg-3">
+                                <label class="filter-label" for="filterEntitas">ENTITAS</label>
+                                <select class="form-select form-select-sm filter-control w-100"
+                                    id="filterEntitas" onchange="renderTable()">
+                                    <option value="ALL">Semua Entitas</option>
+                                    <option value="MIM">MIM</option>
+                                    <option value="MUM">MUM</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-4 col-lg-3">
+                                <label class="filter-label" for="filterDivisi">DIVISI PENGAJU</label>
+                                <select class="form-select form-select-sm filter-control w-100"
+                                    id="filterDivisi" onchange="renderTable()">
+                                    <option value="ALL">Semua Divisi</option>
+                                    <option value="IT">IT</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="Akademik">Akademik</option>
+                                    <option value="Finance">Finance</option>
+                                    <option value="HRD">HRD</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-4 col-lg-3">
+                                <label class="filter-label" for="filterTipe">TIPE KERJA</label>
+                                <select class="form-select form-select-sm filter-control w-100"
+                                    id="filterTipe" onchange="renderTable()">
+                                    <option value="ALL">Semua Tipe Kerja</option>
+                                    <option value="Full time">Full time</option>
+                                    <option value="Part time">Part time</option>
+                                    <option value="Freelance">Freelance</option>
+                                    <option value="Magang">Magang</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-lg-3 text-lg-end">
+                                <span class="text-secondary" style="font-size:.72rem;" id="tableCountInfo">
+                                    Memuat pengajuan...
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table budget-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Posisi &amp; Entitas</th>
+                                    <th>Divisi &amp; Kadiv Pengaju</th>
+                                    <th>Kuota &amp; Tipe Kerja</th>
+                                    <th>Estimasi Budget</th>
+                                    <th>Status Pengajuan</th>
+                                    <th class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="budgetTableBody"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer d-flex flex-wrap justify-content-between align-items-center px-4 py-3">
+        <div><strong>LEAP HR Management</strong> <span class="text-secondary">· Portal Internal</span></div>
+        <div>Approval Budget &amp; Posisi · C-01</div>
+    </footer>
+</div>
+
+<!-- MODAL C-01 WORKSPACE -->
+<div class="modal fade review-modal" id="modalTinjauBudget" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div class="w-100">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="request-code" id="modalReqCode">REQ-2026-014</span>
+                        <span id="modalEntityBadge" class="entity-badge entity-mim">MIM</span>
+                        <span id="modalStatusBadge" class="status-badge status-pending">Menunggu Keputusan</span>
+                    </div>
+
+                    <h5 class="modal-position-title" id="modalJobTitle">Frontend Developer</h5>
+                    <div class="text-secondary mt-1" style="font-size:.73rem;" id="modalRequesterLine">
+                        Diajukan oleh Kadiv IT · Divisi IT
+                    </div>
+                </div>
+
+                <button type="button" class="btn-close ms-3" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <!-- BLOK 1: DETAIL PENGAJUAN D-01 -->
+                <section class="workspace-block">
+                    <div class="block-heading">
+                        <span class="block-number">1</span>
+                        <div>
+                            <h6 class="block-title">
+                                Detail Pengajuan
+                                <span class="badge text-bg-light border text-secondary ms-1">D-01 · Read-only</span>
+                            </h6>
+                            <p class="block-description">
+                                Informasi permintaan tenaga kerja yang diisi oleh Kadiv Divisi pengaju.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="block-content">
+                        <div class="row g-2 mb-3">
+                            <div class="col-6 col-md-3">
+                                <div class="detail-box">
+                                    <div class="detail-label">Entitas</div>
+                                    <div class="detail-value" id="detailEntity">MIM</div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="detail-box">
+                                    <div class="detail-label">Jumlah kebutuhan</div>
+                                    <div class="detail-value" id="detailQuantity">2 orang</div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="detail-box">
+                                    <div class="detail-label">Tipe kerja</div>
+                                    <div class="detail-value" id="detailWorkType">Full time</div>
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <div class="detail-box">
+                                    <div class="detail-label">Target mulai bekerja</div>
+                                    <div class="detail-value" id="detailTarget">5 Januari 2027</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-12 col-md-4">
+                                <div class="detail-box">
+                                    <div class="detail-label">Estimasi budget per orang / bulan</div>
+                                    <div class="detail-value text-primary" id="detailBudgetPerson">Rp6.500.000</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4">
+                                <div class="detail-box">
+                                    <div class="detail-label">Total estimasi budget / bulan</div>
+                                    <div class="detail-value text-primary" id="detailBudgetTotal">Rp13.000.000</div>
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-md-4">
+                                <div class="detail-box">
+                                    <div class="detail-label">Alasan kebutuhan</div>
+                                    <div class="detail-value" id="detailReason">Ekspansi tim</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <div class="detail-label mb-2">Kualifikasi &amp; syarat utama</div>
+                                <ul class="detail-list" id="detailQualifications"></ul>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <div class="detail-label mb-2">Rencana alur tes seleksi</div>
+                                <ol class="detail-list" id="detailTestFlow"></ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BLOK 2: KEPUTUSAN A -->
+                <section class="workspace-block">
+                    <div class="block-heading">
+                        <span class="block-number">2</span>
+                        <div>
+                            <h6 class="block-title">
+                                Keputusan Akhir Kadiv HRD
+                                <span class="badge text-bg-success-subtle text-success ms-1">[A]</span>
+                            </h6>
+                            <p class="block-description">
+                                Tentukan hasil review setelah detail pengajuan diperiksa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="block-content">
+                        <div id="decisionFormArea">
+                            <div class="row g-2 mb-3">
+
+                                <div class="col-12 col-md-4">
+                                    <label class="decision-option d-block" id="optApprove"
+                                        onclick="selectDecision('approved')">
+                                        <div class="d-flex align-items-start gap-2">
+                                            <input class="form-check-input" type="radio" name="decisionRadio" value="approved">
+                                            <span class="decision-title text-success">Setujui Budget &amp; Posisi</span>
+                                        </div>
+                                        <p class="decision-description">
+                                            Status menjadi Disetujui dan pengajuan diteruskan ke Staf HRD (B-01).
+                                        </p>
+                                    </label>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label class="decision-option d-block" id="optRevision"
+                                        onclick="selectDecision('revision')">
+                                        <div class="d-flex align-items-start gap-2">
+                                            <input class="form-check-input" type="radio" name="decisionRadio" value="revision">
+                                            <span class="decision-title text-primary">Minta Revisi</span>
+                                        </div>
+                                        <p class="decision-description">
+                                            Kembalikan pengajuan ke D-01 disertai catatan perbaikan.
+                                        </p>
+                                    </label>
+                                </div>
+
+                                <div class="col-12 col-md-4">
+                                    <label class="decision-option d-block" id="optReject"
+                                        onclick="selectDecision('rejected')">
+                                        <div class="d-flex align-items-start gap-2">
+                                            <input class="form-check-input" type="radio" name="decisionRadio" value="rejected">
+                                            <span class="decision-title text-danger">Tolak Pengajuan</span>
+                                        </div>
+                                        <p class="decision-description">
+                                            Tutup pengajuan dan kirim pemberitahuan penolakan ke Kadiv pengaju (D-01).
+                                        </p>
+                                    </label>
+                                </div>
+
+                            </div>
+
+                            <div>
+                                <label for="decisionNote" class="form-label fw-semibold" style="font-size:.76rem;">
+                                    Catatan keputusan / alasan
+                                </label>
+                                <textarea class="form-control note-textarea" id="decisionNote" rows="2"
+                                    placeholder="Tuliskan arahan atau alasan keputusan. Wajib diisi untuk revisi dan penolakan."></textarea>
+                                <div class="invalid-feedback">
+                                    Catatan wajib diisi untuk keputusan revisi atau penolakan.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="decisionReadOnly" class="decision-summary d-none">
+                            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                                <strong id="finalDecisionTitle" style="font-size:.82rem;">Keputusan telah diberikan</strong>
+                                <span class="text-secondary" style="font-size:.7rem;" id="finalDecisionMeta"></span>
+                            </div>
+                            <div class="text-secondary" style="font-size:.78rem;" id="finalDecisionNote"></div>
+                            <div class="mt-2 text-secondary" style="font-size:.7rem;" id="finalDecisionRoute"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <input type="hidden" id="activeRequestId">
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">
+                    Tutup
+                </button>
+                <button type="button" class="btn btn-primary rounded-3 px-4 fw-semibold"
+                    id="btnSubmitDecision" onclick="submitDecision()">
+                    <i class="bi bi-check2-circle me-1"></i>Simpan Keputusan
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1090;">
+    <div id="actionToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow"
+        role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+                <span id="toastMessage">Perubahan berhasil disimpan.</span>
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast" aria-label="Tutup"></button>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT LIBRARIES -->
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
+
+<script>
+    // =============================================================
+    // DATA SIMULASI D-01 / C-01
+    //
+    // pending              = menunggu keputusan [A]
+    // approved             = disetujui, diteruskan ke B-01
+    // revision / rejected  = dikembalikan ke D-01
+    // =============================================================
+
+    const budgetRequests = [
+        {
+            id: 'REQ-2026-014',
+            position: 'Frontend Developer (React)',
+            entity: 'MIM',
+            division: 'IT',
+            requester: 'Rendra Wijaya',
+            requesterRole: 'Kadiv IT',
+            quantity: 2,
+            workType: 'Full time',
+            budgetPerPerson: 6500000,
+            reason: 'Ekspansi Tim Produk',
+            targetStart: '5 Januari 2027',
+            submittedAt: '2 Desember 2026',
+
+            qualifications: [
+                'Menguasai HTML, CSS, JavaScript ES6+, dan React',
+                'Pengalaman membangun dashboard responsif minimal 1 tahun',
+                'Terbiasa menggunakan Git dan REST API'
+            ],
+
+            testFlow: [
+                'Screening CV & portofolio oleh Staf HRD',
+                'Tes live coding dan studi kasus oleh PIC IT',
+                'Wawancara akhir bersama Kadiv IT dan Kadiv HRD'
+            ],
+
+            status: 'pending',
+            decisionNote: '',
+            decisionAt: '',
+            decisionBy: ''
+        },
+
+        {
+            id: 'REQ-2026-013',
+            position: 'Content Creator & Social Media',
+            entity: 'MUM',
+            division: 'Marketing',
+            requester: 'Nadia Kusuma',
+            requesterRole: 'Kadiv Marketing',
+            quantity: 1,
+            workType: 'Full time',
+            budgetPerPerson: 4500000,
+            reason: 'Pengganti Karyawan Resign',
+            targetStart: '22 Desember 2026',
+            submittedAt: '1 Desember 2026',
+
+            qualifications: [
+                'Kreatif membuat konten video pendek untuk Reels dan TikTok',
+                'Menguasai CapCut atau Premiere Pro dan Canva',
+                'Memahami tren digital edukasi'
+            ],
+
+            testFlow: [
+                'Review portofolio konten oleh Staf HRD',
+                'Tes pembuatan konsep kampanye oleh PIC Marketing',
+                'Wawancara user dan HRD'
+            ],
+
+            status: 'pending',
+            decisionNote: '',
+            decisionAt: '',
+            decisionBy: ''
+        },
+
+        {
+            id: 'REQ-2026-012',
+            position: 'Mentor Bahasa Inggris & TOEFL',
+            entity: 'MIM',
+            division: 'Akademik',
+            requester: 'Hendra Saputra',
+            requesterRole: 'Kadiv Akademik',
+            quantity: 3,
+            workType: 'Part time',
+            budgetPerPerson: 3200000,
+            reason: 'Penambahan Kelas Baru',
+            targetStart: '10 Januari 2027',
+            submittedAt: '30 November 2026',
+
+            qualifications: [
+                'TOEFL ITP minimal 550 atau IELTS minimal 6.5',
+                'Memiliki pengalaman mengajar kelas remaja atau dewasa',
+                'Bersedia mengajar secara hybrid'
+            ],
+
+            testFlow: [
+                'Verifikasi sertifikat skor oleh Staf HRD',
+                'Micro-teaching oleh PIC Akademik',
+                'Wawancara Kadiv Akademik dan HRD'
+            ],
+
+            status: 'pending',
+            decisionNote: '',
+            decisionAt: '',
+            decisionBy: ''
+        },
+
+        {
+            id: 'REQ-2026-016',
+            position: 'Staf Administrasi Akademik',
+            entity: 'MUM',
+            division: 'Akademik',
+            requester: 'Dian Puspita',
+            requesterRole: 'Kadiv Akademik',
+            quantity: 1,
+            workType: 'Full time',
+            budgetPerPerson: 4200000,
+            reason: 'Penambahan Beban Operasional',
+            targetStart: '15 Januari 2027',
+            submittedAt: '4 Desember 2026',
+
+            qualifications: [
+                'Memiliki kemampuan administrasi dan pengarsipan dokumen',
+                'Mampu mengoperasikan Microsoft Office atau Google Workspace'
+            ],
+
+            testFlow: [
+                'Seleksi berkas oleh Staf HRD',
+                'Tes administrasi',
+                'Wawancara Kadiv Akademik'
+            ],
+
+            status: 'pending',
+            decisionNote: '',
+            decisionAt: '',
+            decisionBy: ''
+        },
+
+        {
+            id: 'REQ-2026-011',
+            position: 'Staf Pajak & Akuntansi',
+            entity: 'MUM',
+            division: 'Finance',
+            requester: 'Ratna Dewi',
+            requesterRole: 'Kadiv Finance',
+            quantity: 1,
+            workType: 'Full time',
+            budgetPerPerson: 5200000,
+            reason: 'Ekspansi Tim Finance',
+            targetStart: '15 Desember 2026',
+            submittedAt: '25 November 2026',
+
+            qualifications: [
+                'S1 Akuntansi atau Perpajakan',
+                'Memiliki sertifikat Brevet A dan B',
+                'Menguasai e-Faktur dan e-Bupot'
+            ],
+
+            testFlow: [
+                'Screening berkas oleh Staf HRD',
+                'Tes studi kasus perpajakan',
+                'Wawancara final'
+            ],
+
+            status: 'approved',
+            decisionNote: 'Budget dan posisi disetujui. Proses diteruskan ke Staf HRD untuk tahap rekrutmen.',
+            decisionAt: '27 November 2026',
+            decisionBy: 'Kadiv HRD'
+        },
+
+        {
+            id: 'REQ-2026-010',
+            position: 'Intern Graphic Designer',
+            entity: 'MIM',
+            division: 'Marketing',
+            requester: 'Nadia Kusuma',
+            requesterRole: 'Kadiv Marketing',
+            quantity: 1,
+            workType: 'Magang',
+            budgetPerPerson: 1500000,
+            reason: 'Dukungan Event Akhir Tahun',
+            targetStart: '10 Desember 2026',
+            submittedAt: '22 November 2026',
+
+            qualifications: [
+                'Mahasiswa tingkat akhir DKV atau bidang relevan',
+                'Menguasai Adobe Illustrator dan Photoshop'
+            ],
+
+            testFlow: [
+                'Review portofolio desain',
+                'Wawancara singkat dengan Kadiv Marketing'
+            ],
+
+            status: 'approved',
+            decisionNote: 'Disetujui. Pengajuan diteruskan ke Staf HRD (B-01).',
+            decisionAt: '24 November 2026',
+            decisionBy: 'Kadiv HRD'
+        },
+
+        {
+            id: 'REQ-2026-009',
+            position: 'IT Support & Network Admin',
+            entity: 'MUM',
+            division: 'IT',
+            requester: 'Rendra Wijaya',
+            requesterRole: 'Kadiv IT',
+            quantity: 1,
+            workType: 'Freelance',
+            budgetPerPerson: 4000000,
+            reason: 'Pemeliharaan Infrastruktur',
+            targetStart: '1 Januari 2027',
+            submittedAt: '20 November 2026',
+
+            qualifications: [
+                'Memahami troubleshooting jaringan LAN, Wi-Fi, dan Mikrotik',
+                'Siap membantu ketika terjadi gangguan perangkat'
+            ],
+
+            testFlow: [
+                'Tes teknis jaringan',
+                'Wawancara Kadiv IT'
+            ],
+
+            status: 'revision',
+            decisionNote: 'Mohon tinjau kembali tipe kerja dan rincian anggaran. Pertimbangkan skema part time atau kontrak proyek.',
+            decisionAt: '23 November 2026',
+            decisionBy: 'Kadiv HRD'
+        },
+
+        {
+            id: 'REQ-2026-008',
+            position: 'Staf Event Organizer',
+            entity: 'MUM',
+            division: 'Marketing',
+            requester: 'Nadia Kusuma',
+            requesterRole: 'Kadiv Marketing',
+            quantity: 2,
+            workType: 'Part time',
+            budgetPerPerson: 2800000,
+            reason: 'Penambahan Posisi Baru',
+            targetStart: '5 Desember 2026',
+            submittedAt: '16 November 2026',
+
+            qualifications: [
+                'Memiliki pengalaman mengelola kegiatan atau event',
+                'Mampu bekerja sama dalam tim'
+            ],
+
+            testFlow: [
+                'Seleksi berkas',
+                'Wawancara Kadiv Marketing'
+            ],
+
+            status: 'rejected',
+            decisionNote: 'Pengajuan ditolak karena kebutuhan event akhir tahun dapat ditangani melalui vendor yang sudah tersedia.',
+            decisionAt: '18 November 2026',
+            decisionBy: 'Kadiv HRD'
+        }
+    ];
+
+    let activeTab = 'waiting';
+    let activeDecision = '';
+    let activeRequestId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    const money = (value) => new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+    }).format(value);
+
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[char]));
+
+    // =============================================================
+    // STATUS INFORMATION
+    // =============================================================
+
+    function statusInfo(status) {
+        const statuses = {
+            pending: [
+                'Menunggu Keputusan',
+                'status-pending',
+                'bi-hourglass-split'
+            ],
+
+            approved: [
+                'Disetujui · Lanjut B-01',
+                'status-approved',
+                'bi-check-circle-fill'
+            ],
+
+            revision: [
+                'Perlu Revisi · Kembali D-01',
+                'status-revision',
+                'bi-arrow-repeat'
+            ],
+
+            rejected: [
+                'Ditolak · Kembali D-01',
+                'status-rejected',
+                'bi-x-circle-fill'
+            ]
+        };
+
+        return statuses[status] || statuses.pending;
+    }
+
+    function statusBadge(status) {
+        const info = statusInfo(status);
+
+        return `
+            <span class="status-badge ${info[1]}">
+                <i class="bi ${info[2]}"></i>
+                ${info[0]}
+            </span>
+        `;
+    }
+
+    function entityBadge(entity) {
+        return `
+            <span class="entity-badge ${entity === 'MIM' ? 'entity-mim' : 'entity-mum'}">
+                ${escapeHTML(entity)}
+            </span>
+        `;
+    }
+
+    // =============================================================
+    // SUMMARY CARDS
+    // =============================================================
+
+    function renderSummary() {
+        const count = (predicate) => budgetRequests.filter(predicate).length;
+
+        const pendingTotal = count((r) => r.status === 'pending');
+        const approvedTotal = count((r) => r.status === 'approved');
+        const returnedTotal = count((r) => ['revision', 'rejected'].includes(r.status));
+
+        $('countPending').textContent = pendingTotal;
+        $('countApproved').textContent = approvedTotal;
+        $('countReturned').textContent = returnedTotal;
+
+        $('tabWaitingCount').textContent = pendingTotal;
+        $('tabApprovedCount').textContent = approvedTotal;
+        $('tabReturnedCount').textContent = returnedTotal;
+    }
+
+    // =============================================================
+    // STATUS TABS
+    // =============================================================
+
+    function setStatusTab(tab) {
+        activeTab = tab;
+
+        document.querySelectorAll('#statusTabs .nav-link').forEach((button) => {
+            button.classList.toggle('active', button.dataset.tab === tab);
+        });
+
+        renderTable();
+    }
+
+    // =============================================================
+    // TAB FILTER
+    // =============================================================
+
+    function visibleForTab(request) {
+        if (activeTab === 'waiting') {
+            return request.status === 'pending';
+        }
+
+        if (activeTab === 'approved') {
+            return request.status === 'approved';
+        }
+
+        return ['revision', 'rejected'].includes(request.status);
+    }
+
+    // =============================================================
+    // RENDER MAIN TABLE
+    // =============================================================
+
+    function renderTable() {
+        const entity = $('filterEntitas').value;
+        const division = $('filterDivisi').value;
+        const workType = $('filterTipe').value;
+
+        const filtered = budgetRequests.filter((request) => {
+            const matchesTab = visibleForTab(request);
+            const matchesEntity = entity === 'ALL' || request.entity === entity;
+            const matchesDivision = division === 'ALL' || request.division === division;
+            const matchesWork = workType === 'ALL' || request.workType === workType;
+
+            return matchesTab &&
+                matchesEntity &&
+                matchesDivision &&
+                matchesWork;
+        });
+
+        $('tableCountInfo').textContent =
+            `Menampilkan ${filtered.length} dari ${budgetRequests.filter(visibleForTab).length} pengajuan`;
+
+        if (!filtered.length) {
+            $('budgetTableBody').innerHTML = `
+                <tr>
+                    <td colspan="6" class="table-empty">
+                        <i class="bi bi-inbox fs-2 d-block mb-2"></i>
+                        Tidak ada pengajuan yang sesuai dengan filter.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        $('budgetTableBody').innerHTML = filtered.map((request) => {
+            const actionLabel = request.status === 'pending'
+                ? 'Tinjau & Putuskan'
+                : 'Tinjau Detail';
+
+            const actionClass = request.status === 'pending'
+                ? 'btn-primary'
+                : 'btn-outline-secondary';
+
+            const totalBudget = request.budgetPerPerson * request.quantity;
+
+            return `
+                <tr>
+                    <td>
+                        <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
+                            <span class="text-secondary" style="font-size:.68rem;font-weight:700;">
+                                ${escapeHTML(request.id)}
+                            </span>
+                            ${entityBadge(request.entity)}
+                        </div>
+
+                        <div class="position-name">${escapeHTML(request.position)}</div>
+
+                        <div class="muted-line">
+                            Diajukan ${escapeHTML(request.submittedAt)}
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="fw-semibold">${escapeHTML(request.division)}</div>
+                        <div class="muted-line">
+                            ${escapeHTML(request.requester)} · ${escapeHTML(request.requesterRole)}
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="fw-semibold">${request.quantity} orang</div>
+                        <div class="mt-1">
+                            <span class="work-badge">${escapeHTML(request.workType)}</span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="fw-bold text-dark">${money(totalBudget)}</div>
+                        <div class="muted-line">
+                            ${money(request.budgetPerPerson)} / orang / bulan
+                        </div>
+                    </td>
+
+                    <td>${statusBadge(request.status)}</td>
+
+                    <td class="text-end">
+                        <button type="button"
+                            class="btn ${actionClass} btn-sm rounded-3 px-3 text-nowrap"
+                            onclick="openReviewModal('${request.id}')">
+                            ${actionLabel}
+                        </button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderAll() {
+        renderSummary();
+        renderTable();
+    }
+
+    // =============================================================
+    // DECISION SELECTION
+    // =============================================================
+
+    function selectDecision(choice) {
+        activeDecision = choice;
+
+        document.querySelectorAll('.decision-option').forEach((option) => {
+            option.classList.remove(
+                'selected-approved',
+                'selected-revision',
+                'selected-rejected'
+            );
+        });
+
+        document.querySelectorAll('input[name="decisionRadio"]').forEach((radio) => {
+            radio.checked = radio.value === choice;
+        });
+
+        if (choice === 'approved') {
+            $('optApprove').classList.add('selected-approved');
+        }
+
+        if (choice === 'revision') {
+            $('optRevision').classList.add('selected-revision');
+        }
+
+        if (choice === 'rejected') {
+            $('optReject').classList.add('selected-rejected');
+        }
+    }
+
+    // =============================================================
+    // FILL DETAIL MODAL
+    // =============================================================
+
+    function fillDetail(request) {
+        $('activeRequestId').value = request.id;
+        $('modalReqCode').textContent = request.id;
+        $('modalJobTitle').textContent = request.position;
+
+        $('modalEntityBadge').className =
+            `entity-badge ${request.entity === 'MIM' ? 'entity-mim' : 'entity-mum'}`;
+
+        $('modalEntityBadge').textContent = request.entity;
+
+        const currentStatus = statusInfo(request.status);
+
+        $('modalStatusBadge').className = `status-badge ${currentStatus[1]}`;
+
+        $('modalStatusBadge').innerHTML = `
+            <i class="bi ${currentStatus[2]}"></i>
+            ${currentStatus[0]}
+        `;
+
+        $('modalRequesterLine').textContent =
+            `Diajukan oleh ${request.requester} · ${request.requesterRole} · Divisi ${request.division}`;
+
+        // BLOK 1: Detail pengajuan
+
+        $('detailEntity').textContent = request.entity;
+        $('detailQuantity').textContent = `${request.quantity} orang`;
+        $('detailWorkType').textContent = request.workType;
+        $('detailTarget').textContent = request.targetStart;
+
+        $('detailBudgetPerson').textContent =
+            `${money(request.budgetPerPerson)} / orang / bulan`;
+
+        $('detailBudgetTotal').textContent =
+            `${money(request.budgetPerPerson * request.quantity)} / bulan`;
+
+        $('detailReason').textContent = request.reason;
+
+        $('detailQualifications').innerHTML =
+            request.qualifications.map((item) => `<li>${escapeHTML(item)}</li>`).join('');
+
+        $('detailTestFlow').innerHTML =
+            request.testFlow.map((item) => `<li>${escapeHTML(item)}</li>`).join('');
+
+        // BLOK 2: Keputusan akhir
+
+        const isPending = request.status === 'pending';
+        const isTerminal = ['approved', 'revision', 'rejected'].includes(request.status);
+
+        $('decisionFormArea').classList.toggle('d-none', isTerminal);
+        $('decisionReadOnly').classList.toggle('d-none', !isTerminal);
+
+        $('btnSubmitDecision').classList.toggle('d-none', !isPending);
+
+        document.querySelectorAll('.decision-option input').forEach((radio) => {
+            radio.disabled = !isPending;
+        });
+
+        $('decisionNote').readOnly = !isPending;
+        $('decisionNote').value = '';
+        $('decisionNote').classList.remove('is-invalid');
+
+        selectDecision('');
+
+        if (isTerminal) {
+            const info = statusInfo(request.status);
+
+            $('finalDecisionTitle').textContent = info[0];
+
+            $('finalDecisionMeta').textContent = request.decisionBy
+                ? `${request.decisionBy} · ${request.decisionAt}`
+                : '';
+
+            $('finalDecisionNote').textContent =
+                request.decisionNote || 'Tidak ada catatan keputusan.';
+
+            $('finalDecisionRoute').textContent = request.status === 'approved'
+                ? 'Output: Disetujui dan diteruskan ke Staf HRD untuk proses B-01.'
+                : 'Output: Dikembalikan ke Kadiv Divisi pengaju melalui proses D-01.';
+        }
+    }
+
+    // =============================================================
+    // OPEN REVIEW MODAL
+    // =============================================================
+
+    function openReviewModal(requestId) {
+        const request = budgetRequests.find((item) => item.id === requestId);
+
+        if (!request) return;
+
+        activeRequestId = requestId;
+
+        fillDetail(request);
+
+        bootstrap.Modal.getOrCreateInstance(
+            $('modalTinjauBudget')
+        ).show();
+    }
+
+    // =============================================================
+    // SUBMIT FINAL DECISION
+    // =============================================================
+
+    function submitDecision() {
+        const request = budgetRequests.find(
+            (item) => item.id === activeRequestId
+        );
+
+        if (!request || request.status !== 'pending') return;
+
+        if (!activeDecision) {
+            showToast(
+                'Pilih salah satu keputusan terlebih dahulu.',
+                'danger'
+            );
+
+            return;
+        }
+
+        const note = $('decisionNote').value.trim();
+
+        if (['revision', 'rejected'].includes(activeDecision) && !note) {
+            $('decisionNote').classList.add('is-invalid');
+            $('decisionNote').focus();
+            return;
+        }
+
+        request.status = activeDecision;
+
+        request.decisionNote = note ||
+            'Pengajuan disetujui setelah pemeriksaan detail pengajuan.';
+
+        request.decisionBy = 'Kadiv HRD';
+
+        request.decisionAt = new Date().toLocaleDateString('id-ID', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+
+        const decisionStatus = activeDecision;
+
+        renderAll();
+
+        bootstrap.Modal.getInstance(
+            $('modalTinjauBudget')
+        ).hide();
+
+        if (decisionStatus === 'approved') {
+            showToast(
+                `Pengajuan ${request.position} disetujui dan diteruskan ke Staf HRD (B-01).`,
+                'success'
+            );
+        } else if (decisionStatus === 'revision') {
+            showToast(
+                `Pengajuan ${request.position} dikembalikan ke Kadiv pengaju (D-01) untuk revisi.`,
+                'info'
+            );
+        } else {
+            showToast(
+                `Pengajuan ${request.position} ditolak dan ditutup melalui proses D-01.`,
+                'danger'
+            );
+        }
+    }
+
+    // =============================================================
+    // TOAST NOTIFICATION
+    // =============================================================
+
+    function showToast(message, type = 'success') {
+        const icon = $('toastIcon');
+
+        const iconClass = {
+            success: 'bi-check-circle-fill text-success',
+            info: 'bi-info-circle-fill text-info',
+            danger: 'bi-exclamation-circle-fill text-danger'
+        }[type] || 'bi-check-circle-fill text-success';
+
+        icon.className = `bi ${iconClass} fs-5`;
+
+        $('toastMessage').textContent = message;
+
+        bootstrap.Toast.getOrCreateInstance(
+            $('actionToast'),
+            { delay: 4200 }
+        ).show();
+    }
+
+    // INITIAL RENDER
+    window.addEventListener('DOMContentLoaded', renderAll);
+
+</script>
+
+</body>
+</html>

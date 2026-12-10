@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Kadiv HRD - LEAP Surabaya</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- OverlayScrollbars -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+
+    <!-- AdminLTE 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+
+    <style>
+        :root {
+            --lte-sidebar-width: 275px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* =========================================================
+           CUSTOM SIDEBAR STYLING (Konsisten dengan seluruh modul HRD)
+           ========================================================= */
+        .app-sidebar {
+            background-color: #343a40 !important;
+            border-right: none;
+            width: var(--lte-sidebar-width);
+        }
+
+        .app-sidebar .sidebar-brand {
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 1.25rem;
+        }
+
+        .app-sidebar .brand-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .app-sidebar .brand-text {
+            color: #ffffff;
+            font-size: 1.22rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-menu {
+            padding: 0.4rem 0.85rem 1.25rem;
+        }
+
+        .sidebar-menu .nav-header {
+            font-size: 0.71rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            padding: 0.95rem 0.75rem 0.35rem;
+            margin-top: 0.1rem;
+        }
+
+        .sidebar-menu .nav-header:first-child {
+            padding-top: 0.55rem;
+        }
+
+        .sidebar-menu .nav-item {
+            margin-bottom: 0.2rem;
+        }
+
+        .sidebar-menu .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.56rem 0.85rem;
+            border-radius: 10px;
+            color: #d1d5db;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link .nav-icon {
+            font-size: 1.08rem;
+            width: 1.25rem;
+            text-align: center;
+            color: #9ca3af;
+            flex-shrink: 0;
+            transition: color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link p {
+            margin: 0;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: unset;
+        }
+
+        .sidebar-menu .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link:hover .nav-icon {
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link.active {
+            background-color: #3f5bd8 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(63, 91, 216, 0.35);
+        }
+
+        .sidebar-menu .nav-link.active .nav-icon {
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           TOP NAVBAR STYLING
+           ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            height: 62px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #0b66e4;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =========================================================
+           TOP 4 KPI SUMMARY CARDS
+           ========================================================= */
+        .kpi-card {
+            border-radius: 14px;
+            border: none;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+        }
+
+        .kpi-card .kpi-body {
+            padding: 1.15rem 1.25rem 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .kpi-card .kpi-number {
+            font-size: 2.15rem;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .kpi-card .kpi-pill {
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.22);
+        }
+
+        .kpi-card.kpi-warning .kpi-pill {
+            background-color: rgba(15, 23, 42, 0.12);
+            color: #1e293b;
+        }
+
+        .kpi-card .kpi-watermark {
+            position: absolute;
+            right: 14px;
+            bottom: 8px;
+            font-size: 4.2rem;
+            opacity: 0.14;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .kpi-card .kpi-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 0.55rem 1rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-decoration: none;
+            background-color: rgba(0, 0, 0, 0.12);
+            color: inherit;
+            position: relative;
+            z-index: 2;
+        }
+
+        .kpi-card.kpi-warning .kpi-footer {
+            background-color: rgba(0, 0, 0, 0.06);
+        }
+
+        .kpi-card .kpi-footer:hover {
+            background-color: rgba(0, 0, 0, 0.18);
+        }
+
+        .kpi-blue {
+            background-color: #0b66e4;
+            color: #ffffff;
+        }
+
+        .kpi-warning {
+            background-color: #f6be00;
+            color: #1e293b;
+        }
+
+        .kpi-red {
+            background-color: #c82333;
+            color: #ffffff;
+        }
+
+        .kpi-green {
+            background-color: #157347;
+            color: #ffffff;
+        }
+
+        /* =========================================================
+           DASHBOARD SECTION CARDS & COMPONENTS
+           ========================================================= */
+        .dash-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        .dash-card-header {
+            padding: 1.15rem 1.35rem 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .dash-card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        /* Kehadiran Sub-cards */
+        .att-mini-card {
+            border: 1px solid #eef2f6;
+            border-radius: 14px;
+            padding: 1rem 1.15rem;
+            background-color: #ffffff;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .att-mini-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .check-item-row {
+            border: 1px solid #eef2f6;
+            border-radius: 10px;
+            padding: 0.65rem 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #ffffff;
+            font-size: 0.89rem;
+            text-decoration: none;
+            color: #1e293b;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .check-item-row:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            color: #0f172a;
+        }
+
+        /* Pekerjaan Saya Table */
+        .task-table th {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.65rem 0.75rem;
+        }
+
+        .task-table td {
+            padding: 0.82rem 0.75rem;
+            vertical-align: middle;
+            font-size: 0.89rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .task-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge-entity-mim {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            font-weight: 700;
+            font-size: 0.69rem;
+            padding: 0.16rem 0.45rem;
+            border-radius: 5px;
+        }
+
+        .badge-entity-mum {
+            background-color: #ccfbf1;
+            color: #115e59;
+            font-weight: 700;
+            font-size: 0.69rem;
+            padding: 0.16rem 0.45rem;
+            border-radius: 5px;
+        }
+
+        .badge-due-late {
+            background-color: #dc2626;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.74rem;
+            padding: 0.32rem 0.7rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .badge-due-today {
+            background-color: #facc15;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 0.74rem;
+            padding: 0.32rem 0.7rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .badge-due-soon {
+            background-color: #64748b;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.74rem;
+            padding: 0.32rem 0.7rem;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .btn-task-action {
+            border: 1px solid #3b82f6;
+            color: #2563eb;
+            background-color: #ffffff;
+            font-size: 0.81rem;
+            font-weight: 500;
+            border-radius: 10px;
+            padding: 0.32rem 0.85rem;
+            white-space: nowrap;
+        }
+
+        .btn-task-action:hover {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        /* Agenda Date Box */
+        .agenda-date-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.1;
+            flex-shrink: 0;
+        }
+
+        /* Section Divider Title */
+        .section-heading-bar {
+            border-left: 4px solid #0b66e4;
+            padding-left: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        /* Employment Status Stacked Bar */
+        .emp-progress {
+            height: 10px;
+            border-radius: 999px;
+            background-color: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .emp-pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            display: inline-block;
+        }
+
+        /* Breakdown Rows */
+        .breakdown-highlight-blue {
+            background-color: #dbeafe;
+            border-radius: 8px;
+            padding: 0.55rem 0.85rem;
+            font-weight: 700;
+        }
+
+        .breakdown-highlight-red {
+            background-color: #fee2e2;
+            border-radius: 8px;
+            padding: 0.55rem 0.85rem;
+            font-weight: 700;
+        }
+
+        .breakdown-subrow {
+            padding: 0.45rem 0.85rem 0.45rem 1.75rem;
+            font-size: 0.88rem;
+            color: #475569;
+        }
+
+        .dot-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+
+<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+
+    <div class="app-wrapper">
+
+        <!-- =========================================================
+             TOP NAVBAR
+             ========================================================= -->
+        <nav class="app-header navbar navbar-expand bg-body">
+            <div class="container-fluid px-3">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                            <i class="bi bi-list fs-5"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Navbar: Entity Switcher & Profile -->
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
+                            <i class="bi bi-building text-secondary"></i>
+                            <span id="currentRoleLabel">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
+                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
+                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
+                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
+                            <span class="avatar-circle">KH</span>
+                            <span class="fw-medium d-none d-sm-inline">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                            <li><a class="dropdown-item" href="profil.html"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="absen.html"><i class="bi bi-clock-history me-2"></i>Absensi Pribadi</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+             SIDEBAR KADIV HRD
+             ========================================================= -->
+        <aside class="app-sidebar shadow" data-bs-theme="dark">
+            <div class="sidebar-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-text">Leap Surabaya</span>
+                </a>
+            </div>
+
+            <div class="sidebar-wrapper">
+                <nav class="mt-1">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+
+                        <!-- KELOMPOK 1: HR MANAGEMENT -->
+                        <li class="nav-header">HR MANAGEMENT</li>
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link active">
+                                <i class="nav-icon bi bi-grid-1x2"></i>
+                                <p>Dashboard HRD</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 2: MANAJEMEN SDM -->
+                        <li class="nav-header">MANAJEMEN SDM</li>
+                        <li class="nav-item">
+                            <a href="budgetposisi.html" class="nav-link">
+                                <i class="nav-icon bi bi-clipboard-check"></i>
+                                <p>Approval Budget &amp; Posisi</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="seleksipelamar.html" class="nav-link">
+                                <i class="nav-icon bi bi-person-plus"></i>
+                                <p>Seleksi Pelamar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="probation.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>Probation &amp; Kontrak</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 3: OPERASIONAL HR -->
+                        <li class="nav-header">OPERASIONAL HR</li>
+                        <li class="nav-item">
+                            <a href="absenkalender.html" class="nav-link">
+                                <i class="nav-icon bi bi-clock"></i>
+                                <p>Absensi &amp; Kalender HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="perizinan.html" class="nav-link">
+                                <i class="nav-icon bi bi-calendar-check"></i>
+                                <p>Perizinan &amp; Lembur</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="kpi.html" class="nav-link">
+                                <i class="nav-icon bi bi-graph-up-arrow"></i>
+                                <p>KPI &amp; Kinerja</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sp.html" class="nav-link">
+                                <i class="nav-icon bi bi-exclamation-circle"></i>
+                                <p>Surat Peringatan</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 4: TALENTA & KEBIJAKAN -->
+                        <li class="nav-header">TALENTA &amp; KEBIJAKAN</li>
+                        <li class="nav-item">
+                            <a href="talentpool.html" class="nav-link">
+                                <i class="nav-icon bi bi-award"></i>
+                                <p>Pelatihan &amp; Talent Pool</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="resign.html" class="nav-link">
+                                <i class="nav-icon bi bi-box-arrow-right"></i>
+                                <p>Resign &amp; Offboarding</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pengumuman.html" class="nav-link">
+                                <i class="nav-icon bi bi-megaphone"></i>
+                                <p>Pengumuman &amp; SOP</p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN CONTENT
+             ========================================================= -->
+        <main class="app-main">
+
+            <!-- Content Header -->
+            <div class="app-content-header pt-3 pb-2">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                        <div>
+                            <h2 class="fw-bold mb-1" style="font-size: 1.65rem; color: #0f172a;">Dashboard HRD</h2>
+                            <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                                Ringkasan pekerjaan &amp; gerbang persetujuan Kadiv HRD (<span class="fw-semibold text-dark">[A]</span>) &middot; Kamis, 10 Desember 2026 &middot; Diperbarui 11:30
+                            </p>
+                        </div>
+                        <nav aria-label="breadcrumb" class="mt-1">
+                            <ol class="breadcrumb mb-0" style="font-size: 0.88rem;">
+                                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">Dashboard</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Content -->
+            <div class="app-content pb-4">
+                <div class="container-fluid px-3 px-lg-4">
+
+                    <!-- ROW 1: 4 SUMMARY CARDS -->
+                    <div class="row g-3 mb-4">
+                        <!-- Card 1: Blue -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="kpi-card kpi-blue h-100 d-flex flex-column justify-content-between">
+                                <div class="kpi-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="kpi-number" id="kpiNeedApproval">14</span>
+                                        <span class="kpi-pill">Perlu ACC [A]</span>
+                                    </div>
+                                    <div class="fw-bold fs-6 mb-1">Perlu persetujuan</div>
+                                    <div class="small opacity-90">Budget, pelamar, kontrak &amp; SK resign</div>
+                                    <i class="bi bi-patch-check-fill kpi-watermark"></i>
+                                </div>
+                                <a href="#pekerjaanSayaSection" class="kpi-footer">
+                                    <span>Lihat detail</span>
+                                    <i class="bi bi-arrow-right-circle"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Yellow -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="kpi-card kpi-warning h-100 d-flex flex-column justify-content-between">
+                                <div class="kpi-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="kpi-number" id="kpiDueSoon">5</span>
+                                        <span class="kpi-pill">&le; 7 hari</span>
+                                    </div>
+                                    <div class="fw-bold fs-6 mb-1">Jatuh tempo dekat</div>
+                                    <div class="small opacity-90">Kontrak, probation &amp; Last Day resign</div>
+                                    <i class="bi bi-calendar2-week kpi-watermark"></i>
+                                </div>
+                                <a href="#agendaSection" class="kpi-footer">
+                                    <span>Lihat detail</span>
+                                    <i class="bi bi-arrow-right-circle"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Red -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="kpi-card kpi-red h-100 d-flex flex-column justify-content-between">
+                                <div class="kpi-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="kpi-number" id="kpiOverdue">3</span>
+                                        <span class="kpi-pill">Lewat tenggat</span>
+                                    </div>
+                                    <div class="fw-bold fs-6 mb-1">Terlambat</div>
+                                    <div class="small opacity-90">ACC budget posisi &amp; evaluasi SP tertunda</div>
+                                    <i class="bi bi-exclamation-octagon-fill kpi-watermark"></i>
+                                </div>
+                                <a href="#pekerjaanSayaSection" class="kpi-footer">
+                                    <span>Lihat detail</span>
+                                    <i class="bi bi-arrow-right-circle"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Card 4: Green -->
+                        <div class="col-12 col-sm-6 col-xl-3">
+                            <div class="kpi-card kpi-green h-100 d-flex flex-column justify-content-between">
+                                <div class="kpi-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                        <span class="kpi-number" id="kpiActiveProcess">12</span>
+                                        <span class="kpi-pill">Berjalan</span>
+                                    </div>
+                                    <div class="fw-bold fs-6 mb-1">Proses aktif</div>
+                                    <div class="small opacity-90">Rekrutmen, probation &amp; offboarding berjalan</div>
+                                    <i class="bi bi-arrow-repeat kpi-watermark"></i>
+                                </div>
+                                <a href="seleksipelamar.html" class="kpi-footer">
+                                    <span>Lihat seleksi pelamar</span>
+                                    <i class="bi bi-arrow-right-circle"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 2: KEHADIRAN HARI INI -->
+                    <div class="dash-card mb-4">
+                        <div class="dash-card-header">
+                            <h3 class="dash-card-title">Kehadiran hari ini</h3>
+                            <div class="d-flex align-items-center gap-3">
+                                <a href="absenkalender.html" class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-medium">
+                                    Lihat detail absensi
+                                </a>
+                                <button class="btn btn-sm btn-link text-secondary text-decoration-none p-0 fs-5"
+                                    type="button" data-bs-toggle="collapse" data-bs-target="#kehadiranCollapse"
+                                    aria-expanded="true">
+                                    &minus;
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="collapse show" id="kehadiranCollapse">
+                            <div class="px-4 pb-4 pt-2">
+                                <div class="row g-4 align-items-center">
+                                    <!-- Left 2x2 Status Grid -->
+                                    <div class="col-12 col-lg-7">
+                                        <div class="row g-3">
+                                            <div class="col-12 col-sm-6">
+                                                <div class="att-mini-card">
+                                                    <div>
+                                                        <div class="text-secondary small fw-medium mb-2">Hadir</div>
+                                                        <div class="fs-3 fw-bold text-dark" id="attPresentCount">112</div>
+                                                    </div>
+                                                    <div class="att-mini-icon" style="background-color: #dbeafe; color: #1d4ed8;">
+                                                        <i class="bi bi-person-check"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-sm-6">
+                                                <div class="att-mini-card">
+                                                    <div>
+                                                        <div class="text-secondary small fw-medium mb-2">Terlambat</div>
+                                                        <div class="fs-3 fw-bold text-dark" id="attLateCount">8</div>
+                                                    </div>
+                                                    <div class="att-mini-icon" style="background-color: #fef3c7; color: #b45309;">
+                                                        <i class="bi bi-alarm"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-sm-6">
+                                                <div class="att-mini-card">
+                                                    <div>
+                                                        <div class="text-secondary small fw-medium mb-2">Izin</div>
+                                                        <div class="fs-3 fw-bold text-dark" id="attLeaveCount">5</div>
+                                                    </div>
+                                                    <div class="att-mini-icon" style="background-color: #cffafe; color: #0e7490;">
+                                                        <i class="bi bi-envelope-paper"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 col-sm-6">
+                                                <div class="att-mini-card">
+                                                    <div>
+                                                        <div class="text-secondary small fw-medium mb-2">Tidak hadir</div>
+                                                        <div class="fs-3 fw-bold text-dark" id="attAbsentCount">3</div>
+                                                    </div>
+                                                    <div class="att-mini-icon" style="background-color: #fee2e2; color: #b91c1c;">
+                                                        <i class="bi bi-x-circle"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Right: Perlu pengawasan & pengesahan Kadiv HRD -->
+                                    <div class="col-12 col-lg-5">
+                                        <div class="text-secondary fw-semibold small mb-2">Perlu pengawasan &amp; pengesahan Kadiv HRD</div>
+                                        <div class="d-flex flex-column gap-2">
+                                            <a href="perizinan.html" class="check-item-row">
+                                                <span>Izin &amp; lembur Staf HRD menunggu ACC</span>
+                                                <span class="badge rounded-pill bg-danger px-2">3</span>
+                                            </a>
+                                            <a href="absenkalender.html" class="check-item-row">
+                                                <span>Rekap absensi bulanan siap disahkan</span>
+                                                <span class="badge rounded-pill bg-warning text-dark px-2">1</span>
+                                            </a>
+                                            <a href="sp.html" class="check-item-row">
+                                                <span>Evaluasi karyawan dengan SP aktif</span>
+                                                <span class="badge rounded-pill bg-danger px-2">2</span>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 3: PEKERJAAN SAYA & AGENDA TERDEKAT -->
+                    <div class="row g-3 mb-4" id="pekerjaanSayaSection">
+                        <!-- Left: Pekerjaan Saya (Lintas Modul Keputusan Kadiv HRD) -->
+                        <div class="col-12 col-lg-8">
+                            <div class="dash-card h-100">
+                                <div class="dash-card-header">
+                                    <h3 class="dash-card-title">Pekerjaan saya</h3>
+                                    <a href="budgetposisi.html" class="text-decoration-none small fw-semibold text-primary">Lihat antrean approval</a>
+                                </div>
+                                <div class="px-4 pb-3">
+                                    <div class="table-responsive">
+                                        <table class="table task-table mb-0">
+                                            <thead>
+                                                <tr>
+                                                    <th style="width: 40%;">Pekerjaan</th>
+                                                    <th style="width: 24%;">Pengaju / Karyawan</th>
+                                                    <th style="width: 18%;">Tenggat</th>
+                                                    <th style="width: 18%;" class="text-end">Tindakan</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="kadivTaskTableBody">
+                                                <!-- Diisi otomatis via JavaScript agar responsif terhadap filter entitas -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Agenda Terdekat -->
+                        <div class="col-12 col-lg-4" id="agendaSection">
+                            <div class="dash-card h-100">
+                                <div class="dash-card-header">
+                                    <h3 class="dash-card-title">Agenda terdekat</h3>
+                                </div>
+                                <div class="px-4 pb-4 pt-1 d-flex flex-column gap-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="agenda-date-box" style="background-color: #fee2e2; color: #991b1b;">
+                                            <span class="fw-bold small">10</span>
+                                            <span style="font-size: 0.72rem;">Des</span>
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold text-dark" style="font-size: 0.93rem;">Last Day &amp; Pengesahan SK</div>
+                                            <div class="text-secondary small">Citra Anggraini &amp; Bayu Segara</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="agenda-date-box" style="background-color: #fef3c7; color: #92400e;">
+                                            <span class="fw-bold small">12</span>
+                                            <span style="font-size: 0.72rem;">Des</span>
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold text-dark" style="font-size: 0.93rem;">Akhir probation &amp; kontrak</div>
+                                            <div class="text-secondary small">Rizky Pratama &middot; Marketing</div>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="agenda-date-box" style="background-color: #dcfce7; color: #166534;">
+                                            <span class="fw-bold small">15</span>
+                                            <span style="font-size: 0.72rem;">Des</span>
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold text-dark" style="font-size: 0.93rem;">Karyawan baru mulai bekerja</div>
+                                            <div class="text-secondary small">2 orang &middot; Divisi IT</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ROW 4: RINGKASAN KARYAWAN & TREN HEADER -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pt-1">
+                        <div class="section-heading-bar">
+                            <i class="bi bi-people text-primary"></i>
+                            <span>Ringkasan Karyawan &amp; Tren</span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="text-secondary small fw-medium">Periode:</span>
+                            <select id="periodeBulan" class="form-select form-select-sm rounded-3 shadow-sm border-light-subtle" style="width: auto;">
+                                <option value="November 2026" selected>November</option>
+                                <option value="Desember 2026">Desember</option>
+                                <option value="Oktober 2026">Oktober</option>
+                            </select>
+                            <select id="periodeTahun" class="form-select form-select-sm rounded-3 shadow-sm border-light-subtle" style="width: auto;">
+                                <option value="2026" selected>2026</option>
+                                <option value="2025">2025</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- ROW 5: ACTIVE EMPLOYEE COMPOSITION CARD -->
+                    <div class="dash-card p-4 mb-4">
+                        <div class="d-flex flex-wrap align-items-baseline gap-2 mb-2">
+                            <span class="fw-bold" id="empTotalActive" style="font-size: 2.1rem; color: #15803d; line-height: 1;">128</span>
+                            <span class="text-secondary small" id="empGenderSubtitle">karyawan aktif &middot; 56 laki-laki &middot; 72 perempuan</span>
+                        </div>
+
+                        <!-- Multi-segment Horizontal Bar -->
+                        <div class="progress emp-progress mb-3">
+                            <div class="progress-bar" id="barFullTime" role="progressbar" style="width: 50.8%; background-color: #0b66e4;" title="Full time: 65"></div>
+                            <div class="progress-bar" id="barPartTime" role="progressbar" style="width: 15.6%; background-color: #06b6d4;" title="Part time: 20"></div>
+                            <div class="progress-bar" id="barFreelance" role="progressbar" style="width: 14.1%; background-color: #f59e0b;" title="Freelance: 18"></div>
+                            <div class="progress-bar" id="barMagang" role="progressbar" style="width: 19.5%; background-color: #64748b;" title="Magang: 25"></div>
+                        </div>
+
+                        <!-- Pill Legend -->
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="emp-pill text-white" id="pillFullTime" style="background-color: #0b66e4;">Full time 65</span>
+                            <span class="emp-pill text-dark" id="pillPartTime" style="background-color: #22d3ee;">Part time 20</span>
+                            <span class="emp-pill text-dark" id="pillFreelance" style="background-color: #facc15;">Freelance 18</span>
+                            <span class="emp-pill text-white" id="pillMagang" style="background-color: #64748b;">Magang 25</span>
+                        </div>
+                    </div>
+
+                    <!-- ROW 6: TREN KEHADIRAN HARIAN & KOMPOSISI KEHADIRAN -->
+                    <div class="row g-3">
+                        <!-- Left Chart Card -->
+                        <div class="col-12 col-lg-7">
+                            <div class="dash-card h-100">
+                                <div class="dash-card-header flex-wrap">
+                                    <h3 class="dash-card-title">Tren Kehadiran Harian</h3>
+                                    <div class="d-flex align-items-center gap-2 ms-auto">
+                                        <span class="text-secondary small">Karyawan per status &middot; per hari kerja &middot; <span id="chartActiveEmpNote">128 karyawan aktif</span></span>
+                                        <button class="btn btn-sm btn-link text-secondary text-decoration-none p-0 fs-5"
+                                            type="button" data-bs-toggle="collapse" data-bs-target="#trenChartCollapse">
+                                            &minus;
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="collapse show" id="trenChartCollapse">
+                                    <div class="px-4 pb-4">
+                                        <div style="height: 240px;">
+                                            <canvas id="dailyAttendanceChart"></canvas>
+                                        </div>
+
+                                        <!-- Custom Legend -->
+                                        <div class="d-flex flex-wrap justify-content-center gap-3 mt-2 mb-3 small text-secondary">
+                                            <span><span class="dot-indicator" style="background-color: #0b66e4;"></span>Hadir</span>
+                                            <span><span class="dot-indicator" style="background-color: #facc15;"></span>Terlambat</span>
+                                            <span><span class="dot-indicator" style="background-color: #22d3ee;"></span>Izin</span>
+                                            <span><span class="dot-indicator" style="background-color: #dc2626;"></span>Tidak Hadir</span>
+                                        </div>
+
+                                        <p class="text-secondary small mb-3">
+                                            Hadir = Tepat Waktu + Terlambat. Tinggi tiap batang = total karyawan aktif.
+                                        </p>
+
+                                        <div class="fw-bold small text-dark mb-2">
+                                            Rincian minggu ini (Senin&ndash;Jumat &middot; hari kerja karyawan)
+                                        </div>
+
+                                        <div class="d-flex flex-column gap-1">
+                                            <div class="breakdown-highlight-blue d-flex justify-content-between align-items-center">
+                                                <span><span class="dot-indicator" style="background-color: #0b66e4;"></span>Hadir</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="text-primary">607</span>
+                                                    <span class="text-dark" style="min-width: 48px; text-align: right;">94,8%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span>Tepat Waktu</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-dark">585</span>
+                                                    <span style="min-width: 48px; text-align: right;">91,4%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span><span class="dot-indicator" style="background-color: #f59e0b;"></span>Terlambat</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold" style="color: #b45309;">22</span>
+                                                    <span style="min-width: 48px; text-align: right;">3,4%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-highlight-red d-flex justify-content-between align-items-center mt-1">
+                                                <span><span class="dot-indicator" style="background-color: #dc2626;"></span>Tidak Hadir</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="text-danger">33</span>
+                                                    <span class="text-dark" style="min-width: 48px; text-align: right;">5,2%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span><span class="dot-indicator" style="background-color: #06b6d4;"></span>Izin / Cuti (disetujui)</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-dark">12</span>
+                                                    <span style="min-width: 48px; text-align: right;">1,9%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span>Izin Darurat (disetujui)</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-dark">3</span>
+                                                    <span style="min-width: 48px; text-align: right;">0,5%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span>Sakit (disetujui)</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-dark">7</span>
+                                                    <span style="min-width: 48px; text-align: right;">1,1%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span>Alpha</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-danger">11</span>
+                                                    <span style="min-width: 48px; text-align: right;">1,7%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Donut Chart Card -->
+                        <div class="col-12 col-lg-5">
+                            <div class="dash-card h-100">
+                                <div class="dash-card-header">
+                                    <h3 class="dash-card-title">Komposisi Kehadiran</h3>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="text-secondary small">Proporsi status &middot; <span class="periode-text">Nov 2026</span></span>
+                                        <button class="btn btn-sm btn-link text-secondary text-decoration-none p-0 fs-5"
+                                            type="button" data-bs-toggle="collapse" data-bs-target="#donutChartCollapse">
+                                            &minus;
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="collapse show" id="donutChartCollapse">
+                                    <div class="px-4 pb-4">
+                                        <div class="d-flex align-items-center justify-content-center gap-4 my-2" style="height: 230px;">
+                                            <div style="width: 205px; height: 205px;">
+                                                <canvas id="compositionDonutChart"></canvas>
+                                            </div>
+                                            <div class="d-flex flex-column gap-2 small text-secondary">
+                                                <span><span class="dot-indicator" style="background-color: #0b66e4;"></span>Hadir</span>
+                                                <span><span class="dot-indicator" style="background-color: #facc15;"></span>Terlambat</span>
+                                                <span><span class="dot-indicator" style="background-color: #22d3ee;"></span>Izin</span>
+                                                <span><span class="dot-indicator" style="background-color: #dc2626;"></span>Tidak Hadir</span>
+                                            </div>
+                                        </div>
+
+                                        <div class="fw-bold small text-dark mb-2 mt-3">
+                                            Rincian total <span class="periode-full-text">November 2026</span> (hari kerja karyawan)
+                                        </div>
+
+                                        <div class="d-flex flex-column gap-1">
+                                            <div class="breakdown-highlight-blue d-flex justify-content-between align-items-center">
+                                                <span><span class="dot-indicator" style="background-color: #0b66e4;"></span>Hadir</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="text-primary">2.412</span>
+                                                    <span class="text-dark" style="min-width: 48px; text-align: right;">94,2%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span>Tepat Waktu</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-dark">2.276</span>
+                                                    <span style="min-width: 48px; text-align: right;">88,9%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span><span class="dot-indicator" style="background-color: #f59e0b;"></span>Terlambat</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold" style="color: #b45309;">136</span>
+                                                    <span style="min-width: 48px; text-align: right;">5,3%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-highlight-red d-flex justify-content-between align-items-center mt-1">
+                                                <span><span class="dot-indicator" style="background-color: #dc2626;"></span>Tidak Hadir</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="text-danger">148</span>
+                                                    <span class="text-dark" style="min-width: 48px; text-align: right;">5,8%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span><span class="dot-indicator" style="background-color: #06b6d4;"></span>Izin / Cuti (disetujui)</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-dark">62</span>
+                                                    <span style="min-width: 48px; text-align: right;">2,4%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span>Izin Darurat (disetujui)</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-dark">14</span>
+                                                    <span style="min-width: 48px; text-align: right;">0,5%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span>Sakit (disetujui)</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-dark">38</span>
+                                                    <span style="min-width: 48px; text-align: right;">1,5%</span>
+                                                </div>
+                                            </div>
+
+                                            <div class="breakdown-subrow d-flex justify-content-between">
+                                                <span>Alpha</span>
+                                                <div class="d-flex gap-4">
+                                                    <span class="fw-semibold text-danger">34</span>
+                                                    <span style="min-width: 48px; text-align: right;">1,3%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- =========================================================
+             FOOTER
+             ========================================================= -->
+        <footer class="app-footer d-flex flex-wrap justify-content-between align-items-center px-4 py-3 bg-white border-top">
+            <div>
+                <strong>&copy; 2026 Leap Surabaya.</strong> <span class="text-secondary">All rights reserved.</span>
+            </div>
+            <div class="text-secondary small">
+                Dashboard HRD
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <script>
+        // =========================================================
+        // DATA LINTAS ENTITAS (ALL / MIM / MUM) UNTUK DASHBOARD KADIV HRD
+        // =========================================================
+        const entitySnapshots = {
+            ALL: {
+                kpi: { approval: 14, dueSoon: 5, overdue: 3, active: 12 },
+                att: { present: 112, late: 8, leave: 5, absent: 3 },
+                emp: { total: 128, male: 56, female: 72, ft: 65, pt: 20, fl: 18, mg: 25 }
+            },
+            MIM: {
+                kpi: { approval: 9, dueSoon: 3, overdue: 2, active: 8 },
+                att: { present: 68, late: 5, leave: 3, absent: 2 },
+                emp: { total: 78, male: 35, female: 43, ft: 41, pt: 12, fl: 10, mg: 15 }
+            },
+            MUM: {
+                kpi: { approval: 5, dueSoon: 2, overdue: 1, active: 4 },
+                att: { present: 44, late: 3, leave: 2, absent: 1 },
+                emp: { total: 50, male: 21, female: 29, ft: 24, pt: 8, fl: 8, mg: 10 }
+            }
+        };
+
+        const kadivTasks = [
+            {
+                title: 'ACC budget & rekrutmen posisi Backend Dev',
+                actor: 'Kadiv IT (B-01)',
+                entitas: 'MIM',
+                dueLabel: 'Terlambat 1 hari',
+                dueClass: 'badge-due-late',
+                href: 'budgetposisi.html',
+                btnLabel: 'ACC Budget'
+            },
+            {
+                title: 'Pengesahan SK & Paklaring (Citra Anggraini)',
+                actor: 'Staf HRD (B-12)',
+                entitas: 'MIM',
+                dueLabel: 'Hari ini',
+                dueClass: 'badge-due-today',
+                href: 'resign.html',
+                btnLabel: 'Sahkan SK'
+            },
+            {
+                title: 'Persetujuan Trigger IT offboarding (Nadia Permata)',
+                actor: 'Staf HRD (B-12)',
+                entitas: 'MUM',
+                dueLabel: 'Hari ini',
+                dueClass: 'badge-due-today',
+                href: 'resign.html',
+                btnLabel: 'ACC Trigger IT'
+            },
+            {
+                title: 'Keputusan akhir pelamar UI/UX Designer',
+                actor: 'Staf HRD (B-03)',
+                entitas: 'MIM',
+                dueLabel: 'Hari ini',
+                dueClass: 'badge-due-today',
+                href: 'seleksipelamar.html',
+                btnLabel: 'Putuskan'
+            },
+            {
+                title: 'ACC nomor kontrak & tindak lanjut probation',
+                actor: 'Rizky Pratama',
+                entitas: 'MUM',
+                dueLabel: '2 hari lagi',
+                dueClass: 'badge-due-soon',
+                href: 'probation.html',
+                btnLabel: 'ACC Kontrak'
+            },
+            {
+                title: 'Approval draf SOP & pengumuman internal',
+                actor: 'Dewi Lestari (B-13)',
+                entitas: 'MIM',
+                dueLabel: '3 hari lagi',
+                dueClass: 'badge-due-soon',
+                href: 'pengumuman.html',
+                btnLabel: 'Tinjau SOP'
+            }
+        ];
+
+        function renderKadivTasks(entityCode) {
+            const tbody = document.getElementById('kadivTaskTableBody');
+            if (!tbody) return;
+
+            const filtered = kadivTasks.filter(t => entityCode === 'ALL' || t.entitas === entityCode);
+            tbody.innerHTML = filtered.map(t => {
+                const entityBadge = t.entitas === 'MIM'
+                    ? '<span class="badge-entity-mim ms-1">MIM</span>'
+                    : '<span class="badge-entity-mum ms-1">MUM</span>';
+
+                return `
+                    <tr>
+                        <td class="fw-medium">${t.title} ${entityBadge}</td>
+                        <td class="text-secondary">${t.actor}</td>
+                        <td><span class="${t.dueClass}">${t.dueLabel}</span></td>
+                        <td class="text-end">
+                            <a href="${t.href}" class="btn btn-task-action">${t.btnLabel}</a>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Switcher Entitas di Top Navbar
+        function switchEntity(event, entityCode, label) {
+            if (event) event.preventDefault();
+            const roleEl = document.getElementById('currentRoleLabel');
+            if (roleEl) roleEl.textContent = label;
+
+            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            const snap = entitySnapshots[entityCode] || entitySnapshots.ALL;
+            document.getElementById('kpiNeedApproval').textContent = snap.kpi.approval;
+            document.getElementById('kpiDueSoon').textContent = snap.kpi.dueSoon;
+            document.getElementById('kpiOverdue').textContent = snap.kpi.overdue;
+            document.getElementById('kpiActiveProcess').textContent = snap.kpi.active;
+
+            document.getElementById('attPresentCount').textContent = snap.att.present;
+            document.getElementById('attLateCount').textContent = snap.att.late;
+            document.getElementById('attLeaveCount').textContent = snap.att.leave;
+            document.getElementById('attAbsentCount').textContent = snap.att.absent;
+
+            document.getElementById('empTotalActive').textContent = snap.emp.total;
+            document.getElementById('empGenderSubtitle').innerHTML =
+                `karyawan aktif &middot; ${snap.emp.male} laki-laki &middot; ${snap.emp.female} perempuan`;
+            document.getElementById('chartActiveEmpNote').textContent = `${snap.emp.total} karyawan aktif`;
+
+            const ftPct = ((snap.emp.ft / snap.emp.total) * 100).toFixed(1) + '%';
+            const ptPct = ((snap.emp.pt / snap.emp.total) * 100).toFixed(1) + '%';
+            const flPct = ((snap.emp.fl / snap.emp.total) * 100).toFixed(1) + '%';
+            const mgPct = ((snap.emp.mg / snap.emp.total) * 100).toFixed(1) + '%';
+
+            document.getElementById('barFullTime').style.width = ftPct;
+            document.getElementById('barPartTime').style.width = ptPct;
+            document.getElementById('barFreelance').style.width = flPct;
+            document.getElementById('barMagang').style.width = mgPct;
+
+            document.getElementById('pillFullTime').textContent = `Full time ${snap.emp.ft}`;
+            document.getElementById('pillPartTime').textContent = `Part time ${snap.emp.pt}`;
+            document.getElementById('pillFreelance').textContent = `Freelance ${snap.emp.fl}`;
+            document.getElementById('pillMagang').textContent = `Magang ${snap.emp.mg}`;
+
+            renderKadivTasks(entityCode);
+        }
+
+        // Update Label Periode Bulan pada Grafik
+        const periodeBulan = document.getElementById('periodeBulan');
+        if (periodeBulan) {
+            periodeBulan.addEventListener('change', function () {
+                const fullText = this.value;
+                const parts = fullText.split(' ');
+                const shortText = parts[0].slice(0, 3) + ' ' + parts[1];
+                document.querySelectorAll('.periode-full-text').forEach(el => el.textContent = fullText);
+                document.querySelectorAll('.periode-text').forEach(el => el.textContent = shortText);
+            });
+        }
+
+        // Chart 1: Stacked Bar Chart (Tren Kehadiran Harian)
+        const dailyCtx = document.getElementById('dailyAttendanceChart');
+        if (dailyCtx) {
+            new Chart(dailyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'],
+                    datasets: [
+                        {
+                            label: 'Hadir',
+                            data: [115, 118, 120, 121, 110],
+                            backgroundColor: '#0b66e4',
+                            barThickness: 38
+                        },
+                        {
+                            label: 'Terlambat',
+                            data: [5, 4, 3, 2, 7],
+                            backgroundColor: '#facc15',
+                            barThickness: 38
+                        },
+                        {
+                            label: 'Izin',
+                            data: [5, 4, 4, 4, 7],
+                            backgroundColor: '#22d3ee',
+                            barThickness: 38
+                        },
+                        {
+                            label: 'Tidak Hadir',
+                            data: [3, 2, 1, 1, 4],
+                            backgroundColor: '#dc2626',
+                            barThickness: 38
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { mode: 'index', intersect: false }
+                    },
+                    scales: {
+                        x: {
+                            stacked: true,
+                            grid: { display: false }
+                        },
+                        y: {
+                            stacked: true,
+                            min: 0,
+                            max: 150,
+                            ticks: { stepSize: 50 },
+                            border: { display: false }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Chart 2: Donut Chart (Komposisi Kehadiran)
+        const donutCtx = document.getElementById('compositionDonutChart');
+        if (donutCtx) {
+            new Chart(donutCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Hadir', 'Terlambat', 'Izin', 'Tidak Hadir'],
+                    datasets: [{
+                        data: [2276, 136, 114, 34],
+                        backgroundColor: ['#0b66e4', '#facc15', '#22d3ee', '#dc2626'],
+                        borderWidth: 3,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '66%',
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        // Inisialisasi Awal
+        window.addEventListener('DOMContentLoaded', () => {
+            renderKadivTasks('ALL');
+        });
+    </script>
+
+</body>
+</html>
