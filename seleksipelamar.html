@@ -308,6 +308,11 @@
             color: #3730a3;
         }
 
+        .status-pic-monitoring {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+
         .status-accepted {
             background-color: #dcfce7;
             color: #166534;
@@ -316,6 +321,33 @@
         .status-rejected {
             background-color: #fee2e2;
             color: #991b1b;
+        }
+
+        /* PIC Role Badges */
+        .pic-badge-me {
+            background-color: #eff6ff;
+            color: #0b66e4;
+            border: 1px solid #bfdbfe;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .pic-badge-other {
+            background-color: #f8fafc;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         /* Evaluator Card & Decision Radio Cards in Modal */
@@ -515,7 +547,7 @@
                         <div>
                             <h2 class="fw-bold mb-1" style="font-size: 1.6rem; color: #0f172a;">Seleksi Pelamar</h2>
                             <p class="text-secondary mb-0" style="font-size: 0.88rem;">
-                                Evaluasi hasil tes, catatan wawancara PIC, dan keputusan akhir penerimaan kandidat
+                                Evaluasi hasil tes, catatan wawancara PIC penilai per divisi, dan keputusan akhir penerimaan kandidat
                             </p>
                         </div>
 
@@ -542,7 +574,7 @@
                                     <div class="text-secondary small fw-medium mb-1">Menunggu Keputusan Akhir</div>
                                     <div class="fs-3 fw-bold text-dark" id="countPendingDecision">3</div>
                                     <div class="text-warning small fw-medium mt-1">
-                                        <i class="bi bi-person-check me-1"></i>Siap diputuskan diterima/ditolak
+                                        <i class="bi bi-person-check me-1"></i>Catatan PIC wawancara lengkap
                                     </div>
                                 </div>
                                 <div class="stat-icon-box" style="background-color: #fef3c7; color: #b45309;">
@@ -555,9 +587,9 @@
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Jadwal Wawancara Saya</div>
-                                    <div class="fs-3 fw-bold text-dark" id="countMyInterview">2</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countMyInterview">1</div>
                                     <div class="text-primary small fw-medium mt-1">
-                                        <i class="bi bi-mic me-1"></i>Ditugaskan sebagai PIC penilai
+                                        <i class="bi bi-mic me-1"></i>PIC Pelamar Staf HRD
                                     </div>
                                 </div>
                                 <div class="stat-icon-box" style="background-color: #e0e7ff; color: #3730a3;">
@@ -585,9 +617,9 @@
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Total Pelamar Aktif</div>
-                                    <div class="fs-3 fw-bold text-dark" id="countTotalApplicants">6</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countTotalApplicants">8</div>
                                     <div class="text-secondary small mt-1">
-                                        Dari 4 lowongan terbuka
+                                        Dari 6 lowongan terbuka
                                     </div>
                                 </div>
                                 <div class="stat-icon-box" style="background-color: #ccfbf1; color: #0f766e;">
@@ -636,7 +668,7 @@
                                         <i class="bi bi-search"></i>
                                     </span>
                                     <input type="text" id="searchInput" class="form-control border-start-0 ps-0"
-                                        placeholder="Cari nama pelamar atau posisi..." oninput="renderTable()">
+                                        placeholder="Cari nama pelamar, posisi, PIC..." oninput="renderTable()">
                                 </div>
                             </div>
 
@@ -652,6 +684,8 @@
                                 <div class="col-12 col-sm-4 col-md-4">
                                     <select id="filterPosisi" class="form-select form-select-sm rounded-3" onchange="renderTable()">
                                         <option value="ALL">Posisi: Semua Lowongan Aktif</option>
+                                        <option value="Staf HRD (Rekrutmen & Umum)">Staf HRD (Rekrutmen &amp; Umum)</option>
+                                        <option value="Kadiv HRD">Kadiv HRD</option>
                                         <option value="Frontend Developer (React)">Frontend Developer (React)</option>
                                         <option value="Staff Pajak & Akuntansi">Staff Pajak &amp; Akuntansi</option>
                                         <option value="Content Creator & Social Media">Content Creator &amp; Social Media</option>
@@ -661,13 +695,14 @@
                                 <div class="col-12 col-sm-4 col-md-3">
                                     <select id="filterDivisi" class="form-select form-select-sm rounded-3" onchange="renderTable()">
                                         <option value="ALL">Divisi: Semua Divisi</option>
+                                        <option value="HRD">HRD</option>
                                         <option value="Divisi IT">Divisi IT</option>
                                         <option value="Finance">Finance</option>
                                         <option value="Marketing">Marketing</option>
                                     </select>
                                 </div>
                                 <div class="col-12 col-md-2 text-md-end">
-                                    <span class="text-secondary small" id="tableCountInfo">Menampilkan 6 pelamar</span>
+                                    <span class="text-secondary small" id="tableCountInfo">Menampilkan 8 pelamar</span>
                                 </div>
                             </div>
                         </div>
@@ -679,7 +714,7 @@
                                     <tr>
                                         <th>Kandidat &amp; Posisi</th>
                                         <th>Skor Tes &amp; Probing HR</th>
-                                        <th>Penilaian Pewawancara</th>
+                                        <th>PIC Penilai &amp; Skor</th>
                                         <th>Status &amp; Onboarding IT/GA</th>
                                         <th class="text-end">Tindakan</th>
                                     </tr>
@@ -771,51 +806,69 @@
                     <!-- Catatan Probing Awal Staf HRD -->
                     <div class="mb-4">
                         <h6 class="fw-bold small text-uppercase text-secondary mb-2">
-                            <i class="bi bi-journal-text me-1 text-warning"></i>Catatan Probing Awal (Staf HRD)
+                            <i class="bi bi-journal-text me-1 text-warning"></i>Catatan Probing Awal &amp; Penunjukan PIC (Staf HRD)
                         </h6>
                         <div class="probing-box small text-dark" id="modalProbingNote">
                             <!-- Diisi via JS -->
                         </div>
                     </div>
 
-                    <!-- Rekap Penilaian PIC & Kadiv Divisi + Form Wawancara Kadiv HRD -->
+                    <!-- Rekap Penilaian PIC + Panel Peran PIC (A-12) -->
                     <div class="row g-4 mb-4">
                         <div class="col-12 col-lg-7">
                             <h6 class="fw-bold small text-uppercase text-secondary mb-2">
-                                <i class="bi bi-people me-1 text-primary"></i>Rekap Penilaian &amp; Masukan Pewawancara
+                                <i class="bi bi-people me-1 text-primary"></i>Hasil Penilaian &amp; Catatan PIC Wawancara
                             </h6>
                             <div class="d-flex flex-column gap-2" id="modalEvaluatorList">
                                 <!-- Diisi via JS -->
                             </div>
                         </div>
 
-                        <!-- Form Input Catatan Wawancara Kadiv HRD (Jika Kadiv HRD menjadi PIC Penilai) -->
+                        <!-- Panel Kanan: Dinamis sesuai Alur A-12 -->
                         <div class="col-12 col-lg-5">
-                            <div class="border rounded-4 p-3 bg-light h-100">
+                            <!-- PANEL A: Jika Kadiv HRD adalah PIC Penilai (Pelamar Staf HRD) -->
+                            <div id="panelKadivAsPic" class="border border-primary-subtle rounded-4 p-3 bg-primary-subtle bg-opacity-10 h-100">
                                 <div class="d-flex align-items-center justify-content-between mb-2">
                                     <h6 class="fw-bold small text-uppercase text-primary mb-0">
-                                        <i class="bi bi-pencil-square me-1"></i>Catatan Wawancara Kadiv HRD
+                                        <i class="bi bi-pencil-square me-1"></i>Input Penilaian PIC (Kadiv HRD)
                                     </h6>
-                                    <span class="badge bg-primary-subtle text-primary" id="badgeKadivInterviewer">PIC Penilai</span>
+                                    <span class="badge bg-primary text-white">PIC Ditugaskan [R]</span>
                                 </div>
                                 <p class="text-secondary small mb-2">
-                                    Isi skor dan observasi wawancara akhir sebelum menetapkan keputusan penerimaan.
+                                    Anda ditunjuk oleh Staf HRD sebagai <strong>PIC penilai</strong> untuk pelamar posisi Staf HRD. Input skor &amp; catatan wawancara Anda di bawah ini.
                                 </p>
 
                                 <div class="mb-2">
-                                    <label class="form-label small fw-semibold mb-1">Skor Wawancara HRD (1 - 100)</label>
+                                    <label class="form-label small fw-semibold mb-1">Skor Wawancara PIC (1 - 100)</label>
                                     <input type="number" class="form-control form-control-sm rounded-3" id="kadivInterviewScore"
                                         min="1" max="100" placeholder="Contoh: 90">
                                 </div>
                                 <div class="mb-2">
-                                    <label class="form-label small fw-semibold mb-1">Observasi Budaya &amp; Komitmen</label>
+                                    <label class="form-label small fw-semibold mb-1">Catatan &amp; Observasi Wawancara</label>
                                     <textarea class="form-control form-control-sm rounded-3" id="kadivInterviewNote" rows="3"
-                                        placeholder="Tuliskan hasil probing budaya kerja, kesiapan bergabung, dan negosiasi ekspektasi..."></textarea>
+                                        placeholder="Tuliskan kompetensi HR, pemahaman administrasi SDM, budaya kerja, dan kesiapan bergabung..."></textarea>
                                 </div>
-                                <button type="button" class="btn btn-sm btn-outline-primary rounded-3 w-100 fw-semibold"
+                                <button type="button" class="btn btn-sm btn-primary rounded-3 w-100 fw-semibold"
                                     onclick="saveKadivInterviewNote()">
-                                    <i class="bi bi-save me-1"></i> Simpan Catatan Wawancara
+                                    <i class="bi bi-save me-1"></i> Simpan Catatan Wawancara PIC
                                 </button>
+                            </div>
+
+                            <!-- PANEL B: Jika PIC adalah Kadiv Divisi Lain / Karyawan Delegasi / Kepala LEAP -->
+                            <div id="panelOtherPicInfo" class="border rounded-4 p-3 bg-light h-100 d-none">
+                                <div class="d-flex align-items-center justify-content-between mb-2">
+                                    <h6 class="fw-bold small text-uppercase text-dark mb-0">
+                                        <i class="bi bi-person-badge me-1 text-primary"></i>Penugasan PIC Penilai (A-12)
+                                    </h6>
+                                    <span class="badge bg-secondary-subtle text-secondary border" id="otherPicCategoryBadge">PIC Pelamar Staf Divisi</span>
+                                </div>
+                                <div class="p-2.5 bg-white border rounded-3 mb-2">
+                                    <div class="text-secondary" style="font-size: 0.75rem;">PIC Penilai Ditunjuk Staf HRD:</div>
+                                    <div class="fw-bold text-dark small mt-0.5" id="otherPicNameDisplay">Kadiv IT (Rendra Wijaya)</div>
+                                </div>
+                                <p class="text-secondary small mb-0" id="otherPicDescription">
+                                    Sesuai alur A-12, penilaian wawancara kandidat divisi lain dilakukan oleh Kadiv divisi terkait atau karyawan delegasi khusus. Silakan tinjau catatan PIC di samping sebelum menetapkan keputusan akhir.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -827,47 +880,54 @@
                         <input type="hidden" id="activeCandidateId">
                         <h6 class="fw-bold mb-2">Keputusan Akhir Penerimaan Kandidat</h6>
 
-                        <div class="row g-3 mb-3">
-                            <div class="col-12 col-md-6">
-                                <div class="decision-option selected-accepted" id="optAcceptCand" onclick="selectCandDecision('accepted')">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <input class="form-check-input mt-0" type="radio" name="candDecisionRadio" id="radioAcceptCand" value="accepted" checked>
-                                        <label class="fw-bold text-success mb-0" for="radioAcceptCand">
-                                            Terima Kandidat (Lolos Seleksi)
-                                        </label>
-                                    </div>
-                                    <div class="text-secondary small mt-1">
-                                        Sistem otomatis mengirim notifikasi persiapan fasilitas ke <strong>Tim IT &amp; GA</strong>, serta meneruskan ke Staf HRD untuk penerbitan LEAP ID &amp; kontrak training.
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-12 col-md-6">
-                                <div class="decision-option" id="optRejectCand" onclick="selectCandDecision('rejected')">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <input class="form-check-input mt-0" type="radio" name="candDecisionRadio" id="radioRejectCand" value="rejected">
-                                        <label class="fw-bold text-danger mb-0" for="radioRejectCand">
-                                            Tolak Kandidat
-                                        </label>
-                                    </div>
-                                    <div class="text-secondary small mt-1">
-                                        Kandidat dinyatakan belum memenuhi kualifikasi posisi. Notifikasi penolakan resmi akan dikirimkan kepada pelamar.
-                                    </div>
-                                </div>
-                            </div>
+                        <div id="picMonitoringAlert" class="alert alert-secondary py-2 px-3 small mb-3 d-none">
+                            <i class="bi bi-info-circle me-1"></i>
+                            Kandidat posisi <strong>Kadiv HRD</strong> ini sedang dalam tahap wawancara oleh <strong>Kepala LEAP</strong> sebagai PIC penilai.
                         </div>
 
-                        <div class="mb-1">
-                            <label for="candDecisionRemark" class="form-label small fw-semibold">Catatan Keputusan &amp; Tanggal Mulai Rencana</label>
-                            <input type="text" class="form-control rounded-3" id="candDecisionRemark"
-                                placeholder="Contoh: Diterima mulai tanggal 15 Desember 2026, mohon Staf HRD siapkan kontrak training 3 bulan.">
+                        <div id="decisionFormFields">
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-6">
+                                    <div class="decision-option selected-accepted" id="optAcceptCand" onclick="selectCandDecision('accepted')">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input class="form-check-input mt-0" type="radio" name="candDecisionRadio" id="radioAcceptCand" value="accepted" checked>
+                                            <label class="fw-bold text-success mb-0" for="radioAcceptCand">
+                                                Terima Kandidat (Lolos Seleksi)
+                                            </label>
+                                        </div>
+                                        <div class="text-secondary small mt-1">
+                                            Sistem otomatis mengirim notifikasi persiapan fasilitas ke <strong>Tim IT &amp; GA</strong>, serta meneruskan ke Staf HRD untuk penerbitan LEAP ID &amp; kontrak training.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <div class="decision-option" id="optRejectCand" onclick="selectCandDecision('rejected')">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input class="form-check-input mt-0" type="radio" name="candDecisionRadio" id="radioRejectCand" value="rejected">
+                                            <label class="fw-bold text-danger mb-0" for="radioRejectCand">
+                                                Tolak Kandidat
+                                            </label>
+                                        </div>
+                                        <div class="text-secondary small mt-1">
+                                            Kandidat dinyatakan belum memenuhi kualifikasi posisi. Notifikasi penolakan resmi akan dikirimkan kepada pelamar.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-1">
+                                <label for="candDecisionRemark" class="form-label small fw-semibold">Catatan Keputusan</label>
+                                <textarea class="form-control rounded-3" id="candDecisionRemark" rows="3"
+                                    placeholder="Tuliskan catatan keputusan untuk kandidat..."></textarea>
+                            </div>
                         </div>
                     </form>
                 </div>
 
                 <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
                     <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Tutup</button>
-                    <button type="submit" form="formKeputusanPelamar" class="btn btn-primary rounded-3 px-4 fw-semibold">
+                    <button type="submit" form="formKeputusanPelamar" id="btnSubmitDecision" class="btn btn-primary rounded-3 px-4 fw-semibold">
                         <i class="bi bi-check2-circle me-1"></i> Tetapkan Keputusan Akhir
                     </button>
                 </div>
@@ -892,13 +952,40 @@
 
     <!-- JAVASCRIPT LIBRARIES -->
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="notifications.js?v=2"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
 
     <script>
-        // Data Simulasi Pelamar (Sinkron dengan Modul 1 RACI, C-02, dan C-03)
+        // Data Simulasi Pelamar (Sinkron dengan Flowchart A-12: PIC Penilai Wawancara & Input Catatan)
         let applicantsData = [
+            {
+                id: 'PEL-2026-082',
+                nama: 'Dinda Maharani',
+                inisial: 'DM',
+                avatarBg: '#e0e7ff',
+                avatarColor: '#3730a3',
+                posisi: 'Staf HRD (Rekrutmen & Umum)',
+                entitas: 'MIM',
+                divisi: 'HRD',
+                pendidikan: 'S1 Psikologi · Pengalaman 2 Tahun HR Generalist',
+                kontak: 'dinda.maharani@email.com · 0812-8899-4411',
+                skorTes: 90,
+                probingHR: 'Staf HRD: "Pengalaman handle end-to-end rekrutmen & administrasi BPJS/kontrak. Ditunjuk Kadiv HRD sebagai PIC penilai."',
+                picType: 'kadiv_hrd',
+                picLabel: 'PIC: Anda (Pelamar Staf HRD)',
+                picName: 'Kadiv HRD (Anda)',
+                picCategory: 'PIC Pelamar Staf HRD',
+                isKadivInterviewer: true,
+                kadivScore: '',
+                kadivNote: '',
+                evaluators: [],
+                status: 'my_interview',
+                notifITGA: false,
+                waktuTrigger: '',
+                catatanKeputusan: ''
+            },
             {
                 id: 'PEL-2026-081',
                 nama: 'Budi Santoso',
@@ -911,22 +998,20 @@
                 pendidikan: 'S1 Teknik Informatika · Pengalaman 2 Tahun',
                 kontak: 'budi.santoso@email.com · 0812-3456-7890',
                 skorTes: 88,
-                probingHR: 'Staf HRD: "Komunikasi sangat jelas, domisili Surabaya Timur, siap bergabung dalam 2 minggu (notice period selesai 14 Des)."',
-                isKadivInterviewer: true,
+                probingHR: 'Staf HRD: "Komunikasi sangat jelas, domisili Surabaya Timur, siap bergabung dalam 2 minggu. PIC ditugaskan ke Kadiv IT."',
+                picType: 'kadiv_divisi',
+                picLabel: 'PIC: Kadiv IT',
+                picName: 'Kadiv IT (Rendra Wijaya)',
+                picCategory: 'PIC Pelamar Staf Divisi',
+                isKadivInterviewer: false,
                 kadivScore: '',
                 kadivNote: '',
                 evaluators: [
                     {
-                        role: 'PIC Teknis IT (Dimas)',
-                        skor: 90,
+                        role: 'Kadiv IT (Rendra Wijaya) · PIC Penilai',
+                        skor: 89,
                         rekomendasi: 'Direkomendasikan',
-                        catatan: 'Penguasaan React & integrasi REST API sangat rapi. Selesai live coding lebih cepat dari durasi.'
-                    },
-                    {
-                        role: 'Kadiv IT (Rendra Wijaya)',
-                        skor: 87,
-                        rekomendasi: 'Direkomendasikan',
-                        catatan: 'Cocok dengan ritme kerja tim produk MIM. Siap handle dashboard internal.'
+                        catatan: 'Penguasaan React & integrasi REST API sangat rapi. Selesai live coding lebih cepat dari durasi dan cocok dengan tim produk MIM.'
                     }
                 ],
                 status: 'pending_decision',
@@ -946,19 +1031,23 @@
                 pendidikan: 'S1 Ilmu Komunikasi · Pengalaman 1,5 Tahun',
                 kontak: 'anisa.rahma@email.com · 0857-9910-2211',
                 skorTes: 85,
-                probingHR: 'Staf HRD: "Portofolio video edukasi relevan dengan audiens MUM, bersedia liputan event di luar jam reguler dengan skema tabungan jam."',
-                isKadivInterviewer: true,
+                probingHR: 'Staf HRD: "Portofolio video edukasi relevan dengan audiens MUM, bersedia liputan event. PIC ditugaskan ke Kadiv Marketing."',
+                picType: 'kadiv_divisi',
+                picLabel: 'PIC: Kadiv Marketing',
+                picName: 'Kadiv Marketing (Nadia Kusuma)',
+                picCategory: 'PIC Pelamar Staf Divisi',
+                isKadivInterviewer: false,
                 kadivScore: '',
                 kadivNote: '',
                 evaluators: [
                     {
-                        role: 'Kadiv Marketing (Nadia Kusuma)',
+                        role: 'Kadiv Marketing (Nadia Kusuma) · PIC Penilai',
                         skor: 89,
                         rekomendasi: 'Sangat Direkomendasikan',
-                        catatan: 'Ide konten segar dan cepat tangkap brief brand MUM.'
+                        catatan: 'Ide konten segar, editing cepat, dan tangkap brief brand MUM dengan sangat baik.'
                     }
                 ],
-                status: 'my_interview',
+                status: 'pending_decision',
                 notifITGA: false,
                 waktuTrigger: '',
                 catatanKeputusan: ''
@@ -975,25 +1064,49 @@
                 pendidikan: 'D4 Teknik Komputer · Pengalaman 1 Tahun',
                 kontak: 'fajar.nugroho@email.com · 0813-5544-1122',
                 skorTes: 79,
-                probingHR: 'Staf HRD: "Domisili Sidoarjo, ekspektasi gaji sesuai plafon yang disetujui."',
+                probingHR: 'Staf HRD: "Domisili Sidoarjo, ekspektasi gaji sesuai plafon. Delegasi khusus PIC teknis kepada Senior Frontend Dev."',
+                picType: 'karyawan',
+                picLabel: 'PIC: Karyawan (Delegasi Khusus)',
+                picName: 'Dimas Pratama (Senior Frontend Dev)',
+                picCategory: 'PIC Delegasi Khusus (Karyawan)',
                 isKadivInterviewer: false,
                 kadivScore: '',
                 kadivNote: '',
                 evaluators: [
                     {
-                        role: 'PIC Teknis IT (Dimas)',
-                        skor: 78,
+                        role: 'Dimas Pratama (Karyawan · Delegasi Khusus PIC)',
+                        skor: 79,
                         rekomendasi: 'Cadangan',
                         catatan: 'Fundamental CSS baik, namun masih perlu pendampingan untuk manajemen state kompleks.'
-                    },
-                    {
-                        role: 'Kadiv IT (Rendra Wijaya)',
-                        skor: 80,
-                        rekomendasi: 'Cadangan',
-                        catatan: 'Bisa dipertimbangkan jika kuota 2 orang dibuka penuh.'
                     }
                 ],
                 status: 'pending_decision',
+                notifITGA: false,
+                waktuTrigger: '',
+                catatanKeputusan: ''
+            },
+            {
+                id: 'PEL-2026-083',
+                nama: 'Raka Pratama',
+                inisial: 'RP',
+                avatarBg: '#e2e8f0',
+                avatarColor: '#1e293b',
+                posisi: 'Kadiv HRD',
+                entitas: 'MIM',
+                divisi: 'HRD',
+                pendidikan: 'S2 Manajemen SDM · Pengalaman 6 Tahun HR Manager',
+                kontak: 'raka.pratama@email.com · 0811-3322-7766',
+                skorTes: 91,
+                probingHR: 'Staf HRD: "Kandidat suksesi posisi Kadiv HRD. Sesuai alur A-12, PIC penilai ditugaskan langsung kepada Kepala LEAP."',
+                picType: 'kepala_leap',
+                picLabel: 'PIC: Kepala LEAP',
+                picName: 'Kepala LEAP',
+                picCategory: 'PIC Pelamar Kadiv HRD',
+                isKadivInterviewer: false,
+                kadivScore: '',
+                kadivNote: '',
+                evaluators: [],
+                status: 'pic_review',
                 notifITGA: false,
                 waktuTrigger: '',
                 catatanKeputusan: ''
@@ -1010,16 +1123,20 @@
                 pendidikan: 'S1 Akuntansi (Brevet A & B) · Pengalaman 3 Tahun',
                 kontak: 'clarissa.putri@email.com · 0821-7788-3344',
                 skorTes: 92,
-                probingHR: 'Staf HRD: "Sangat teliti, terbiasa menggunakan e-Faktur dan rekonsiliasi pajak bulanan."',
-                isKadivInterviewer: true,
-                kadivScore: '91',
-                kadivNote: 'Integritas baik, siap mulai tanggal 15 Desember 2026.',
+                probingHR: 'Staf HRD: "Sangat teliti, terbiasa menggunakan e-Faktur dan rekonsiliasi pajak bulanan. PIC: Kadiv Finance."',
+                picType: 'kadiv_divisi',
+                picLabel: 'PIC: Kadiv Finance',
+                picName: 'Kadiv Finance (Ratna Dewi)',
+                picCategory: 'PIC Pelamar Staf Divisi',
+                isKadivInterviewer: false,
+                kadivScore: '',
+                kadivNote: '',
                 evaluators: [
                     {
-                        role: 'Kadiv Finance (Ratna Dewi)',
+                        role: 'Kadiv Finance (Ratna Dewi) · PIC Penilai',
                         skor: 93,
                         rekomendasi: 'Direkomendasikan',
-                        catatan: 'Hasil studi kasus pajak akurat 100%, siap langsung bekerja.'
+                        catatan: 'Hasil studi kasus pajak akurat 100%, siap langsung bekerja mulai tanggal 15 Desember 2026.'
                     }
                 ],
                 status: 'accepted',
@@ -1039,13 +1156,17 @@
                 pendidikan: 'Mahasiswa Semester 7 DKV',
                 kontak: 'galih.dkv@email.com · 0896-1122-3344',
                 skorTes: 86,
-                probingHR: 'Staf HRD: "Jadwal kuliah sudah tinggal skripsi, bisa hadir penuh Senin-Jumat."',
+                probingHR: 'Staf HRD: "Jadwal kuliah sudah tinggal skripsi, bisa hadir penuh Senin-Jumat. Delegasi PIC ke Lead Designer."',
+                picType: 'karyawan',
+                picLabel: 'PIC: Karyawan (Delegasi Khusus)',
+                picName: 'Sari Indah (Lead Designer)',
+                picCategory: 'PIC Delegasi Khusus (Karyawan)',
                 isKadivInterviewer: false,
                 kadivScore: '',
                 kadivNote: '',
                 evaluators: [
                     {
-                        role: 'Kadiv Marketing (Nadia Kusuma)',
+                        role: 'Sari Indah (Karyawan · Delegasi Khusus PIC)',
                         skor: 88,
                         rekomendasi: 'Direkomendasikan',
                         catatan: 'Layout desain bersih dan cepat mengeksekusi revisi.'
@@ -1068,13 +1189,17 @@
                 pendidikan: 'S1 Manajemen · Pengalaman 1 Tahun',
                 kontak: 'kevin.wijaya@email.com · 0878-6655-4433',
                 skorTes: 64,
-                probingHR: 'Staf HRD: "Belum memiliki sertifikat Brevet A & B."',
+                probingHR: 'Staf HRD: "Belum memiliki sertifikat Brevet A & B. PIC: Kadiv Finance."',
+                picType: 'kadiv_divisi',
+                picLabel: 'PIC: Kadiv Finance',
+                picName: 'Kadiv Finance (Ratna Dewi)',
+                picCategory: 'PIC Pelamar Staf Divisi',
                 isKadivInterviewer: false,
                 kadivScore: '',
                 kadivNote: '',
                 evaluators: [
                     {
-                        role: 'Kadiv Finance (Ratna Dewi)',
+                        role: 'Kadiv Finance (Ratna Dewi) · PIC Penilai',
                         skor: 65,
                         rekomendasi: 'Tidak Direkomendasikan',
                         catatan: 'Belum memenuhi syarat kualifikasi perpajakan.'
@@ -1119,7 +1244,7 @@
         // Update Ringkasan KPI Cards
         function updateSummaryAndLogs() {
             const pendingCount = applicantsData.filter(a => a.status === 'pending_decision').length;
-            const myInterviewCount = applicantsData.filter(a => a.status === 'my_interview' || (a.isKadivInterviewer && a.status === 'pending_decision' && !a.kadivNote)).length;
+            const myInterviewCount = applicantsData.filter(a => a.isKadivInterviewer && a.status === 'my_interview').length;
             const acceptedList = applicantsData.filter(a => a.status === 'accepted');
 
             document.getElementById('countPendingDecision').textContent = pendingCount;
@@ -1150,6 +1275,7 @@
                 const matchSearch = !searchQuery ||
                     item.nama.toLowerCase().includes(searchQuery) ||
                     item.posisi.toLowerCase().includes(searchQuery) ||
+                    item.picLabel.toLowerCase().includes(searchQuery) ||
                     item.id.toLowerCase().includes(searchQuery);
 
                 return matchStatus && matchEntitas && matchPosisi && matchDivisi && matchSearch;
@@ -1178,20 +1304,32 @@
                     ? 'bg-success-subtle text-success'
                     : (item.skorTes >= 75 ? 'bg-warning-subtle text-warning-emphasis' : 'bg-danger-subtle text-danger');
 
-                const avgEvalScore = item.evaluators.length > 0
+                const hasEvalScore = item.evaluators.length > 0;
+                const avgEvalScore = hasEvalScore
                     ? Math.round(item.evaluators.reduce((sum, e) => sum + e.skor, 0) / item.evaluators.length)
-                    : '-';
+                    : null;
+
+                const scoreDisplayHtml = hasEvalScore
+                    ? `<div class="fw-semibold text-dark">Skor PIC: <span class="text-primary">${avgEvalScore}/100</span></div>`
+                    : `<div class="small text-secondary fst-italic">Menunggu input catatan PIC</div>`;
+
+                const picBadgeHtml = item.isKadivInterviewer
+                    ? `<span class="pic-badge-me mt-1"><i class="bi bi-person-check-fill"></i>${item.picLabel}</span>`
+                    : `<span class="pic-badge-other mt-1"><i class="bi bi-person-badge"></i>${item.picLabel}</span>`;
 
                 let statusBadge = '';
                 let notifBadge = '<span class="text-secondary small">&mdash;</span>';
                 let actionBtn = '';
 
-                if (item.status === 'pending_decision') {
+                if (item.status === 'my_interview') {
+                    statusBadge = '<span class="status-pill status-interview"><i class="bi bi-mic-fill"></i>Jadwal Wawancara Anda</span>';
+                    actionBtn = `<button class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-medium" onclick="openEvaluationModal('${item.id}')">Input Nilai PIC</button>`;
+                } else if (item.status === 'pic_review') {
+                    statusBadge = '<span class="status-pill status-pic-monitoring"><i class="bi bi-hourglass"></i>Proses Wawancara PIC</span>';
+                    actionBtn = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openEvaluationModal('${item.id}')">Detail</button>`;
+                } else if (item.status === 'pending_decision') {
                     statusBadge = '<span class="status-pill status-pending"><i class="bi bi-clock-fill"></i>Menunggu Keputusan</span>';
                     actionBtn = `<button class="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onclick="openEvaluationModal('${item.id}')">Evaluasi &amp; Putuskan</button>`;
-                } else if (item.status === 'my_interview') {
-                    statusBadge = '<span class="status-pill status-interview"><i class="bi bi-mic-fill"></i>Jadwal Wawancara Anda</span>';
-                    actionBtn = `<button class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-medium" onclick="openEvaluationModal('${item.id}')">Input Nilai &amp; Putuskan</button>`;
                 } else if (item.status === 'accepted') {
                     statusBadge = '<span class="status-pill status-accepted"><i class="bi bi-check-circle-fill"></i>Diterima</span>';
                     notifBadge = `<div class="small text-success fw-semibold"><i class="bi bi-bell-fill me-1"></i>Notif IT &amp; GA Terkirim</div>`;
@@ -1200,10 +1338,6 @@
                     statusBadge = '<span class="status-pill status-rejected"><i class="bi bi-x-circle-fill"></i>Ditolak</span>';
                     actionBtn = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openEvaluationModal('${item.id}')">Detail</button>`;
                 }
-
-                const kadivTag = item.isKadivInterviewer
-                    ? `<span class="badge bg-primary-subtle text-primary border border-primary-subtle mt-1"><i class="bi bi-person-badge me-1"></i>Anda Pewawancara</span>`
-                    : '';
 
                 return `
                     <tr>
@@ -1232,8 +1366,8 @@
                             </div>
                         </td>
                         <td>
-                            <div class="fw-semibold text-dark">Rata-rata PIC: <span class="text-primary">${avgEvalScore}/100</span> (${item.evaluators.length} penilai)</div>
-                            ${kadivTag}
+                            ${scoreDisplayHtml}
+                            ${picBadgeHtml}
                         </td>
                         <td>
                             <div>${statusBadge}</div>
@@ -1243,6 +1377,34 @@
                     </tr>
                 `;
             }).join('');
+        }
+
+        // Render Daftar Evaluasi Pewawancara di Modal
+        function renderModalEvaluators(cand) {
+            const container = document.getElementById('modalEvaluatorList');
+            if (!cand.evaluators || cand.evaluators.length === 0) {
+                container.innerHTML = `
+                    <div class="evaluator-card text-center py-4 text-secondary">
+                        <i class="bi bi-chat-square-dots fs-4 d-block mb-1 text-primary"></i>
+                        <div class="small fw-semibold text-dark">Belum ada catatan penilaian PIC</div>
+                        <div class="small">Menunggu input hasil wawancara dari <strong>${cand.picName}</strong>.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cand.evaluators.map(ev => `
+                <div class="evaluator-card">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="fw-bold text-dark small">${ev.role}</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-primary-subtle text-primary">Skor: ${ev.skor}/100</span>
+                            <span class="badge bg-light text-dark border">${ev.rekomendasi}</span>
+                        </div>
+                    </div>
+                    <p class="small text-secondary mb-0">${ev.catatan}</p>
+                </div>
+            `).join('');
         }
 
         // Buka Modal Evaluasi & Keputusan Akhir
@@ -1268,6 +1430,9 @@
             } else if (cand.status === 'my_interview') {
                 statusBadge.className = 'status-pill status-interview';
                 statusBadge.textContent = 'Jadwal Wawancara Anda';
+            } else if (cand.status === 'pic_review') {
+                statusBadge.className = 'status-pill status-pic-monitoring';
+                statusBadge.textContent = 'Proses Wawancara PIC';
             } else if (cand.status === 'accepted') {
                 statusBadge.className = 'status-pill status-accepted';
                 statusBadge.textContent = 'Diterima';
@@ -1282,24 +1447,49 @@
             document.getElementById('modalCandTestScore').textContent = `${cand.skorTes} / 100`;
             document.getElementById('modalProbingNote').textContent = cand.probingHR;
 
-            // Render Daftar Evaluasi Pewawancara
-            document.getElementById('modalEvaluatorList').innerHTML = cand.evaluators.map(ev => `
-                <div class="evaluator-card">
-                    <div class="d-flex justify-content-between align-items-center mb-1">
-                        <span class="fw-bold text-dark small">${ev.role}</span>
-                        <div class="d-flex align-items-center gap-2">
-                            <span class="badge bg-primary-subtle text-primary">Skor: ${ev.skor}/100</span>
-                            <span class="badge bg-light text-dark border">${ev.rekomendasi}</span>
-                        </div>
-                    </div>
-                    <p class="small text-secondary mb-0">${ev.catatan}</p>
-                </div>
-            `).join('');
+            renderModalEvaluators(cand);
 
-            // Isi form wawancara Kadiv HRD
-            document.getElementById('kadivInterviewScore').value = cand.kadivScore || '';
-            document.getElementById('kadivInterviewNote').value = cand.kadivNote || '';
-            document.getElementById('badgeKadivInterviewer').textContent = cand.isKadivInterviewer ? 'Ditugaskan PIC Penilai' : 'Opsional';
+            // Tampilkan panel kanan sesuai Alur A-12 (Apakah Kadiv HRD adalah PIC Penilai?)
+            const panelKadiv = document.getElementById('panelKadivAsPic');
+            const panelOther = document.getElementById('panelOtherPicInfo');
+
+            if (cand.isKadivInterviewer) {
+                panelKadiv.classList.remove('d-none');
+                panelOther.classList.add('d-none');
+                document.getElementById('kadivInterviewScore').value = cand.kadivScore || '';
+                document.getElementById('kadivInterviewNote').value = cand.kadivNote || '';
+            } else {
+                panelKadiv.classList.add('d-none');
+                panelOther.classList.remove('d-none');
+                document.getElementById('otherPicCategoryBadge').textContent = cand.picCategory;
+                document.getElementById('otherPicNameDisplay').textContent = cand.picName;
+
+                if (cand.picType === 'kepala_leap') {
+                    document.getElementById('otherPicDescription').textContent =
+                        'Sesuai alur A-12, penilaian wawancara pelamar posisi Kadiv HRD dilakukan langsung oleh Kepala LEAP sebagai PIC penilai.';
+                } else if (cand.picType === 'karyawan') {
+                    document.getElementById('otherPicDescription').textContent =
+                        'Sesuai alur A-12, Staf HRD mendelegasikan penilaian teknis kepada karyawan terkait sebagai PIC delegasi khusus.';
+                } else {
+                    document.getElementById('otherPicDescription').textContent =
+                        'Sesuai alur A-12, penilaian wawancara pelamar staf divisi dilakukan oleh Kadiv divisi terkait sebagai PIC penilai.';
+                }
+            }
+
+            // Atur tampilan form keputusan akhir (nonaktif sementara jika masih tahap wawancara Kepala LEAP)
+            const alertPicMonitoring = document.getElementById('picMonitoringAlert');
+            const decisionFormFields = document.getElementById('decisionFormFields');
+            const btnSubmitDecision = document.getElementById('btnSubmitDecision');
+
+            if (cand.status === 'pic_review') {
+                alertPicMonitoring.classList.remove('d-none');
+                decisionFormFields.classList.add('d-none');
+                btnSubmitDecision.classList.add('d-none');
+            } else {
+                alertPicMonitoring.classList.add('d-none');
+                decisionFormFields.classList.remove('d-none');
+                btnSubmitDecision.classList.remove('d-none');
+            }
 
             document.getElementById('candDecisionRemark').value = cand.catatanKeputusan || '';
 
@@ -1310,30 +1500,49 @@
             bootstrap.Modal.getOrCreateInstance(modalEl).show();
         }
 
-        // Simpan Catatan Wawancara Kadiv HRD
+        // Simpan Catatan Wawancara PIC (Khusus saat Kadiv HRD ditugaskan sebagai PIC)
         function saveKadivInterviewNote() {
             const candId = document.getElementById('activeCandidateId').value;
             const cand = applicantsData.find(a => a.id === candId);
-            if (!cand) return;
+            if (!cand || !cand.isKadivInterviewer) return;
 
             const scoreVal = document.getElementById('kadivInterviewScore').value.trim();
             const noteVal = document.getElementById('kadivInterviewNote').value.trim();
 
-            if (!scoreVal && !noteVal) {
-                showToast('Isi skor atau catatan wawancara terlebih dahulu.', 'info');
+            if (!scoreVal || !noteVal) {
+                showToast('Harap lengkapi skor (1-100) dan catatan wawancara PIC.', 'info');
                 return;
             }
 
-            cand.kadivScore = scoreVal;
+            const numericScore = Math.min(100, Math.max(1, parseInt(scoreVal, 10)));
+            cand.kadivScore = String(numericScore);
             cand.kadivNote = noteVal;
+
+            const evalEntry = {
+                role: 'Kadiv HRD · PIC Penilai (Pelamar Staf HRD)',
+                skor: numericScore,
+                rekomendasi: numericScore >= 80 ? 'Direkomendasikan' : 'Pertimbangan',
+                catatan: noteVal
+            };
+
+            const existingIdx = cand.evaluators.findIndex(e => e.role.startsWith('Kadiv HRD'));
+            if (existingIdx >= 0) {
+                cand.evaluators[existingIdx] = evalEntry;
+            } else {
+                cand.evaluators.push(evalEntry);
+            }
 
             if (cand.status === 'my_interview') {
                 cand.status = 'pending_decision';
+                const statusBadge = document.getElementById('modalCandStatusBadge');
+                statusBadge.className = 'status-pill status-pending';
+                statusBadge.textContent = 'Menunggu Keputusan';
             }
 
+            renderModalEvaluators(cand);
             updateSummaryAndLogs();
             renderTable();
-            showToast(`Catatan wawancara Kadiv HRD untuk ${cand.nama} berhasil disimpan.`, 'success');
+            showToast(`Catatan wawancara PIC untuk ${cand.nama} tersimpan. Siap ditetapkan keputusan akhir.`, 'success');
         }
 
         // Pilih Opsi Keputusan Akhir
@@ -1360,18 +1569,38 @@
             const cand = applicantsData.find(a => a.id === candId);
             if (!cand) return;
 
-            // Simpan juga catatan wawancara jika sempat diisi sebelum klik simpan akhir
-            const scoreVal = document.getElementById('kadivInterviewScore').value.trim();
-            const noteVal = document.getElementById('kadivInterviewNote').value.trim();
-            if (scoreVal) cand.kadivScore = scoreVal;
-            if (noteVal) cand.kadivNote = noteVal;
+            // Jika Kadiv HRD adalah PIC dan mengisi nilai/catatan sebelum klik simpan akhir, otomatis simpan
+            if (cand.isKadivInterviewer) {
+                const scoreVal = document.getElementById('kadivInterviewScore').value.trim();
+                const noteVal = document.getElementById('kadivInterviewNote').value.trim();
+                if (scoreVal && noteVal) {
+                    const numericScore = Math.min(100, Math.max(1, parseInt(scoreVal, 10)));
+                    cand.kadivScore = String(numericScore);
+                    cand.kadivNote = noteVal;
+                    const evalEntry = {
+                        role: 'Kadiv HRD · PIC Penilai (Pelamar Staf HRD)',
+                        skor: numericScore,
+                        rekomendasi: numericScore >= 80 ? 'Direkomendasikan' : 'Pertimbangan',
+                        catatan: noteVal
+                    };
+                    const existingIdx = cand.evaluators.findIndex(e => e.role.startsWith('Kadiv HRD'));
+                    if (existingIdx >= 0) {
+                        cand.evaluators[existingIdx] = evalEntry;
+                    } else {
+                        cand.evaluators.push(evalEntry);
+                    }
+                } else if (cand.evaluators.length === 0) {
+                    showToast('Isi skor dan catatan wawancara PIC terlebih dahulu sebelum menetapkan keputusan.', 'info');
+                    return;
+                }
+            }
 
             cand.status = choice;
             cand.catatanKeputusan = remark;
 
             if (choice === 'accepted') {
                 cand.notifITGA = true;
-                cand.waktuTrigger = '4 Des 2026, 13:20 WIB';
+                cand.waktuTrigger = '10 Des 2026, 15:50 WIB';
             } else {
                 cand.notifITGA = false;
                 cand.waktuTrigger = '';
