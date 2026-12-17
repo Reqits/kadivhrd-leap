@@ -19,6 +19,7 @@
 
     <!-- AdminLTE 4 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="sidebar-auto-collapse.css">
 
     <style>
         :root {
@@ -271,23 +272,7 @@
         }
 
         /* Badges & Pills */
-        .badge-entity-mim {
-            background-color: #e0e7ff;
-            color: #3730a3;
-            font-weight: 700;
-            font-size: 0.72rem;
-            padding: 0.22rem 0.55rem;
-            border-radius: 6px;
-        }
 
-        .badge-entity-mum {
-            background-color: #ccfbf1;
-            color: #115e59;
-            font-weight: 700;
-            font-size: 0.72rem;
-            padding: 0.22rem 0.55rem;
-            border-radius: 6px;
-        }
 
         .badge-flow-code {
             font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -359,49 +344,6 @@
             color: #991b1b;
         }
 
-        /* 4-Step Mini Progress Bar in Tab 3 */
-        .flow-stepper {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            flex-wrap: wrap;
-        }
-
-        .flow-step {
-            font-size: 0.69rem;
-            font-weight: 600;
-            padding: 0.18rem 0.48rem;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            border: 1px solid transparent;
-            white-space: nowrap;
-        }
-
-        .flow-step.done {
-            background-color: #dcfce7;
-            color: #166534;
-            border-color: #bbf7d0;
-        }
-
-        .flow-step.active {
-            background-color: #fef3c7;
-            color: #92400e;
-            border-color: #fde68a;
-        }
-
-        .flow-step.upcoming {
-            background-color: #f1f5f9;
-            color: #94a3b8;
-            border-color: #e2e8f0;
-        }
-
-        .flow-arrow {
-            font-size: 0.68rem;
-            color: #cbd5e1;
-        }
-
         /* Decision Radio Cards in Modal */
         .decision-option {
             border: 1.5px solid #e2e8f0;
@@ -455,15 +397,12 @@
         #modalTriggerIt .modal-dialog,
         #modalTriggerIt .modal-content,
         #modalPengesahanSk .modal-dialog,
-        #modalPengesahanSk .modal-content,
-        #modalKonsultasiPengganti .modal-dialog,
-        #modalKonsultasiPengganti .modal-content {
+        #modalPengesahanSk .modal-content {
             max-height: calc(100vh - 1rem);
         }
 
         #modalTriggerIt form,
-        #modalPengesahanSk form,
-        #modalKonsultasiPengganti form {
+        #modalPengesahanSk form {
             display: flex;
             flex: 1 1 auto;
             flex-direction: column;
@@ -472,8 +411,7 @@
         }
 
         #modalTriggerIt .modal-body,
-        #modalPengesahanSk .modal-body,
-        #modalKonsultasiPengganti .modal-body {
+        #modalPengesahanSk .modal-body {
             flex: 1 1 auto;
             min-height: 0;
             overflow-y: auto;
@@ -482,7 +420,7 @@
     </style>
 </head>
 
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg sidebar-auto-collapse bg-body-tertiary">
 
     <div class="app-wrapper">
 
@@ -499,21 +437,8 @@
                     </li>
                 </ul>
 
-                <!-- Right Navbar: Entity Switcher & Profile -->
+                <!-- Right Navbar: Profile -->
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
-                            <i class="bi bi-building text-secondary"></i>
-                            <span id="currentRoleLabel">Kadiv HRD</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
-                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
-                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
-                        </ul>
-                    </li>
-
                     <li class="nav-item dropdown">
                         <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
                             <span class="avatar-circle">KH</span>
@@ -549,7 +474,7 @@
                         <li class="nav-item">
                             <a href="index.html" class="nav-link">
                                 <i class="nav-icon bi bi-grid-1x2"></i>
-                                <p>Dashboard HRD</p>
+                                <p>Dashboard</p>
                             </a>
                         </li>
 
@@ -558,7 +483,7 @@
                         <li class="nav-item">
                             <a href="budgetposisi.html" class="nav-link">
                                 <i class="nav-icon bi bi-clipboard-check"></i>
-                                <p>Approval Budget &amp; Posisi</p>
+                                <p>Permintaan Karyawan</p>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -618,7 +543,13 @@
                         <li class="nav-item">
                             <a href="pengumuman.html" class="nav-link">
                                 <i class="nav-icon bi bi-megaphone"></i>
-                                <p>Pengumuman &amp; SOP</p>
+                                <p>Pengumuman HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sop.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>SOP &amp; Kebijakan</p>
                             </a>
                         </li>
 
@@ -642,7 +573,7 @@
                                 <span class="badge-flow-code">Modul C-10 &middot; B-12 &middot; D-08</span>
                             </div>
                             <p class="text-secondary mb-0" style="font-size: 0.88rem;">
-                                Urutan keputusan Kadiv HRD (<span class="fw-semibold text-dark">[A]</span>): <strong>1) Persetujuan Trigger IT</strong> menjelang Last Day &rarr; <strong>2) Pengesahan SK / Paklaring</strong> pasca Exit Interview B-12, serta monitoring lintas paket (<span class="fw-semibold text-dark">[C]/[I]</span>)
+                                Urutan keputusan Kadiv HRD (<span class="fw-semibold text-dark">[A]</span>): <strong>1) Persetujuan Trigger IT</strong> menjelang Last Day &rarr; <strong>2) Pengesahan SK / Paklaring</strong> pasca Exit Interview B-12.
                             </p>
                         </div>
 
@@ -661,9 +592,9 @@
             <div class="app-content pb-4">
                 <div class="container-fluid px-3 px-lg-4">
 
-                    <!-- ROW 1: 4 RINGKASAN KPI URUT PRIORITAS KERJA KADIV HRD -->
+                    <!-- ROW 1: 2 RINGKASAN KPI URUT PRIORITAS KERJA KADIV HRD -->
                     <div class="row g-3 mb-4">
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-6">
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Perlu ACC Trigger IT <span class="badge-raci">[A]</span></div>
@@ -678,7 +609,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-6">
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Perlu Pengesahan SK <span class="badge-raci">[A]</span></div>
@@ -693,38 +624,9 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card">
-                                <div>
-                                    <div class="text-secondary small fw-medium mb-1">Berjalan di Divisi &amp; Staf HRD</div>
-                                    <div class="fs-3 fw-bold text-dark" id="countInProgress">2</div>
-                                    <div class="text-info small fw-medium mt-1">
-                                        <i class="bi bi-arrow-repeat me-1"></i>Delegasi D-08 &amp; Clearance B-12
-                                    </div>
-                                </div>
-                                <div class="stat-icon-box" style="background-color: #e0f2fe; color: #0369a1;">
-                                    <i class="bi bi-diagram-3-fill"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card">
-                                <div>
-                                    <div class="text-secondary small fw-medium mb-1">SK Terbit &amp; Akun Nonaktif</div>
-                                    <div class="fs-3 fw-bold text-dark" id="countCompletedSK">3</div>
-                                    <div class="text-success small fw-medium mt-1">
-                                        <i class="bi bi-shield-lock-fill me-1"></i>Auto-disable pasca Last Day
-                                    </div>
-                                </div>
-                                <div class="stat-icon-box" style="background-color: #dcfce7; color: #15803d;">
-                                    <i class="bi bi-person-check-fill"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- ROW 2: 3-TAB KRONOLOGIS WORKSPACE CARD -->
+                    <!-- ROW 2: 2-TAB KRONOLOGIS WORKSPACE CARD -->
                     <div class="dash-card">
                         <!-- Navigation Tabs -->
                         <ul class="nav module-tabs flex-nowrap overflow-auto" id="resignModuleTabs" role="tablist">
@@ -744,20 +646,12 @@
                                     <span class="badge rounded-pill bg-primary" id="badgeSkTab">2</span>
                                 </button>
                             </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="tab-monitoring-btn" data-bs-toggle="tab"
-                                    data-bs-target="#tab-monitoring" type="button" role="tab">
-                                    <i class="bi bi-diagram-3"></i>
-                                    <span>3. Monitoring Offboarding, Pengganti [C] &amp; Arsip</span>
-                                    <span class="badge rounded-pill bg-success" id="badgeMonitoringTab">7</span>
-                                </button>
-                            </li>
                         </ul>
 
                         <!-- Global Filter Bar -->
                         <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
                             <div class="row g-2 align-items-center">
-                                <div class="col-12 col-md-4">
+                                <div class="col-12 col-md-6">
                                     <div class="input-group input-group-sm">
                                         <span class="input-group-text bg-white border-end-0 text-secondary">
                                             <i class="bi bi-search"></i>
@@ -765,13 +659,6 @@
                                         <input type="text" id="globalSearchInput" class="form-control border-start-0 ps-0"
                                             placeholder="Cari nama karyawan, LEAP ID, divisi, atau nomor SK..." oninput="renderAllTables()">
                                     </div>
-                                </div>
-                                <div class="col-6 col-md-3">
-                                    <select id="globalEntitasFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
-                                        <option value="ALL">Entitas: Semua (MIM &amp; MUM)</option>
-                                        <option value="MIM">Entitas: MIM</option>
-                                        <option value="MUM">Entitas: MUM</option>
-                                    </select>
                                 </div>
                                 <div class="col-6 col-md-3">
                                     <select id="globalDivisiFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
@@ -783,7 +670,7 @@
                                         <option value="HRD">HRD</option>
                                     </select>
                                 </div>
-                                <div class="col-12 col-md-2">
+                                <div class="col-12 col-md-3">
                                     <select id="globalStatusFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
                                         <option value="ALL">Status: Semua</option>
                                         <option value="pending">Menunggu Aksi</option>
@@ -805,7 +692,7 @@
                                     <table class="table hr-table mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Karyawan &amp; Entitas</th>
+                                                <th>Karyawan</th>
                                                 <th>Tanggal Last Day</th>
                                                 <th>Status Clearance B-12</th>
                                                 <th>Target Email &amp; Akses IT (PIC IT)</th>
@@ -828,7 +715,7 @@
                                     <table class="table hr-table mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Karyawan &amp; Entitas</th>
+                                                <th>Karyawan</th>
                                                 <th>Last Day &amp; Status Trigger IT</th>
                                                 <th>Ringkasan Exit Interview (B-12)</th>
                                                 <th>Nomor Draft SK / Paklaring</th>
@@ -837,29 +724,6 @@
                                             </tr>
                                         </thead>
                                         <tbody id="pengesahanSkTableBody">
-                                            <!-- Diisi otomatis via JavaScript -->
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <!-- =================================================
-                                 TAB 3: MONITORING OFFBOARDING, PENGGANTI [C] & ARSIP
-                                 ================================================= -->
-                            <div class="tab-pane fade" id="tab-monitoring" role="tabpanel">
-                                <div class="table-responsive">
-                                    <table class="table hr-table mb-0">
-                                        <thead>
-                                            <tr>
-                                                <th>Karyawan &amp; Entitas</th>
-                                                <th>Progres Alur (4 Tahap)</th>
-                                                <th>Pengganti [C] &amp; Tiket B-01</th>
-                                                <th>Last Day &amp; Nomor SK</th>
-                                                <th>Status Akun &amp; Notifikasi PIC</th>
-                                                <th class="text-end">Tindakan / Arsip</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="monitoringArchiveTableBody">
                                             <!-- Diisi otomatis via JavaScript -->
                                         </tbody>
                                     </table>
@@ -898,7 +762,6 @@
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="badge bg-light text-secondary border" id="mItCode">B12-2026-011</span>
-                            <span id="mItEntity" class="badge-entity-mum">MUM</span>
                             <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold">
                                 <i class="bi bi-key-fill me-1"></i>Fase 1 &middot; Persetujuan Trigger IT [A]
                             </span>
@@ -1006,7 +869,6 @@
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="badge bg-light text-secondary border" id="mSkCode">B12-2026-009</span>
-                            <span id="mSkEntity" class="badge-entity-mim">MIM</span>
                             <span class="badge bg-primary-subtle text-primary fw-semibold">
                                 <i class="bi bi-file-earmark-check-fill me-1"></i>Fase 2 &middot; Pengesahan SK / Paklaring [A]
                             </span>
@@ -1119,79 +981,6 @@
     </div>
 
     <!-- =========================================================
-         MODAL 3: DETAIL MONITORING & KONSULTASI PENGGANTI [C] (D-08)
-         ========================================================= -->
-    <div class="modal fade" id="modalKonsultasiPengganti" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content border-0 shadow-lg rounded-4">
-                <div class="modal-header border-bottom px-4 py-3">
-                    <div>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <span class="badge bg-light text-secondary border" id="mMonCode">RSG-2026-014</span>
-                            <span id="mMonEntity" class="badge-entity-mim">MIM</span>
-                            <span class="badge bg-info-subtle text-info-emphasis">Peran Kadiv HRD: Konsultasi [C] &amp; Monitoring [I]</span>
-                        </div>
-                        <h5 class="modal-title fw-bold mt-1" id="mMonEmpName">Putri Maharani</h5>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                </div>
-
-                <form id="formKonsultasiPengganti" onsubmit="submitKonsultasiPengganti(event)">
-                    <input type="hidden" id="activeMonitoringId">
-                    <div class="modal-body px-4 py-3">
-                        <div class="row g-3 mb-3">
-                            <div class="col-12 col-md-4">
-                                <div class="p-3 rounded-3 bg-light h-100">
-                                    <div class="text-secondary small">Jabatan &amp; Divisi</div>
-                                    <div class="fw-semibold text-dark mt-1" id="mMonRoleDiv">Academic Counselor &middot; Akademik</div>
-                                    <div class="text-secondary small mt-1" id="mMonLeapId">LEAP-2026-081</div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-4">
-                                <div class="p-3 rounded-3 bg-light h-100">
-                                    <div class="text-secondary small">Tahap Alur Saat Ini</div>
-                                    <div class="fw-semibold text-primary mt-1" id="mMonStageLabel">Tahap 1: Delegasi Kadiv Divisi (D-08)</div>
-                                    <div class="text-secondary small mt-1" id="mMonLastDayInfo">Est. Last Day: 31 Des 2026</div>
-                                </div>
-                            </div>
-                            <div class="col-12 col-md-4">
-                                <div class="p-3 rounded-3 bg-light h-100">
-                                    <div class="text-secondary small">Kandidat Pengganti &amp; B-01</div>
-                                    <div class="fw-semibold text-dark mt-1" id="mMonReplacement">Rina Oktavia (PIC Sementara)</div>
-                                    <div class="text-primary small mt-1" id="mMonB01">REQ-2026-015 (B-01 Aktif)</div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <h6 class="fw-bold small text-uppercase text-secondary mb-1">Status Verifikasi Tahap 1 oleh Kadiv Divisi Terkait (D-08)</h6>
-                            <div class="endorse-box small text-dark" id="mMonDelegationNote"></div>
-                        </div>
-
-                        <div class="mb-2">
-                            <label for="mMonConsultationInput" class="form-label fw-bold text-dark mb-1">
-                                Catatan Konsultasi Penunjukan Pengganti dari Kadiv HRD <span class="badge-raci">[C]</span>
-                            </label>
-                            <textarea class="form-control rounded-3" id="mMonConsultationInput" rows="3"
-                                placeholder="Tuliskan masukan/pertimbangan HRD terkait penunjukan PIC pengganti sementara atau pembukaan posisi baru di B-01..."></textarea>
-                            <div class="form-text small">
-                                Verifikasi kelayakan delegasi Tahap 1 diputuskan oleh <strong>Kadiv Divisi terkait (D-08)</strong>. Catatan ini menjadi referensi konsultatif HRD untuk penunjukan pengganti &amp; rekrutmen B-01.
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
-                        <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Tutup</button>
-                        <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold">
-                            <i class="bi bi-chat-square-text me-1"></i> Simpan Catatan Konsultasi [C]
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
          TOAST NOTIFICATION CONTAINER
          ========================================================= -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
@@ -1227,7 +1016,6 @@
                 avatarColor: '#0f766e',
                 jabatan: 'Content Creator & Social Media',
                 divisi: 'Marketing',
-                entitas: 'MUM',
                 lastDay: '15 Des 2026',
                 clearance: {
                     asetGA: true,
@@ -1237,7 +1025,7 @@
                     laporan: true,
                     suratTugas: true
                 },
-                triggerItDetail: 'Nonaktifkan email nadia.permata@mum-leap.id, cabut akses Meta Business Suite, Google Drive Marketing & CMS Website MUM setelah 15 Des 2026.',
+                triggerItDetail: 'Nonaktifkan email nadia.permata@mum-leap.id, cabut akses Meta Business Suite, Google Drive Marketing & CMS Website setelah 15 Des 2026.',
                 status: 'pending',
                 catatanKeputusan: ''
             },
@@ -1250,7 +1038,6 @@
                 avatarColor: '#1d4ed8',
                 jabatan: 'Tax & Accounting Staff',
                 divisi: 'Finance',
-                entitas: 'MIM',
                 lastDay: '18 Des 2026',
                 clearance: {
                     asetGA: true,
@@ -1260,7 +1047,7 @@
                     laporan: true,
                     suratTugas: true
                 },
-                triggerItDetail: 'Ganti nama email dimas.satrio@leapsurabaya.sch.id menjadi arsip-tax@leapsurabaya.sch.id, cabut akses DJP Online, Accurate & HRIS MIM.',
+                triggerItDetail: 'Ganti nama email dimas.satrio@leapsurabaya.sch.id menjadi arsip-tax@leapsurabaya.sch.id, cabut akses DJP Online, Accurate & HRIS.',
                 status: 'pending',
                 catatanKeputusan: ''
             }
@@ -1279,7 +1066,6 @@
                 avatarColor: '#3730a3',
                 jabatan: 'IELTS & TOEFL Instructor',
                 divisi: 'Akademik',
-                entitas: 'MIM',
                 lastDay: '10 Des 2026',
                 triggerItApprovedDate: '7 Des 2026',
                 exitSummary: 'Exit interview terlaksana pada 10 Des 2026 (Exit Document terisi). Alasan keluar: melanjutkan studi doktoral. Seluruh perangkat mengajar & modul kelas tuntas.',
@@ -1297,7 +1083,6 @@
                 avatarColor: '#b45309',
                 jabatan: 'Admin Keuangan & Kasir',
                 divisi: 'Finance',
-                entitas: 'MUM',
                 lastDay: '10 Des 2026',
                 triggerItApprovedDate: '8 Des 2026',
                 exitSummary: 'Exit interview selesai pada 10 Des 2026. Berita acara serah terima brankas kas kecil & rekonsiliasi saldo akhir telah diverifikasi Staf HRD.',
@@ -1308,208 +1093,32 @@
             }
         ];
 
-        // =========================================================
-        // 3. DATA TAB 3: MONITORING OFFBOARDING (4 TAHAP), PENGGANTI [C] & ARSIP
-        //    currentStep: 1 = D-08 Delegasi, 2 = B-12 Clearance,
-        //                 3 = ACC Trigger IT, 4 = Pengesahan SK & Nonaktif
-        // =========================================================
-        let monitoringItems = [
-            {
-                id: 'RSG-2026-014',
-                leapId: 'LEAP-2026-081',
-                nama: 'Putri Maharani',
-                jabatan: 'Academic Counselor',
-                divisi: 'Akademik',
-                entitas: 'MIM',
-                currentStep: 1,
-                stepState: 'active',
-                stageSummary: 'Menunggu verifikasi kelayakan delegasi oleh Kadiv Akademik (D-08)',
-                penggantiDitunjuk: 'Rina Oktavia (PIC Sementara)',
-                tiketB01: 'REQ-2026-015 (B-01 Aktif)',
-                delegationNote: 'Kadiv Akademik sedang memeriksa rencana serah terima jadwal kelas & database siswa aktif kepada Rina Oktavia.',
-                consultationNote: 'Disarankan Rina Oktavia segera diberi akses pendampingan CRM siswa sambil menunggu kandidat B-01.',
-                lastDay: 'Est. 31 Des 2026',
-                skNumber: 'Belum Terbit',
-                notifStatus: 'Proses berjalan di modul D-08 (Kadiv Akademik)',
-                accountStatus: 'Akun Leap Aktif',
-                isCompletedSk: false
-            },
-            {
-                id: 'RSG-2026-015',
-                leapId: 'LEAP-2026-099',
-                nama: 'Arif Budiman',
-                jabatan: 'Junior Backend Developer',
-                divisi: 'Divisi IT',
-                entitas: 'MIM',
-                currentStep: 2,
-                stepState: 'active',
-                stageSummary: 'Pengecekan 6 item clearance & input Last Day oleh Staf HRD (B-12)',
-                penggantiDitunjuk: 'Dimas Pratama (Internal IT)',
-                tiketB01: 'REQ-2026-016 (B-01 Aktif)',
-                delegationNote: 'Tahap 1 dinyatakan layak oleh Kadiv IT. Berkas masuk ke Staf HRD (B-12) untuk pengecekan aset laptop, ID card & utang jam.',
-                consultationNote: 'Rotasi internal ke Dimas Pratama disetujui; pembukaan posisi Junior Backend Developer di B-01 sesuai kuota.',
-                lastDay: 'Est. 2 Jan 2027',
-                skNumber: 'Belum Terbit',
-                notifStatus: 'Sedang diproses Staf HRD di modul B-12',
-                accountStatus: 'Akun Leap Aktif',
-                isCompletedSk: false
-            },
-            {
-                id: 'B12-2026-011',
-                leapId: 'LEAP-2026-072',
-                nama: 'Nadia Permata',
-                jabatan: 'Content Creator & Social Media',
-                divisi: 'Marketing',
-                entitas: 'MUM',
-                currentStep: 3,
-                stepState: 'active',
-                stageSummary: 'Menunggu ACC Trigger IT dari Kadiv HRD (Tab 1)',
-                penggantiDitunjuk: 'Rekrutmen Baru (REQ-2026-013)',
-                tiketB01: 'REQ-2026-013 (Seleksi B-01)',
-                delegationNote: 'Tahap 1 (Kadiv Marketing) & Clearance Tahap 2 (Staf HRD B-12) telah selesai 6/6.',
-                consultationNote: 'Bank aset desain & jadwal konten Desember diserahkan ke tim Marketing.',
-                lastDay: '15 Des 2026',
-                skNumber: 'Draft (064/HRD-SK/MUM/XII/2026)',
-                notifStatus: 'Menunggu ACC Trigger IT sebelum Exit Interview pada 15 Des 2026',
-                accountStatus: 'Akun Leap Aktif',
-                isCompletedSk: false
-            },
-            {
-                id: 'B12-2026-009',
-                leapId: 'LEAP-2026-068',
-                nama: 'Citra Anggraini',
-                jabatan: 'IELTS & TOEFL Instructor',
-                divisi: 'Akademik',
-                entitas: 'MIM',
-                currentStep: 4,
-                stepState: 'active',
-                stageSummary: 'Menunggu Pengesahan SK / Paklaring dari Kadiv HRD (Tab 2)',
-                penggantiDitunjuk: 'Sinta Dewi (Internal Akademik)',
-                tiketB01: 'REQ-2026-011 (Wawancara)',
-                delegationNote: 'Trigger IT disetujui (7 Des 2026) & Exit Interview selesai pada Last Day (10 Des 2026).',
-                consultationNote: 'Jadwal kelas IELTS dialihkan ke Sinta Dewi.',
-                lastDay: '10 Des 2026',
-                skNumber: 'Draft (062/HRD-SK/MIM/XII/2026)',
-                notifStatus: 'Draft SK siap disahkan Kadiv HRD pada Tab 2',
-                accountStatus: 'Menunggu Pengesahan SK untuk Auto-Disable',
-                isCompletedSk: false
-            },
-            {
-                id: 'RSG-2025-041',
-                leapId: 'LEAP-2025-041',
-                nama: 'Rendi Pratama',
-                jabatan: 'Fullstack Web Developer',
-                divisi: 'Divisi IT',
-                entitas: 'MIM',
-                currentStep: 4,
-                stepState: 'done',
-                stageSummary: 'Selesai · SK Disahkan & Akun Nonaktif Otomatis',
-                penggantiDitunjuk: 'Fajar Nugroho (Rekrutmen B-01)',
-                tiketB01: 'REQ-2025-044 (Terisi)',
-                delegationNote: 'Handover repository & deployment server tuntas sebelum Last Day.',
-                consultationNote: 'Kandidat pengganti dari B-01 telah onboard sebelum tanggal Last Day.',
-                lastDay: '30 Nov 2026',
-                skNumber: '061/HRD-SK/MIM/XI/2026',
-                notifStatus: 'Notifikasi SK terkirim ke Karyawan, Kadiv IT, PIC IT (akses dicabut) & PIC GA (aset kembali)',
-                accountStatus: 'Akun Leap Nonaktif Otomatis (Sejak 1 Des 2026)',
-                isCompletedSk: true
-            },
-            {
-                id: 'RSG-2025-053',
-                leapId: 'LEAP-2025-053',
-                nama: 'Melisa Kusuma',
-                jabatan: 'Student Admission Officer',
-                divisi: 'Marketing',
-                entitas: 'MUM',
-                currentStep: 4,
-                stepState: 'done',
-                stageSummary: 'Selesai · SK Disahkan & Akun Nonaktif Otomatis',
-                penggantiDitunjuk: 'Sari Wulandari (PIC Marketing)',
-                tiketB01: 'REQ-2025-049 (Terisi)',
-                delegationNote: 'Serah terima leads pendaftar gelombang Januari telah selesai.',
-                consultationNote: 'Penunjukan PIC Marketing sementara sesuai beban tim.',
-                lastDay: '15 Nov 2026',
-                skNumber: '060/HRD-SK/MUM/XI/2026',
-                notifStatus: 'Notifikasi SK terkirim ke Karyawan, Kadiv Marketing, PIC IT & PIC GA',
-                accountStatus: 'Akun Leap Nonaktif Otomatis (Sejak 16 Nov 2026)',
-                isCompletedSk: true
-            },
-            {
-                id: 'RSG-2024-019',
-                leapId: 'LEAP-2024-019',
-                nama: 'Dian Sastro',
-                jabatan: 'Academic Quality Staff',
-                divisi: 'Akademik',
-                entitas: 'MIM',
-                currentStep: 4,
-                stepState: 'done',
-                stageSummary: 'Selesai · SK Disahkan & Akun Nonaktif Otomatis',
-                penggantiDitunjuk: 'Hendra Wijaya (Internal Akademik)',
-                tiketB01: 'REQ-2024-031 (Terisi)',
-                delegationNote: 'Audit kurikulum & SOP kelas telah diserahterimakan.',
-                consultationNote: 'Pengisian posisi melalui mutasi internal disetujui.',
-                lastDay: '31 Okt 2026',
-                skNumber: '059/HRD-SK/MIM/X/2026',
-                notifStatus: 'Notifikasi SK terkirim ke Karyawan, Kadiv Akademik, PIC IT & PIC GA',
-                accountStatus: 'Akun Leap Nonaktif Otomatis (Sejak 1 Nov 2026)',
-                isCompletedSk: true
-            }
-        ];
-
-        // Switcher Entitas Top Navbar
-        function switchEntity(event, entityCode, label) {
-            if (event) event.preventDefault();
-            document.getElementById('currentRoleLabel').textContent = label;
-
-            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            if (event && event.target) {
-                event.target.classList.add('active');
-            }
-
-            const filterEntitasEl = document.getElementById('globalEntitasFilter');
-            if (filterEntitasEl) {
-                filterEntitasEl.value = entityCode;
-                renderAllTables();
-            }
-        }
-
         // Update Ringkasan KPI Cards & Tab Badges
         function updateSummaryKPI() {
             const triggerItPending = triggerItItems.filter(i => i.status === 'pending').length;
             const skPending = skApprovalItems.filter(i => i.status === 'pending').length;
-            const inProgressDivHr = monitoringItems.filter(m => m.currentStep <= 2 && m.stepState === 'active').length;
-            const completedCount = monitoringItems.filter(m => m.stepState === 'done').length;
 
             document.getElementById('countTriggerItPending').textContent = triggerItPending;
             document.getElementById('badgeTriggerItTab').textContent = triggerItPending;
 
             document.getElementById('countSkPending').textContent = skPending;
             document.getElementById('badgeSkTab').textContent = skPending;
-
-            document.getElementById('countInProgress').textContent = inProgressDivHr;
-            document.getElementById('countCompletedSK').textContent = completedCount;
-            document.getElementById('badgeMonitoringTab').textContent = monitoringItems.length;
         }
 
         // Render Semua Tabel
         function renderAllTables() {
             const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
-            const entitas = document.getElementById('globalEntitasFilter').value;
             const divisi = document.getElementById('globalDivisiFilter').value;
             const status = document.getElementById('globalStatusFilter').value;
 
-            renderTriggerItTable(query, entitas, divisi, status);
-            renderPengesahanSkTable(query, entitas, divisi, status);
-            renderMonitoringArchiveTable(query, entitas, divisi, status);
+            renderTriggerItTable(query, divisi, status);
+            renderPengesahanSkTable(query, divisi, status);
         }
 
         // Render Tab 1: Persetujuan Trigger IT [A]
-        function renderTriggerItTable(query, entitas, divisi, status) {
+        function renderTriggerItTable(query, divisi, status) {
             const tbody = document.getElementById('triggerItTableBody');
             const filtered = triggerItItems.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
                 const matchStatus = status === 'ALL' ||
                     (status === 'pending' && item.status === 'pending') ||
@@ -1519,7 +1128,7 @@
                     item.nama.toLowerCase().includes(query) ||
                     item.leapId.toLowerCase().includes(query) ||
                     item.divisi.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchStatus && matchQuery;
+                return matchDivisi && matchStatus && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -1528,10 +1137,6 @@
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
                 let statusBadge = '';
                 let btnHtml = '';
 
@@ -1554,7 +1159,7 @@
                                 <div>
                                     <div class="fw-bold text-dark">${item.nama}</div>
                                     <div class="small text-secondary">${item.leapId} &middot; ${item.jabatan}</div>
-                                    <div class="mt-1">${entityBadge} <span class="small text-secondary ms-1">${item.divisi}</span></div>
+                                    <div class="mt-1"><span class="small text-secondary">${item.divisi}</span></div>
                                 </div>
                             </div>
                         </td>
@@ -1579,10 +1184,9 @@
         }
 
         // Render Tab 2: Pengesahan SK & Paklaring [A]
-        function renderPengesahanSkTable(query, entitas, divisi, status) {
+        function renderPengesahanSkTable(query, divisi, status) {
             const tbody = document.getElementById('pengesahanSkTableBody');
             const filtered = skApprovalItems.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
                 const matchStatus = status === 'ALL' ||
                     (status === 'pending' && item.status === 'pending') ||
@@ -1592,7 +1196,7 @@
                     item.nama.toLowerCase().includes(query) ||
                     item.leapId.toLowerCase().includes(query) ||
                     item.skNumber.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchStatus && matchQuery;
+                return matchDivisi && matchStatus && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -1601,10 +1205,6 @@
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
                 let statusBadge = '';
                 let btnHtml = '';
 
@@ -1627,7 +1227,7 @@
                                 <div>
                                     <div class="fw-bold text-dark">${item.nama}</div>
                                     <div class="small text-secondary">${item.leapId} &middot; ${item.jabatan}</div>
-                                    <div class="mt-1">${entityBadge} <span class="small text-secondary ms-1">${item.divisi}</span></div>
+                                    <div class="mt-1"><span class="small text-secondary">${item.divisi}</span></div>
                                 </div>
                             </div>
                         </td>
@@ -1652,98 +1252,6 @@
             }).join('');
         }
 
-        // Helper: Render 4-Step Mini Progress Bar untuk Tab 3
-        function buildFlowStepperHtml(currentStep, stepState) {
-            const steps = [
-                { num: 1, label: '1. D-08 Delegasi' },
-                { num: 2, label: '2. B-12 Clearance' },
-                { num: 3, label: '3. ACC Trigger IT' },
-                { num: 4, label: '4. SK & Nonaktif' }
-            ];
-
-            return `<div class="flow-stepper">` + steps.map((s, idx) => {
-                let cls = 'upcoming';
-                let icon = '';
-                if (stepState === 'done' || s.num < currentStep) {
-                    cls = 'done';
-                    icon = '<i class="bi bi-check2"></i>';
-                } else if (s.num === currentStep) {
-                    cls = 'active';
-                    icon = '<i class="bi bi-dot"></i>';
-                }
-                const arrow = idx < steps.length - 1 ? '<span class="flow-arrow">&rarr;</span>' : '';
-                return `<span class="flow-step ${cls}">${icon}${s.label}</span>${arrow}`;
-            }).join('') + `</div>`;
-        }
-
-        // Render Tab 3: Monitoring Offboarding, Pengganti [C] & Arsip
-        function renderMonitoringArchiveTable(query, entitas, divisi, status) {
-            const tbody = document.getElementById('monitoringArchiveTableBody');
-            const filtered = monitoringItems.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
-                const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
-                const matchStatus = status === 'ALL' ||
-                    (status === 'pending' && item.stepState === 'active') ||
-                    (status === 'done' && item.stepState === 'done');
-                const matchQuery = !query ||
-                    item.nama.toLowerCase().includes(query) ||
-                    item.leapId.toLowerCase().includes(query) ||
-                    item.skNumber.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchStatus && matchQuery;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada data monitoring atau arsip SK yang sesuai filter.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
-                const stepperHtml = buildFlowStepperHtml(item.currentStep, item.stepState);
-
-                const actionButtons = item.isCompletedSk
-                    ? `<button type="button" class="btn btn-outline-success btn-sm rounded-3 px-3 fw-medium"
-                           onclick="showToast('Mengunduh dokumen resmi SK & Paklaring (${item.skNumber}) atas nama ${item.nama}...', 'success')">
-                           <i class="bi bi-file-earmark-pdf me-1"></i>Unduh SK
-                       </button>`
-                    : `<button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-medium"
-                           onclick="openKonsultasiModal('${item.id}')">
-                           <i class="bi bi-chat-square-text me-1"></i>Catatan Pengganti [C]
-                       </button>`;
-
-                return `
-                    <tr>
-                        <td>
-                            <div class="fw-bold text-dark">${item.nama}</div>
-                            <div class="small text-secondary">${item.leapId} &middot; ${item.jabatan}</div>
-                            <div class="mt-1">${entityBadge} <span class="small text-secondary ms-1">${item.divisi}</span></div>
-                        </td>
-                        <td style="min-width: 260px;">
-                            ${stepperHtml}
-                            <div class="small text-dark fw-medium mt-1">${item.stageSummary}</div>
-                        </td>
-                        <td style="max-width: 220px;">
-                            <div class="fw-semibold text-dark small">${item.penggantiDitunjuk}</div>
-                            <span class="badge bg-light text-primary border mt-1" style="font-size: 0.72rem;">${item.tiketB01}</span>
-                            ${item.consultationNote ? `<div class="small text-secondary fst-italic mt-1 text-truncate" title="${item.consultationNote}">[C] ${item.consultationNote}</div>` : ''}
-                        </td>
-                        <td>
-                            <div class="fw-semibold text-dark">${item.lastDay}</div>
-                            <div class="mt-1"><span class="paklaring-no-box">${item.skNumber}</span></div>
-                        </td>
-                        <td style="max-width: 220px;">
-                            <div class="small fw-semibold ${item.stepState === 'done' ? 'text-success' : 'text-dark'}">${item.accountStatus}</div>
-                            <div class="small text-secondary mt-1">${item.notifStatus}</div>
-                        </td>
-                        <td class="text-end">${actionButtons}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
         // =========================================================
         // MODAL 1 HANDLER: PERSETUJUAN TRIGGER IT [A]
         // =========================================================
@@ -1754,9 +1262,6 @@
             document.getElementById('activeTriggerItId').value = item.id;
             document.getElementById('mItCode').textContent = item.id;
 
-            const entityBadge = document.getElementById('mItEntity');
-            entityBadge.textContent = item.entitas;
-            entityBadge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
 
             document.getElementById('mItEmpName').textContent = item.nama;
             document.getElementById('mItRoleDiv').textContent = `${item.jabatan} · ${item.divisi}`;
@@ -1806,22 +1311,6 @@
             item.status = choice;
             item.catatanKeputusan = note;
 
-            // Sinkronkan progres ke Tab 3
-            const monItem = monitoringItems.find(m => m.leapId === item.leapId);
-            if (monItem) {
-                if (choice === 'approved') {
-                    monItem.currentStep = 4;
-                    monItem.stepState = 'active';
-                    monItem.stageSummary = `Trigger IT Disetujui · Menunggu Exit Interview & Draft SK (B-12)`;
-                    monItem.notifStatus = `Instruksi Trigger IT dikirim ke PIC IT; alur kembali ke B-12 untuk Exit Interview`;
-                } else {
-                    monItem.currentStep = 2;
-                    monItem.stepState = 'active';
-                    monItem.stageSummary = `Dikembalikan ke Staf HRD (B-12) untuk revisi Trigger IT`;
-                    monItem.notifStatus = note || `Perlu penyesuaian detail Trigger IT di B-12`;
-                }
-            }
-
             updateSummaryKPI();
             renderAllTables();
             bootstrap.Modal.getInstance(document.getElementById('modalTriggerIt')).hide();
@@ -1843,9 +1332,6 @@
             document.getElementById('activeSkId').value = item.id;
             document.getElementById('mSkCode').textContent = item.id;
 
-            const entityBadge = document.getElementById('mSkEntity');
-            entityBadge.textContent = item.entitas;
-            entityBadge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
 
             document.getElementById('mSkEmpName').textContent = item.nama;
             document.getElementById('mSkRoleDiv').textContent = `${item.jabatan} · ${item.divisi}`;
@@ -1890,76 +1376,17 @@
             item.status = choice;
             item.catatanKeputusan = note;
 
-            const monItem = monitoringItems.find(m => m.leapId === item.leapId);
-
             if (choice === 'approved') {
-                if (monItem) {
-                    monItem.currentStep = 4;
-                    monItem.stepState = 'done';
-                    monItem.stageSummary = `Selesai · SK Disahkan & Akun Terjadwal Nonaktif`;
-                    monItem.skNumber = item.skNumber;
-                    monItem.notifStatus = `Notifikasi SK terkirim ke Karyawan, Kadiv ${item.divisi}, PIC IT & PIC GA`;
-                    monItem.accountStatus = `Akun Leap Nonaktif Otomatis Pasca ${item.lastDay}`;
-                    monItem.isCompletedSk = true;
-                }
-
                 updateSummaryKPI();
                 renderAllTables();
                 bootstrap.Modal.getInstance(document.getElementById('modalPengesahanSk')).hide();
-                bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-monitoring-btn')).show();
                 showToast(`SK (${item.skNumber}) untuk ${item.nama} DISAHKAN [A]! Sistem mengirim notifikasi lintas PIC & menjadwalkan akun nonaktif pasca ${item.lastDay}.`, 'success');
             } else {
-                if (monItem) {
-                    monItem.stageSummary = `Dikembalikan ke Staf HRD (B-12) untuk revisi Draft SK`;
-                    monItem.notifStatus = note || `Perlu perbaikan Draft SK di B-12`;
-                }
-
                 updateSummaryKPI();
                 renderAllTables();
                 bootstrap.Modal.getInstance(document.getElementById('modalPengesahanSk')).hide();
                 showToast(`Draft SK ${item.nama} dikembalikan ke Staf HRD (Modul B-12) untuk revisi.`, 'danger');
             }
-        }
-
-        // =========================================================
-        // MODAL 3 HANDLER: KONSULTASI PENGGANTI [C] & MONITORING (D-08)
-        // =========================================================
-        function openKonsultasiModal(monId) {
-            const item = monitoringItems.find(i => i.id === monId);
-            if (!item) return;
-
-            document.getElementById('activeMonitoringId').value = item.id;
-            document.getElementById('mMonCode').textContent = item.id;
-
-            const entityBadge = document.getElementById('mMonEntity');
-            entityBadge.textContent = item.entitas;
-            entityBadge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
-
-            document.getElementById('mMonEmpName').textContent = item.nama;
-            document.getElementById('mMonRoleDiv').textContent = `${item.jabatan} · ${item.divisi}`;
-            document.getElementById('mMonLeapId').textContent = item.leapId;
-            document.getElementById('mMonStageLabel').textContent = item.stageSummary;
-            document.getElementById('mMonLastDayInfo').textContent = `Last Day: ${item.lastDay}`;
-            document.getElementById('mMonReplacement').textContent = item.penggantiDitunjuk;
-            document.getElementById('mMonB01').textContent = item.tiketB01;
-            document.getElementById('mMonDelegationNote').textContent = item.delegationNote;
-            document.getElementById('mMonConsultationInput').value = item.consultationNote || '';
-
-            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalKonsultasiPengganti')).show();
-        }
-
-        function submitKonsultasiPengganti(event) {
-            event.preventDefault();
-            const monId = document.getElementById('activeMonitoringId').value;
-            const note = document.getElementById('mMonConsultationInput').value.trim();
-
-            const item = monitoringItems.find(i => i.id === monId);
-            if (!item) return;
-
-            item.consultationNote = note;
-            renderAllTables();
-            bootstrap.Modal.getInstance(document.getElementById('modalKonsultasiPengganti')).hide();
-            showToast(`Catatan konsultasi pengganti [C] untuk ${item.nama} berhasil disimpan.`, 'success');
         }
 
         // Toast Helper

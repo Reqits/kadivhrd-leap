@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Approval Budget & Posisi - LEAP Surabaya</title>
+    <title>Permintaan Karyawan - LEAP Surabaya</title>
 
     <!-- Google Font: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +19,7 @@
 
     <!-- AdminLTE 4 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="sidebar-auto-collapse.css">
 
     <style>
         :root {
@@ -289,7 +290,7 @@
         .position-name { color: #172033; font-weight: 700; }
         .muted-line { margin-top: .22rem; color: #94a3b8; font-size: .72rem; }
 
-        .entity-badge, .work-badge {
+        .work-badge {
             display: inline-flex;
             align-items: center;
             padding: .2rem .48rem;
@@ -298,8 +299,6 @@
             font-weight: 700;
         }
 
-        .entity-mim { background: #e0e7ff; color: #3730a3; }
-        .entity-mum { background: #ccfbf1; color: #115e59; }
         .work-badge { background: #f1f5f9; color: #475569; font-weight: 600; }
 
         .status-badge {
@@ -473,7 +472,7 @@
     </style>
 </head>
 
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg sidebar-auto-collapse bg-body-tertiary">
 <div class="app-wrapper">
 
     <!-- TOP NAVBAR -->
@@ -536,7 +535,7 @@
                     <li class="nav-item">
                         <a href="index.html" class="nav-link">
                             <i class="nav-icon bi bi-grid-1x2"></i>
-                            <p>Dashboard HRD</p>
+                            <p>Dashboard</p>
                         </a>
                     </li>
 
@@ -544,7 +543,7 @@
                     <li class="nav-item">
                         <a href="budgetposisi.html" class="nav-link active">
                             <i class="nav-icon bi bi-clipboard-check"></i>
-                            <p>Approval Budget &amp; Posisi</p>
+                            <p>Permintaan Karyawan</p>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -602,7 +601,13 @@
                     <li class="nav-item">
                         <a href="pengumuman.html" class="nav-link">
                             <i class="nav-icon bi bi-megaphone"></i>
-                            <p>Pengumuman &amp; SOP</p>
+                            <p>Pengumuman HR</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="sop.html" class="nav-link">
+                            <i class="nav-icon bi bi-file-earmark-text"></i>
+                            <p>SOP &amp; Kebijakan</p>
                         </a>
                     </li>
 
@@ -617,7 +622,7 @@
             <div class="container-fluid px-3 px-lg-4">
                 <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
                     <div>
-                        <h1 class="page-title">Approval Budget &amp; Posisi</h1>
+                        <h1 class="page-title">Permintaan Karyawan</h1>
                         <p class="page-description mb-0">
                             Tinjau permintaan kebutuhan tenaga kerja dan berikan keputusan sebelum lowongan dibuka.
                         </p>
@@ -629,7 +634,7 @@
                                 <a href="index.html" class="text-decoration-none">Dashboard</a>
                             </li>
                             <li class="breadcrumb-item">Manajemen SDM</li>
-                            <li class="breadcrumb-item active" aria-current="page">Approval Budget &amp; Posisi</li>
+                            <li class="breadcrumb-item active" aria-current="page">Permintaan Karyawan</li>
                         </ol>
                     </nav>
                 </div>
@@ -715,16 +720,6 @@
 
                         <div class="row g-2 align-items-end">
                             <div class="col-12 col-sm-4 col-lg-3">
-                                <label class="filter-label" for="filterEntitas">ENTITAS</label>
-                                <select class="form-select form-select-sm filter-control w-100"
-                                    id="filterEntitas" onchange="renderTable()">
-                                    <option value="ALL">Semua Entitas</option>
-                                    <option value="MIM">MIM</option>
-                                    <option value="MUM">MUM</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12 col-sm-4 col-lg-3">
                                 <label class="filter-label" for="filterDivisi">DIVISI PENGAJU</label>
                                 <select class="form-select form-select-sm filter-control w-100"
                                     id="filterDivisi" onchange="renderTable()">
@@ -781,7 +776,7 @@
     <!-- FOOTER -->
     <footer class="app-footer d-flex flex-wrap justify-content-between align-items-center px-4 py-3">
         <div><strong>LEAP HR Management</strong> <span class="text-secondary">· Portal Internal</span></div>
-        <div>Approval Budget &amp; Posisi · C-01</div>
+        <div>Permintaan Karyawan · C-01</div>
     </footer>
 </div>
 
@@ -794,7 +789,6 @@
                 <div class="w-100">
                     <div class="d-flex flex-wrap align-items-center gap-2">
                         <span class="request-code" id="modalReqCode">REQ-2026-014</span>
-                        <span id="modalEntityBadge" class="entity-badge entity-mim">MIM</span>
                         <span id="modalStatusBadge" class="status-badge status-pending">Menunggu Keputusan</span>
                     </div>
 
@@ -826,28 +820,21 @@
 
                     <div class="block-content">
                         <div class="row g-2 mb-3">
-                            <div class="col-6 col-md-3">
-                                <div class="detail-box">
-                                    <div class="detail-label">Entitas</div>
-                                    <div class="detail-value" id="detailEntity">MIM</div>
-                                </div>
-                            </div>
-
-                            <div class="col-6 col-md-3">
+                            <div class="col-6 col-md-4">
                                 <div class="detail-box">
                                     <div class="detail-label">Jumlah kebutuhan</div>
                                     <div class="detail-value" id="detailQuantity">2 orang</div>
                                 </div>
                             </div>
 
-                            <div class="col-6 col-md-3">
+                            <div class="col-6 col-md-4">
                                 <div class="detail-box">
                                     <div class="detail-label">Tipe kerja</div>
                                     <div class="detail-value" id="detailWorkType">Full time</div>
                                 </div>
                             </div>
 
-                            <div class="col-6 col-md-3">
+                            <div class="col-6 col-md-4">
                                 <div class="detail-box">
                                     <div class="detail-label">Target mulai bekerja</div>
                                     <div class="detail-value" id="detailTarget">5 Januari 2027</div>
@@ -879,14 +866,9 @@
                         </div>
 
                         <div class="row g-3">
-                            <div class="col-12 col-md-6">
+                            <div class="col-12">
                                 <div class="detail-label mb-2">Kualifikasi &amp; syarat utama</div>
                                 <ul class="detail-list" id="detailQualifications"></ul>
-                            </div>
-
-                            <div class="col-12 col-md-6">
-                                <div class="detail-label mb-2">Rencana alur tes seleksi</div>
-                                <ol class="detail-list" id="detailTestFlow"></ol>
                             </div>
                         </div>
                     </div>
@@ -1027,7 +1009,6 @@
         {
             id: 'REQ-2026-014',
             position: 'Frontend Developer (React)',
-            entity: 'MIM',
             division: 'IT',
             requester: 'Rendra Wijaya',
             requesterRole: 'Kadiv IT',
@@ -1059,7 +1040,6 @@
         {
             id: 'REQ-2026-013',
             position: 'Content Creator & Social Media',
-            entity: 'MUM',
             division: 'Marketing',
             requester: 'Nadia Kusuma',
             requesterRole: 'Kadiv Marketing',
@@ -1091,7 +1071,6 @@
         {
             id: 'REQ-2026-012',
             position: 'Mentor Bahasa Inggris & TOEFL',
-            entity: 'MIM',
             division: 'Akademik',
             requester: 'Hendra Saputra',
             requesterRole: 'Kadiv Akademik',
@@ -1123,7 +1102,6 @@
         {
             id: 'REQ-2026-016',
             position: 'Staf Administrasi Akademik',
-            entity: 'MUM',
             division: 'Akademik',
             requester: 'Dian Puspita',
             requesterRole: 'Kadiv Akademik',
@@ -1154,7 +1132,6 @@
         {
             id: 'REQ-2026-011',
             position: 'Staf Pajak & Akuntansi',
-            entity: 'MUM',
             division: 'Finance',
             requester: 'Ratna Dewi',
             requesterRole: 'Kadiv Finance',
@@ -1186,7 +1163,6 @@
         {
             id: 'REQ-2026-010',
             position: 'Intern Graphic Designer',
-            entity: 'MIM',
             division: 'Marketing',
             requester: 'Nadia Kusuma',
             requesterRole: 'Kadiv Marketing',
@@ -1216,7 +1192,6 @@
         {
             id: 'REQ-2026-009',
             position: 'IT Support & Network Admin',
-            entity: 'MUM',
             division: 'IT',
             requester: 'Rendra Wijaya',
             requesterRole: 'Kadiv IT',
@@ -1246,7 +1221,6 @@
         {
             id: 'REQ-2026-008',
             position: 'Staf Event Organizer',
-            entity: 'MUM',
             division: 'Marketing',
             requester: 'Nadia Kusuma',
             requesterRole: 'Kadiv Marketing',
@@ -1339,14 +1313,6 @@
         `;
     }
 
-    function entityBadge(entity) {
-        return `
-            <span class="entity-badge ${entity === 'MIM' ? 'entity-mim' : 'entity-mum'}">
-                ${escapeHTML(entity)}
-            </span>
-        `;
-    }
-
     // =============================================================
     // SUMMARY CARDS
     // =============================================================
@@ -1402,18 +1368,15 @@
     // =============================================================
 
     function renderTable() {
-        const entity = $('filterEntitas').value;
         const division = $('filterDivisi').value;
         const workType = $('filterTipe').value;
 
         const filtered = budgetRequests.filter((request) => {
             const matchesTab = visibleForTab(request);
-            const matchesEntity = entity === 'ALL' || request.entity === entity;
             const matchesDivision = division === 'ALL' || request.division === division;
             const matchesWork = workType === 'ALL' || request.workType === workType;
 
             return matchesTab &&
-                matchesEntity &&
                 matchesDivision &&
                 matchesWork;
         });
@@ -1452,7 +1415,6 @@
                             <span class="text-secondary" style="font-size:.68rem;font-weight:700;">
                                 ${escapeHTML(request.id)}
                             </span>
-                            ${entityBadge(request.entity)}
                         </div>
 
                         <div class="position-name">${escapeHTML(request.position)}</div>
@@ -1543,11 +1505,6 @@
         $('modalReqCode').textContent = request.id;
         $('modalJobTitle').textContent = request.position;
 
-        $('modalEntityBadge').className =
-            `entity-badge ${request.entity === 'MIM' ? 'entity-mim' : 'entity-mum'}`;
-
-        $('modalEntityBadge').textContent = request.entity;
-
         const currentStatus = statusInfo(request.status);
 
         $('modalStatusBadge').className = `status-badge ${currentStatus[1]}`;
@@ -1562,7 +1519,6 @@
 
         // BLOK 1: Detail pengajuan
 
-        $('detailEntity').textContent = request.entity;
         $('detailQuantity').textContent = `${request.quantity} orang`;
         $('detailWorkType').textContent = request.workType;
         $('detailTarget').textContent = request.targetStart;
@@ -1577,9 +1533,6 @@
 
         $('detailQualifications').innerHTML =
             request.qualifications.map((item) => `<li>${escapeHTML(item)}</li>`).join('');
-
-        $('detailTestFlow').innerHTML =
-            request.testFlow.map((item) => `<li>${escapeHTML(item)}</li>`).join('');
 
         // BLOK 2: Keputusan akhir
 

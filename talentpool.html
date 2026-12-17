@@ -19,6 +19,7 @@
 
     <!-- AdminLTE 4 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="sidebar-auto-collapse.css">
 
     <style>
         :root {
@@ -270,25 +271,6 @@
             border-bottom: none;
         }
 
-        /* Badges */
-        .badge-entity-mim {
-            background-color: #e0e7ff;
-            color: #3730a3;
-            font-weight: 700;
-            font-size: 0.72rem;
-            padding: 0.22rem 0.55rem;
-            border-radius: 6px;
-        }
-
-        .badge-entity-mum {
-            background-color: #ccfbf1;
-            color: #115e59;
-            font-weight: 700;
-            font-size: 0.72rem;
-            padding: 0.22rem 0.55rem;
-            border-radius: 6px;
-        }
-
         .scheme-badge-subsidi {
             background-color: #fef3c7;
             color: #92400e;
@@ -413,7 +395,7 @@
     </style>
 </head>
 
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg sidebar-auto-collapse bg-body-tertiary">
 
     <div class="app-wrapper">
 
@@ -430,21 +412,8 @@
                     </li>
                 </ul>
 
-                <!-- Right Navbar: Entity Switcher & Profile -->
+                <!-- Right Navbar: Profile -->
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
-                            <i class="bi bi-building text-secondary"></i>
-                            <span id="currentRoleLabel">Kadiv HRD</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
-                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
-                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
-                        </ul>
-                    </li>
-
                     <li class="nav-item dropdown">
                         <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
                             <span class="avatar-circle">KH</span>
@@ -480,7 +449,7 @@
                         <li class="nav-item">
                             <a href="index.html" class="nav-link">
                                 <i class="nav-icon bi bi-grid-1x2"></i>
-                                <p>Dashboard HRD</p>
+                                <p>Dashboard</p>
                             </a>
                         </li>
 
@@ -489,7 +458,7 @@
                         <li class="nav-item">
                             <a href="budgetposisi.html" class="nav-link">
                                 <i class="nav-icon bi bi-clipboard-check"></i>
-                                <p>Approval Budget &amp; Posisi</p>
+                                <p>Permintaan Karyawan</p>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -549,7 +518,13 @@
                         <li class="nav-item">
                             <a href="pengumuman.html" class="nav-link">
                                 <i class="nav-icon bi bi-megaphone"></i>
-                                <p>Pengumuman &amp; SOP</p>
+                                <p>Pengumuman HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sop.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>SOP &amp; Kebijakan</p>
                             </a>
                         </li>
 
@@ -589,9 +564,9 @@
             <div class="app-content pb-4">
                 <div class="container-fluid px-3 px-lg-4">
 
-                    <!-- ROW 1: 4 RINGKASAN KPI (ALUR C-09 & B-11) -->
+                    <!-- ROW 1: 3 RINGKASAN KPI (ALUR C-09 & B-11) -->
                     <div class="row g-3 mb-4">
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-4">
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Approval Pelatihan (C-09)</div>
@@ -606,7 +581,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-4">
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Tracking Pengimbasan (B-11)</div>
@@ -621,7 +596,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-4">
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Karyawan di Talent Pool</div>
@@ -636,20 +611,6 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card">
-                                <div>
-                                    <div class="text-secondary small fw-medium mb-1">Kategori Expertise Aktif</div>
-                                    <div class="fs-3 fw-bold text-dark" id="countExpertiseCategories">5</div>
-                                    <div class="text-primary small fw-medium mt-1">
-                                        <i class="bi bi-diagram-3-fill me-1"></i>Dropdown pemetaan B-11
-                                    </div>
-                                </div>
-                                <div class="stat-icon-box" style="background-color: #e0e7ff; color: #3730a3;">
-                                    <i class="bi bi-award-fill"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
                     <!-- ROW 2: TABBED WORKSPACE CARD -->
@@ -685,7 +646,7 @@
                         <!-- Global Filter Bar -->
                         <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
                             <div class="row g-2 align-items-center">
-                                <div class="col-12 col-md-4">
+                                <div class="col-12 col-md-6">
                                     <div class="input-group input-group-sm">
                                         <span class="input-group-text bg-white border-end-0 text-secondary">
                                             <i class="bi bi-search"></i>
@@ -693,13 +654,6 @@
                                         <input type="text" id="globalSearchInput" class="form-control border-start-0 ps-0"
                                             placeholder="Cari nama karyawan, pelatihan, atau keahlian..." oninput="renderAllTables()">
                                     </div>
-                                </div>
-                                <div class="col-6 col-md-2">
-                                    <select id="globalEntitasFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
-                                        <option value="ALL">Entitas: Semua</option>
-                                        <option value="MIM">Entitas: MIM</option>
-                                        <option value="MUM">Entitas: MUM</option>
-                                    </select>
                                 </div>
                                 <div class="col-6 col-md-3">
                                     <select id="globalDivisiFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
@@ -731,7 +685,7 @@
                                         <thead>
                                             <tr>
                                                 <th>Program Pelatihan &amp; Kategori</th>
-                                                <th>Karyawan &amp; Entitas</th>
+                                                <th>Karyawan</th>
                                                 <th>Skema Biaya &amp; Jadwal</th>
                                                 <th>Sumber Alur &amp; Pengaju</th>
                                                 <th>Status</th>
@@ -757,7 +711,7 @@
                                     <table class="table hr-table mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Karyawan &amp; Entitas</th>
+                                                <th>Karyawan</th>
                                                 <th>Pelatihan &amp; Kategori Target</th>
                                                 <th>Sertifikat Kelulusan</th>
                                                 <th>Tracking Pengimbasan (Input Staf HRD)</th>
@@ -779,7 +733,7 @@
                                 <div class="p-3 p-lg-4 border-bottom bg-light-subtle d-flex flex-wrap justify-content-between align-items-center gap-2">
                                     <div class="small text-secondary">
                                         <i class="bi bi-database-check text-success me-1"></i>
-                                        <strong>Bank Data Keahlian Internal:</strong> Terisi otomatis dari riwayat pelatihan &amp; sertifikasi terverifikasi lintas divisi MIM dan MUM.
+                                        <strong>Bank Data Keahlian Internal:</strong> Terisi otomatis dari riwayat pelatihan &amp; sertifikasi karyawan lintas divisi.
                                     </div>
                                     <button type="button" class="btn btn-sm btn-primary rounded-3 px-3 fw-semibold"
                                         data-bs-toggle="modal" data-bs-target="#modalTambahKategori">
@@ -791,7 +745,7 @@
                                     <table class="table hr-table mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Karyawan Aktif &amp; Entitas</th>
+                                                <th>Karyawan Aktif</th>
                                                 <th>Kategori Expertise (Otomatis)</th>
                                                 <th>Riwayat Sertifikasi &amp; Pengimbasan</th>
                                                 <th>Status Talent Pool</th>
@@ -837,7 +791,6 @@
                     <div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge bg-light text-secondary border" id="modalTrnCode">TRN-2026-011</span>
-                            <span id="modalTrnEntity" class="badge-entity-mim">MIM</span>
                             <span id="modalTrnSchemeBadge" class="scheme-badge-subsidi">Bersubsidi LEAP</span>
                         </div>
                         <h5 class="modal-title fw-bold mt-1" id="modalTrnTitle">Workshop Modern React &amp; State Architecture</h5>
@@ -875,11 +828,6 @@
                         <div class="mb-3">
                             <h6 class="fw-bold small text-uppercase text-secondary mb-1">Alasan Kebutuhan &amp; Rencana Pengimbasan</h6>
                             <div class="endorse-box small text-dark" id="modalTrnObjective"></div>
-                        </div>
-
-                        <div class="mb-4 p-2 px-3 bg-light rounded-3 border small text-secondary">
-                            <i class="bi bi-bell-fill text-primary me-1"></i>
-                            <strong>Alur Sistem C-09:</strong> Keputusan final akan ditembuskan otomatis ke <strong>Kepala LEAP</strong>, <strong>Staf HRD</strong>, <strong>Kadiv Divisi Lain</strong>, dan <strong>Karyawan</strong>. Data keahlian baru masuk ke Talent Pool setelah pelatihan &amp; pengimbasan selesai diverifikasi Staf HRD di B-11.
                         </div>
 
                         <hr class="my-3">
@@ -979,7 +927,6 @@
                     <div>
                         <div class="d-flex align-items-center gap-2">
                             <span class="badge bg-light text-secondary border" id="modalTltLeapId">LEAP-2026-095</span>
-                            <span id="modalTltEntity" class="badge-entity-mim">MIM</span>
                         </div>
                         <h5 class="modal-title fw-bold mt-1" id="modalTltNama">Yoga Pratama</h5>
                         <div class="small text-secondary" id="modalTltJabatan">Academic Coordinator &middot; Akademik</div>
@@ -1095,13 +1042,12 @@
                 peserta: 'Bagas Kara',
                 leapId: 'LEAP-2026-089',
                 divisi: 'Divisi IT',
-                entitas: 'MIM',
                 skema: 'Bersubsidi LEAP',
                 biaya: 'Rp 2.400.000',
                 jadwal: '14 – 15 Des 2026',
                 sumberAlur: 'Pengajuan Karyawan (A-10)',
                 pengaju: 'ACC Atasan: Rendra Wijaya (Kadiv IT)',
-                dasarKebutuhan: 'Standarisasi komponen frontend portal internal MIM dan sharing session ke tim developer.',
+                dasarKebutuhan: 'Standarisasi komponen frontend portal internal dan sharing session ke tim developer.',
                 status: 'pending',
                 catatanHRD: ''
             },
@@ -1113,13 +1059,12 @@
                 peserta: 'Sinta Bella',
                 leapId: 'LEAP-2026-091',
                 divisi: 'Finance',
-                entitas: 'MUM',
                 skema: 'Bersubsidi LEAP',
                 biaya: 'Rp 3.500.000',
                 jadwal: '18 – 20 Des 2026',
                 sumberAlur: 'Usulan Staf HRD (B-11)',
                 pengaju: 'Staf HRD & Ratna Dewi (Kadiv Finance)',
-                dasarKebutuhan: 'Kepatuhan pelaporan pajak tahunan entitas MUM serta pengimbasan SOP pajak ke staf admin.',
+                dasarKebutuhan: 'Kepatuhan pelaporan pajak tahunan serta pengimbasan SOP pajak ke staf admin.',
                 status: 'pending',
                 catatanHRD: ''
             },
@@ -1131,7 +1076,6 @@
                 peserta: 'Larasati Ningrum',
                 leapId: 'LEAP-2026-108',
                 divisi: 'Akademik',
-                entitas: 'MIM',
                 skema: 'Mandiri / Non-Subsidi',
                 biaya: 'Rp 1.450.000',
                 jadwal: '21 – 22 Des 2026',
@@ -1152,11 +1096,10 @@
                 leapId: 'LEAP-2026-114',
                 nama: 'Rizky Pratama',
                 divisi: 'Marketing',
-                entitas: 'MUM',
                 pelatihan: 'Performance Marketing & Meta/TikTok Ads Funnel',
                 kategoriExpertise: 'Digital Marketing & Ads',
                 sertifikat: 'Cert_MetaAds_Rizky.pdf',
-                rencanaPengimbasan: 'Sertifikat sudah diunggah karyawan. Staf HRD menjadwalkan sharing session ke tim Marketing MUM pada 10 Des 2026.',
+                rencanaPengimbasan: 'Sertifikat sudah diunggah karyawan. Staf HRD menjadwalkan sharing session ke tim Marketing pada 10 Des 2026.',
                 status: 'tracking'
             },
             {
@@ -1164,7 +1107,6 @@
                 leapId: 'LEAP-2026-102',
                 nama: 'Dimas Anggara',
                 divisi: 'Divisi IT',
-                entitas: 'MIM',
                 pelatihan: 'Cloud Security & Linux Hardening Bootcamp',
                 kategoriExpertise: 'Cloud & Server Security',
                 sertifikat: 'Cert_CloudSec_Dimas.pdf',
@@ -1186,7 +1128,6 @@
                 avatarColor: '#15803d',
                 jabatan: 'Academic Coordinator',
                 divisi: 'Akademik',
-                entitas: 'MIM',
                 categories: ['Curriculum & IELTS Pedagogy'],
                 sertifikasi: ['Academic Quality Assurance Workshop (Okt 2026)'],
                 pengimbasanTerakhir: 'Workshop internal standar penilaian kelas intensif (3 Nov 2026)'
@@ -1200,7 +1141,6 @@
                 avatarColor: '#1d4ed8',
                 jabatan: 'UI/UX Designer',
                 divisi: 'Divisi IT',
-                entitas: 'MIM',
                 categories: ['UI/UX & Frontend Engineering'],
                 sertifikasi: ['Design System & Prototyping Certification (Sep 2026)'],
                 pengimbasanTerakhir: 'Knowledge sharing Figma Token & AdminLTE 4 (18 Sep 2026)'
@@ -1214,7 +1154,6 @@
                 avatarColor: '#3730a3',
                 jabatan: 'Fullstack Engineer',
                 divisi: 'Divisi IT',
-                entitas: 'MIM',
                 categories: ['Cloud & Server Security', 'UI/UX & Frontend Engineering'],
                 sertifikasi: ['Cloud Security & Linux Hardening Bootcamp (Nov 2026)'],
                 pengimbasanTerakhir: 'Sharing session 2FA & automated server backup (25 Nov 2026)'
@@ -1228,10 +1167,9 @@
                 avatarColor: '#0f766e',
                 jabatan: 'Finance & Billing Officer',
                 divisi: 'Finance',
-                entitas: 'MUM',
                 categories: ['Akuntansi & Perpajakan'],
                 sertifikasi: ['Brevet Pajak A & B Terapan (Agu 2026)'],
-                pengimbasanTerakhir: 'Sosialisasi rekonsiliasi bukti potong pajak MUM (29 Agu 2026)'
+                pengimbasanTerakhir: 'Sosialisasi rekonsiliasi bukti potong pajak (29 Agu 2026)'
             }
         ];
 
@@ -1250,25 +1188,6 @@
             ).join('');
         }
 
-        // Switcher Entitas Top Navbar
-        function switchEntity(event, entityCode, label) {
-            if (event) event.preventDefault();
-            document.getElementById('currentRoleLabel').textContent = label;
-
-            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            if (event && event.target) {
-                event.target.classList.add('active');
-            }
-
-            const filterEntitasEl = document.getElementById('globalEntitasFilter');
-            if (filterEntitasEl) {
-                filterEntitasEl.value = entityCode;
-                renderAllTables();
-            }
-        }
-
         // Update Ringkasan Stat Cards
         function updateSummaryKPI() {
             const pendingCount = trainingProposals.filter(t => t.status === 'pending').length;
@@ -1280,33 +1199,30 @@
             document.getElementById('badgeTrackingTab').textContent = trackingCount;
             document.getElementById('countTalentPool').textContent = talentPoolList.length;
             document.getElementById('badgeTalentPoolTab').textContent = talentPoolList.length;
-            document.getElementById('countExpertiseCategories').textContent = expertiseCategories.length;
         }
 
         // Render Semua Tabel
         function renderAllTables() {
             const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
-            const entitas = document.getElementById('globalEntitasFilter').value;
             const divisi = document.getElementById('globalDivisiFilter').value;
             const kategori = document.getElementById('globalCategoryFilter').value;
 
-            renderTrainingProposalTable(query, entitas, divisi, kategori);
-            renderTrackingPengimbasanTable(query, entitas, divisi, kategori);
-            renderTalentPoolTable(query, entitas, divisi, kategori);
+            renderTrainingProposalTable(query, divisi, kategori);
+            renderTrackingPengimbasanTable(query, divisi, kategori);
+            renderTalentPoolTable(query, divisi, kategori);
         }
 
         // Render Tab 1: Approval Pelatihan & Subsidi (C-09)
-        function renderTrainingProposalTable(query, entitas, divisi, kategori) {
+        function renderTrainingProposalTable(query, divisi, kategori) {
             const tbody = document.getElementById('trainingProposalTableBody');
             const filtered = trainingProposals.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
                 const matchKategori = kategori === 'ALL' || item.kategoriExpertise === kategori;
                 const matchQuery = !query ||
                     item.judul.toLowerCase().includes(query) ||
                     item.peserta.toLowerCase().includes(query) ||
                     item.kategoriExpertise.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchKategori && matchQuery;
+                return matchDivisi && matchKategori && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -1315,10 +1231,6 @@
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
                 const schemeBadge = item.skema === 'Bersubsidi LEAP'
                     ? '<span class="scheme-badge-subsidi"><i class="bi bi-coin"></i>Bersubsidi LEAP</span>'
                     : '<span class="scheme-badge-mandiri"><i class="bi bi-person-check"></i>Mandiri</span>';
@@ -1346,7 +1258,7 @@
                         </td>
                         <td>
                             <div class="fw-semibold text-dark">${item.peserta}</div>
-                            <div class="mt-1">${entityBadge} <span class="small text-secondary ms-1">${item.divisi}</span></div>
+                            <div class="mt-1"><span class="small text-secondary">${item.divisi}</span></div>
                         </td>
                         <td>
                             <div class="mb-1">${schemeBadge}</div>
@@ -1365,16 +1277,15 @@
         }
 
         // Render Tab 2: Tracking Pengimbasan & Sertifikat (B-11)
-        function renderTrackingPengimbasanTable(query, entitas, divisi, kategori) {
+        function renderTrackingPengimbasanTable(query, divisi, kategori) {
             const tbody = document.getElementById('trackingPengimbasanTableBody');
             const filtered = trackingPengimbasanList.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
                 const matchKategori = kategori === 'ALL' || item.kategoriExpertise === kategori;
                 const matchQuery = !query ||
                     item.nama.toLowerCase().includes(query) ||
                     item.pelatihan.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchKategori && matchQuery;
+                return matchDivisi && matchKategori && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -1383,10 +1294,6 @@
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
                 const statusBadge = item.status === 'tracking'
                     ? '<span class="status-pill status-tracking"><i class="bi bi-hourglass-split"></i>Tracking Pengimbasan</span>'
                     : '<span class="status-pill status-approved"><i class="bi bi-patch-check-fill"></i>Masuk Talent Pool</span>';
@@ -1395,7 +1302,7 @@
                     <tr>
                         <td>
                             <div class="fw-bold text-dark">${item.nama}</div>
-                            <div class="small text-secondary">${item.leapId} &middot; ${item.divisi} ${entityBadge}</div>
+                            <div class="small text-secondary">${item.leapId} &middot; ${item.divisi}</div>
                         </td>
                         <td style="max-width: 240px;">
                             <div class="fw-semibold text-dark">${item.pelatihan}</div>
@@ -1419,17 +1326,16 @@
         }
 
         // Render Tab 3: Direktori Talent Pool (B-11)
-        function renderTalentPoolTable(query, entitas, divisi, kategori) {
+        function renderTalentPoolTable(query, divisi, kategori) {
             const tbody = document.getElementById('talentPoolTableBody');
             const filtered = talentPoolList.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
                 const matchKategori = kategori === 'ALL' || item.categories.includes(kategori);
                 const matchQuery = !query ||
                     item.nama.toLowerCase().includes(query) ||
                     item.categories.some(c => c.toLowerCase().includes(query)) ||
                     item.sertifikasi.some(s => s.toLowerCase().includes(query));
-                return matchEntitas && matchDivisi && matchKategori && matchQuery;
+                return matchDivisi && matchKategori && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -1438,10 +1344,6 @@
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
                 const catChips = item.categories.map(c =>
                     `<span class="expertise-chip"><i class="bi bi-award-fill"></i>${c}</span>`
                 ).join('');
@@ -1458,7 +1360,7 @@
                                 <div>
                                     <div class="fw-bold text-dark">${item.nama}</div>
                                     <div class="small text-secondary">${item.leapId} &middot; ${item.jabatan}</div>
-                                    <div class="mt-1">${entityBadge} <span class="small text-secondary ms-1">${item.divisi}</span></div>
+                                    <div class="mt-1"><span class="small text-secondary">${item.divisi}</span></div>
                                 </div>
                             </div>
                         </td>
@@ -1487,10 +1389,6 @@
 
             document.getElementById('activeTrainingId').value = item.id;
             document.getElementById('modalTrnCode').textContent = item.id;
-
-            const entityBadge = document.getElementById('modalTrnEntity');
-            entityBadge.textContent = item.entitas;
-            entityBadge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
 
             const schemeBadge = document.getElementById('modalTrnSchemeBadge');
             schemeBadge.textContent = item.skema;
@@ -1544,7 +1442,6 @@
                     leapId: item.leapId || 'LEAP-2026-EMP',
                     nama: item.peserta,
                     divisi: item.divisi,
-                    entitas: item.entitas,
                     pelatihan: item.judul,
                     kategoriExpertise: item.kategoriExpertise,
                     sertifikat: 'Menunggu Upload Karyawan',
@@ -1569,7 +1466,7 @@
             const trk = trackingPengimbasanList.find(t => t.id === trkId);
             if (!trk) return;
 
-            document.getElementById('modalTrkEmpTitle').textContent = `${trk.nama} (${trk.divisi} · ${trk.entitas})`;
+            document.getElementById('modalTrkEmpTitle').textContent = `${trk.nama} (${trk.divisi})`;
             document.getElementById('modalTrkTrainingName').textContent = trk.pelatihan;
             document.getElementById('modalTrkCategoryName').textContent = trk.kategoriExpertise;
             document.getElementById('modalTrkCertFile').textContent = trk.sertifikat;
@@ -1584,10 +1481,6 @@
             if (!tlt) return;
 
             document.getElementById('modalTltLeapId').textContent = tlt.leapId;
-            const entityBadge = document.getElementById('modalTltEntity');
-            entityBadge.textContent = tlt.entitas;
-            entityBadge.className = tlt.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
-
             document.getElementById('modalTltNama').textContent = tlt.nama;
             document.getElementById('modalTltJabatan').textContent = `${tlt.jabatan} · ${tlt.divisi}`;
             document.getElementById('modalTltCategories').innerHTML = tlt.categories.map(c =>

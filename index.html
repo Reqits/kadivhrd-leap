@@ -19,6 +19,7 @@
 
     <!-- AdminLTE 4 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="sidebar-auto-collapse.css">
 
     <style>
         :root {
@@ -342,23 +343,6 @@
             border-bottom: none;
         }
 
-        .badge-entity-mim {
-            background-color: #e0e7ff;
-            color: #3730a3;
-            font-weight: 700;
-            font-size: 0.69rem;
-            padding: 0.16rem 0.45rem;
-            border-radius: 5px;
-        }
-
-        .badge-entity-mum {
-            background-color: #ccfbf1;
-            color: #115e59;
-            font-weight: 700;
-            font-size: 0.69rem;
-            padding: 0.16rem 0.45rem;
-            border-radius: 5px;
-        }
 
         .badge-due-late {
             background-color: #dc2626;
@@ -478,7 +462,7 @@
     </style>
 </head>
 
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg sidebar-auto-collapse bg-body-tertiary">
 
     <div class="app-wrapper">
 
@@ -495,21 +479,8 @@
                     </li>
                 </ul>
 
-                <!-- Right Navbar: Entity Switcher & Profile -->
+                <!-- Right Navbar: Profile -->
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
-                            <i class="bi bi-building text-secondary"></i>
-                            <span id="currentRoleLabel">Kadiv HRD</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
-                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
-                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
-                        </ul>
-                    </li>
-
                     <li class="nav-item dropdown">
                         <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
                             <span class="avatar-circle">KH</span>
@@ -545,7 +516,7 @@
                         <li class="nav-item">
                             <a href="index.html" class="nav-link active">
                                 <i class="nav-icon bi bi-grid-1x2"></i>
-                                <p>Dashboard HRD</p>
+                                <p>Dashboard</p>
                             </a>
                         </li>
 
@@ -554,7 +525,7 @@
                         <li class="nav-item">
                             <a href="budgetposisi.html" class="nav-link">
                                 <i class="nav-icon bi bi-clipboard-check"></i>
-                                <p>Approval Budget &amp; Posisi</p>
+                                <p>Permintaan Karyawan</p>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -614,7 +585,13 @@
                         <li class="nav-item">
                             <a href="pengumuman.html" class="nav-link">
                                 <i class="nav-icon bi bi-megaphone"></i>
-                                <p>Pengumuman &amp; SOP</p>
+                                <p>Pengumuman HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sop.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>SOP &amp; Kebijakan</p>
                             </a>
                         </li>
 
@@ -633,7 +610,7 @@
                 <div class="container-fluid px-3 px-lg-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
                         <div>
-                            <h2 class="fw-bold mb-1" style="font-size: 1.65rem; color: #0f172a;">Dashboard HRD</h2>
+                            <h2 class="fw-bold mb-1" style="font-size: 1.65rem; color: #0f172a;">Dashboard</h2>
                             <p class="text-secondary mb-0" style="font-size: 0.88rem;">
                                 Ringkasan pekerjaan &amp; gerbang persetujuan Kadiv HRD (<span class="fw-semibold text-dark">[A]</span>) &middot; Kamis, 10 Desember 2026 &middot; Diperbarui 11:30
                             </p>
@@ -847,7 +824,7 @@
                                                 </tr>
                                             </thead>
                                             <tbody id="kadivTaskTableBody">
-                                                <!-- Diisi otomatis via JavaScript agar responsif terhadap filter entitas -->
+                                                <!-- Diisi otomatis via JavaScript agar responsif terhadap filter -->
                                             </tbody>
                                         </table>
                                     </div>
@@ -1183,31 +1160,18 @@
 
     <script>
         // =========================================================
-        // DATA LINTAS ENTITAS (ALL / MIM / MUM) UNTUK DASHBOARD KADIV HRD
+        // DATA UNTUK DASHBOARD KADIV HRD
         // =========================================================
-        const entitySnapshots = {
-            ALL: {
-                kpi: { approval: 14, dueSoon: 5, overdue: 3, active: 12 },
-                att: { present: 112, late: 8, leave: 5, absent: 3 },
-                emp: { total: 128, male: 56, female: 72, ft: 65, pt: 20, fl: 18, mg: 25 }
-            },
-            MIM: {
-                kpi: { approval: 9, dueSoon: 3, overdue: 2, active: 8 },
-                att: { present: 68, late: 5, leave: 3, absent: 2 },
-                emp: { total: 78, male: 35, female: 43, ft: 41, pt: 12, fl: 10, mg: 15 }
-            },
-            MUM: {
-                kpi: { approval: 5, dueSoon: 2, overdue: 1, active: 4 },
-                att: { present: 44, late: 3, leave: 2, absent: 1 },
-                emp: { total: 50, male: 21, female: 29, ft: 24, pt: 8, fl: 8, mg: 10 }
-            }
+        const dashboardSnapshot = {
+            kpi: { approval: 14, dueSoon: 5, overdue: 3, active: 12 },
+            att: { present: 112, late: 8, leave: 5, absent: 3 },
+            emp: { total: 128, male: 56, female: 72, ft: 65, pt: 20, fl: 18, mg: 25 }
         };
 
         const kadivTasks = [
             {
                 title: 'ACC budget & rekrutmen posisi Backend Dev',
                 actor: 'Kadiv IT (B-01)',
-                entitas: 'MIM',
                 dueLabel: 'Terlambat 1 hari',
                 dueClass: 'badge-due-late',
                 href: 'budgetposisi.html',
@@ -1216,7 +1180,6 @@
             {
                 title: 'Pengesahan SK & Paklaring (Citra Anggraini)',
                 actor: 'Staf HRD (B-12)',
-                entitas: 'MIM',
                 dueLabel: 'Hari ini',
                 dueClass: 'badge-due-today',
                 href: 'resign.html',
@@ -1225,7 +1188,6 @@
             {
                 title: 'Persetujuan Trigger IT offboarding (Nadia Permata)',
                 actor: 'Staf HRD (B-12)',
-                entitas: 'MUM',
                 dueLabel: 'Hari ini',
                 dueClass: 'badge-due-today',
                 href: 'resign.html',
@@ -1234,7 +1196,6 @@
             {
                 title: 'Keputusan akhir pelamar UI/UX Designer',
                 actor: 'Staf HRD (B-03)',
-                entitas: 'MIM',
                 dueLabel: 'Hari ini',
                 dueClass: 'badge-due-today',
                 href: 'seleksipelamar.html',
@@ -1243,36 +1204,29 @@
             {
                 title: 'ACC nomor kontrak & tindak lanjut probation',
                 actor: 'Rizky Pratama',
-                entitas: 'MUM',
                 dueLabel: '2 hari lagi',
                 dueClass: 'badge-due-soon',
                 href: 'probation.html',
                 btnLabel: 'ACC Kontrak'
             },
             {
-                title: 'Approval draf SOP & pengumuman internal',
+                title: 'Persetujuan SOP & Kebijakan',
                 actor: 'Dewi Lestari (B-13)',
-                entitas: 'MIM',
                 dueLabel: '3 hari lagi',
                 dueClass: 'badge-due-soon',
-                href: 'pengumuman.html',
+                href: 'sop.html',
                 btnLabel: 'Tinjau SOP'
             }
         ];
 
-        function renderKadivTasks(entityCode) {
+        function renderKadivTasks() {
             const tbody = document.getElementById('kadivTaskTableBody');
             if (!tbody) return;
 
-            const filtered = kadivTasks.filter(t => entityCode === 'ALL' || t.entitas === entityCode);
-            tbody.innerHTML = filtered.map(t => {
-                const entityBadge = t.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim ms-1">MIM</span>'
-                    : '<span class="badge-entity-mum ms-1">MUM</span>';
-
+            tbody.innerHTML = kadivTasks.map(t => {
                 return `
                     <tr>
-                        <td class="fw-medium">${t.title} ${entityBadge}</td>
+                        <td class="fw-medium">${t.title}</td>
                         <td class="text-secondary">${t.actor}</td>
                         <td><span class="${t.dueClass}">${t.dueLabel}</span></td>
                         <td class="text-end">
@@ -1283,20 +1237,8 @@
             }).join('');
         }
 
-        // Switcher Entitas di Top Navbar
-        function switchEntity(event, entityCode, label) {
-            if (event) event.preventDefault();
-            const roleEl = document.getElementById('currentRoleLabel');
-            if (roleEl) roleEl.textContent = label;
-
-            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            if (event && event.target) {
-                event.target.classList.add('active');
-            }
-
-            const snap = entitySnapshots[entityCode] || entitySnapshots.ALL;
+        function renderDashboardOverview() {
+            const snap = dashboardSnapshot;
             document.getElementById('kpiNeedApproval').textContent = snap.kpi.approval;
             document.getElementById('kpiDueSoon').textContent = snap.kpi.dueSoon;
             document.getElementById('kpiOverdue').textContent = snap.kpi.overdue;
@@ -1327,7 +1269,7 @@
             document.getElementById('pillFreelance').textContent = `Freelance ${snap.emp.fl}`;
             document.getElementById('pillMagang').textContent = `Magang ${snap.emp.mg}`;
 
-            renderKadivTasks(entityCode);
+            renderKadivTasks();
         }
 
         // Update Label Periode Bulan pada Grafik
@@ -1427,7 +1369,7 @@
 
         // Inisialisasi Awal
         window.addEventListener('DOMContentLoaded', () => {
-            renderKadivTasks('ALL');
+            renderDashboardOverview();
         });
     </script>
 

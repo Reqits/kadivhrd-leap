@@ -19,6 +19,7 @@
 
     <!-- AdminLTE 4 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="sidebar-auto-collapse.css">
 
     <style>
         :root {
@@ -271,23 +272,7 @@
         }
 
         /* Badges */
-        .badge-entity-mim {
-            background-color: #e0e7ff;
-            color: #3730a3;
-            font-weight: 700;
-            font-size: 0.71rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
-        }
 
-        .badge-entity-mum {
-            background-color: #ccfbf1;
-            color: #115e59;
-            font-weight: 700;
-            font-size: 0.71rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
-        }
 
         .badge-route-c06 {
             background-color: #fef3c7;
@@ -393,10 +378,24 @@
             color: #64748b;
             margin-bottom: 0.25rem;
         }
+
+        .modal-scroll-form {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .modal-scroll-form .modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+        }
     </style>
 </head>
 
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg sidebar-auto-collapse bg-body-tertiary">
 
     <div class="app-wrapper">
 
@@ -413,21 +412,8 @@
                     </li>
                 </ul>
 
-                <!-- Right Navbar: Entity Switcher & Profile -->
+                <!-- Right Navbar: Profile -->
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
-                            <i class="bi bi-building text-secondary"></i>
-                            <span id="currentRoleLabel">Kadiv HRD</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
-                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
-                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
-                        </ul>
-                    </li>
-
                     <li class="nav-item dropdown">
                         <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
                             <span class="avatar-circle">KH</span>
@@ -463,7 +449,7 @@
                         <li class="nav-item">
                             <a href="index.html" class="nav-link">
                                 <i class="nav-icon bi bi-grid-1x2"></i>
-                                <p>Dashboard HRD</p>
+                                <p>Dashboard</p>
                             </a>
                         </li>
 
@@ -472,7 +458,7 @@
                         <li class="nav-item">
                             <a href="budgetposisi.html" class="nav-link">
                                 <i class="nav-icon bi bi-clipboard-check"></i>
-                                <p>Approval Budget &amp; Posisi</p>
+                                <p>Permintaan Karyawan</p>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -532,7 +518,13 @@
                         <li class="nav-item">
                             <a href="pengumuman.html" class="nav-link">
                                 <i class="nav-icon bi bi-megaphone"></i>
-                                <p>Pengumuman &amp; SOP</p>
+                                <p>Pengumuman HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sop.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>SOP &amp; Kebijakan</p>
                             </a>
                         </li>
 
@@ -553,7 +545,7 @@
                         <div>
                             <h2 class="fw-bold mb-1" style="font-size: 1.6rem; color: #0f172a;">Perizinan &amp; Lembur</h2>
                             <p class="text-secondary mb-0" style="font-size: 0.88rem;">
-                                Approval/revisi/tolak izin &amp; lembur internal Staf HRD (C-06), verifikasi final lintas divisi (A-07), serta pengajuan pribadi Kadiv HRD ke Kepala LEAP
+                                Approval/revisi/tolak izin &amp; lembur internal Staf HRD, serta verifikasi final lintas divisi
                             </p>
                         </div>
 
@@ -566,10 +558,6 @@
                                 </ol>
                             </nav>
 
-                            <button type="button" class="btn btn-primary rounded-3 px-3 py-2 fw-semibold shadow-sm"
-                                onclick="openPersonalRequestModal(null)">
-                                <i class="bi bi-send-plus me-1"></i> Ajukan Izin / Lembur Saya
-                            </button>
                         </div>
                     </div>
                 </div>
@@ -579,9 +567,9 @@
             <div class="app-content pb-4">
                 <div class="container-fluid px-3 px-lg-4">
 
-                    <!-- ROW 1: 4 RINGKASAN KPI PERIZINAN & LEMBUR -->
+                    <!-- ROW 1: RINGKASAN KPI PERIZINAN & LEMBUR -->
                     <div class="row g-3 mb-4">
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-6">
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Perizinan Menunggu ACC</div>
@@ -596,7 +584,7 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-6">
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Lembur Menunggu ACC</div>
@@ -611,40 +599,11 @@
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card">
-                                <div>
-                                    <div class="text-secondary small fw-medium mb-1">Pengajuan Saya (Ke Kepala LEAP)</div>
-                                    <div class="fs-3 fw-bold text-dark" id="countMyActiveRequests">2</div>
-                                    <div class="text-info small fw-medium mt-1">
-                                        <i class="bi bi-person-up me-1"></i>Jalur C-06 ke Kepala LEAP [A]
-                                    </div>
-                                </div>
-                                <div class="stat-icon-box" style="background-color: #e0f2fe; color: #0369a1;">
-                                    <i class="bi bi-person-badge"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card">
-                                <div>
-                                    <div class="text-secondary small fw-medium mb-1">Total Jam Lembur Disetujui</div>
-                                    <div class="fs-3 fw-bold text-dark" id="totalApprovedHours">14,5 <span class="fs-6 fw-normal text-secondary">Jam</span></div>
-                                    <div class="text-success small fw-medium mt-1">
-                                        <i class="bi bi-graph-up-arrow me-1"></i>Periode Desember 2026
-                                    </div>
-                                </div>
-                                <div class="stat-icon-box" style="background-color: #dcfce7; color: #15803d;">
-                                    <i class="bi bi-check2-all"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
                     <!-- ROW 2: TABBED WORKSPACE CARD -->
                     <div class="dash-card">
-                        <!-- Navigation Tabs (4 Tabs) -->
+                        <!-- Navigation Tabs -->
                         <ul class="nav module-tabs flex-nowrap overflow-auto" id="perizinanLemburTabs" role="tablist">
                             <li class="nav-item" role="presentation">
                                 <button class="nav-link active" id="tab-izin-btn" data-bs-toggle="tab"
@@ -658,23 +617,8 @@
                                 <button class="nav-link" id="tab-lembur-btn" data-bs-toggle="tab"
                                     data-bs-target="#tab-lembur" type="button" role="tab">
                                     <i class="bi bi-clock-history"></i>
-                                    <span>Verifikasi Lembur &amp; Tabungan Jam</span>
+                                    <span>Verifikasi Lembur</span>
                                     <span class="badge rounded-pill bg-primary" id="badgeOvertimeTab">3</span>
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="tab-pengajuan-saya-btn" data-bs-toggle="tab"
-                                    data-bs-target="#tab-pengajuan-saya" type="button" role="tab">
-                                    <i class="bi bi-person-lines-fill"></i>
-                                    <span>Pengajuan Saya (Ke Kepala LEAP)</span>
-                                    <span class="badge rounded-pill bg-info text-dark" id="badgeMyReqTab">2</span>
-                                </button>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="tab-saldo-btn" data-bs-toggle="tab"
-                                    data-bs-target="#tab-saldo" type="button" role="tab">
-                                    <i class="bi bi-journal-bookmark-fill"></i>
-                                    <span>Tabungan Jam &amp; Rekap Izin</span>
                                 </button>
                             </li>
                         </ul>
@@ -682,7 +626,7 @@
                         <!-- Global Filter Bar -->
                         <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
                             <div class="row g-2 align-items-center">
-                                <div class="col-12 col-md-3">
+                                <div class="col-12 col-md-8">
                                     <div class="input-group input-group-sm">
                                         <span class="input-group-text bg-white border-end-0 text-secondary">
                                             <i class="bi bi-search"></i>
@@ -691,37 +635,14 @@
                                             placeholder="Cari nama, LEAP ID, atau keterangan..." oninput="renderAllTables()">
                                     </div>
                                 </div>
-                                <div class="col-6 col-md-2">
-                                    <select id="globalEntitasFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
-                                        <option value="ALL">Entitas: Semua</option>
-                                        <option value="MIM">Entitas: MIM</option>
-                                        <option value="MUM">Entitas: MUM</option>
-                                    </select>
-                                </div>
-                                <div class="col-6 col-md-2">
+                                <div class="col-6 col-md-4">
                                     <select id="globalDivisiFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
                                         <option value="ALL">Divisi: Semua</option>
-                                        <option value="HRD">HRD (Internal C-06)</option>
+                                        <option value="HRD">HRD</option>
                                         <option value="Divisi IT">Divisi IT</option>
                                         <option value="Finance">Finance</option>
                                         <option value="Marketing">Marketing</option>
                                         <option value="Akademik">Akademik</option>
-                                    </select>
-                                </div>
-                                <div class="col-6 col-md-3">
-                                    <select id="globalRouteFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
-                                        <option value="ALL">Jalur: Semua Alur</option>
-                                        <option value="C06_ATASAN">Approval Atasan Langsung (C-06 / RACI)</option>
-                                        <option value="A07_FINAL">Verifikasi Final HRD (A-07)</option>
-                                    </select>
-                                </div>
-                                <div class="col-6 col-md-2">
-                                    <select id="globalStatusFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
-                                        <option value="ALL">Status: Semua</option>
-                                        <option value="pending">Menunggu ACC</option>
-                                        <option value="revision">Perlu Revisi</option>
-                                        <option value="approved">Disetujui</option>
-                                        <option value="rejected">Ditolak</option>
                                     </select>
                                 </div>
                             </div>
@@ -754,7 +675,7 @@
                             </div>
 
                             <!-- =================================================
-                                 TAB 2: VERIFIKASI LEMBUR & TABUNGAN JAM (C-06 & A-07)
+                                 TAB 2: VERIFIKASI LEMBUR (C-06 & A-07)
                                  ================================================= -->
                             <div class="tab-pane fade" id="tab-lembur" role="tabpanel">
                                 <div class="table-responsive">
@@ -770,49 +691,6 @@
                                             </tr>
                                         </thead>
                                         <tbody id="overtimeTableBody">
-                                            <!-- Diisi via JavaScript -->
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <!-- =================================================
-                                 TAB 3: PENGAJUAN SAYA (KADIV HRD KE KEPALA LEAP - C-06)
-                                 ================================================= -->
-                            <div class="tab-pane fade" id="tab-pengajuan-saya" role="tabpanel">
-                                <div class="table-responsive">
-                                    <table class="table hr-table mb-0">
-                                        <thead>
-                                            <tr>
-                                                <th>Kode &amp; Jenis Pengajuan</th>
-                                                <th>Tanggal &amp; Durasi</th>
-                                                <th>Alasan &amp; Delegasi Tugas HRD</th>
-                                                <th>Approver [A]</th>
-                                                <th>Status &amp; Catatan Kepala LEAP</th>
-                                                <th class="text-end">Tindakan</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="myRequestsTableBody">
-                                            <!-- Diisi via JavaScript -->
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-
-                            <!-- =================================================
-                                 TAB 4: TABUNGAN JAM & REKAP IZIN KARYAWAN
-                                 ================================================= -->
-                            <div class="tab-pane fade" id="tab-saldo" role="tabpanel">
-                                <div class="table-responsive">
-                                    <table class="table hr-table mb-0">
-                                        <thead>
-                                            <tr>
-                                                <th>Karyawan &amp; Entitas</th>
-                                                <th>Izin Sakit / Darurat (Des)</th>
-                                                <th>Saldo Tabungan Jam</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="balanceTableBody">
                                             <!-- Diisi via JavaScript -->
                                         </tbody>
                                     </table>
@@ -851,7 +729,6 @@
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="badge bg-light text-secondary border" id="modalLeaveCode">IZN-2026-041</span>
-                            <span id="modalLeaveEntity" class="badge-entity-mim">MIM</span>
                             <span id="modalLeaveRouteBadge" class="badge-route-c06">Approval Atasan (C-06)</span>
                             <span class="badge bg-info-subtle text-info-emphasis" id="modalLeaveCategory">Izin Sakit</span>
                         </div>
@@ -979,7 +856,6 @@
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="badge bg-light text-secondary border" id="modalOtCode">LMB-2026-029</span>
-                            <span id="modalOtEntity" class="badge-entity-mim">MIM</span>
                             <span id="modalOtRouteBadge" class="badge-route-c06">Approval Atasan (C-06)</span>
                         </div>
                         <h5 class="modal-title fw-bold mt-2" id="modalOtEmpName">Dewi Lestari</h5>
@@ -987,7 +863,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
 
-                <form id="formVerifikasiLembur" onsubmit="submitOvertimeDecision(event)">
+                <form id="formVerifikasiLembur" class="modal-scroll-form" onsubmit="submitOvertimeDecision(event)">
                     <input type="hidden" id="activeOtId">
                     <div class="modal-body px-4 py-3">
                         <div class="row g-3 mb-3">
@@ -1087,78 +963,6 @@
     </div>
 
     <!-- =========================================================
-         MODAL 3: PENGAJUAN IZIN / LEMBUR PRIBADI KADIV HRD -> KEPALA LEAP (C-06)
-         ========================================================= -->
-    <div class="modal fade" id="modalAjukanPribadi" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
-                <div class="modal-header border-bottom px-4 py-3">
-                    <div>
-                        <span class="badge bg-primary-subtle text-primary fw-semibold mb-1">Alur C-06 · Approver: Kepala LEAP [A]</span>
-                        <h5 class="modal-title fw-bold" id="modalPersonalTitle">Ajukan Izin / Lembur Pribadi (Kadiv HRD)</h5>
-                    </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                </div>
-
-                <form id="formAjukanPribadi" onsubmit="submitPersonalRequest(event)">
-                    <input type="hidden" id="editPersonalReqId">
-                    <div class="modal-body px-4 py-3">
-                        <div id="personalRevisionBanner" class="alert alert-info py-2 px-3 small rounded-3 d-none mb-3">
-                            <strong><i class="bi bi-info-circle-fill me-1"></i>Catatan Revisi Kepala LEAP:</strong>
-                            <span id="personalRevisionNoteText"></span>
-                        </div>
-
-                        <div class="row g-3">
-                            <div class="col-12 col-sm-6">
-                                <label class="form-label small fw-semibold">Jenis Pengajuan <span class="text-danger">*</span></label>
-                                <select class="form-select rounded-3" id="personalType" onchange="togglePersonalCategoryOptions()">
-                                    <option value="Izin">Pengajuan Izin</option>
-                                    <option value="Lembur">Pengajuan Lembur</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-sm-6">
-                                <label class="form-label small fw-semibold">Kategori Detail <span class="text-danger">*</span></label>
-                                <select class="form-select rounded-3" id="personalCategory">
-                                    <option value="Izin Sakit">Izin Sakit</option>
-                                    <option value="Izin Darurat / Keperluan Keluarga">Izin Darurat / Keperluan Keluarga</option>
-                                    <option value="Tugas Luar / Dinas">Tugas Luar / Dinas</option>
-                                </select>
-                            </div>
-                            <div class="col-12 col-sm-7">
-                                <label class="form-label small fw-semibold">Tanggal &amp; Rentang Waktu <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="personalDateText"
-                                    placeholder="Contoh: 18 – 19 Des 2026 atau 10 Des 2026 (17:00 - 20:30)" required>
-                            </div>
-                            <div class="col-12 col-sm-5">
-                                <label class="form-label small fw-semibold">Total Durasi <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="personalDurationText"
-                                    placeholder="Contoh: 2 Hari atau 3,5 Jam" required>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label small fw-semibold">Alasan &amp; Urgensi Pengajuan <span class="text-danger">*</span></label>
-                                <textarea class="form-control rounded-3" id="personalReason" rows="2"
-                                    placeholder="Jelaskan keperluan izin atau target output lembur yang diajukan ke Kepala LEAP..." required></textarea>
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label small fw-semibold">Delegasi Tugas / Alokasi Kerja Divisi HRD <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="personalDelegation"
-                                    placeholder="Contoh: Operasional harian HRD di-handle oleh Dewi Lestari & Siti Aminah (Staf HRD)." required>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
-                        <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold">
-                            <i class="bi bi-send-check me-1"></i> Kirim ke Kepala LEAP
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- =========================================================
          TOAST NOTIFICATION CONTAINER
          ========================================================= -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
@@ -1194,7 +998,6 @@
                 avatarColor: '#475569',
                 divisi: 'HRD',
                 jabatan: 'Staf HRD',
-                entitas: 'MIM',
                 routeType: 'C06_ATASAN',
                 routeLabel: 'Approval Atasan (C-06)',
                 jenis: 'Izin Sakit',
@@ -1217,7 +1020,6 @@
                 avatarColor: '#1d4ed8',
                 divisi: 'Divisi IT',
                 jabatan: 'Kadiv IT',
-                entitas: 'MIM',
                 routeType: 'C06_ATASAN',
                 routeLabel: 'Approval Atasan (RACI)',
                 jenis: 'Izin Keperluan Keluarga',
@@ -1240,7 +1042,6 @@
                 avatarColor: '#0f766e',
                 divisi: 'Finance',
                 jabatan: 'Staf Finance',
-                entitas: 'MUM',
                 routeType: 'A07_FINAL',
                 routeLabel: 'Verifikasi Final (A-07)',
                 jenis: 'Izin Keperluan Keluarga',
@@ -1263,7 +1064,6 @@
                 avatarColor: '#be185d',
                 divisi: 'Akademik',
                 jabatan: 'Staf Akademik',
-                entitas: 'MIM',
                 routeType: 'A07_FINAL',
                 routeLabel: 'Verifikasi Final (A-07)',
                 jenis: 'Izin Darurat',
@@ -1293,7 +1093,6 @@
                 avatarColor: '#b45309',
                 divisi: 'HRD',
                 jabatan: 'Staf HRD',
-                entitas: 'MIM',
                 routeType: 'C06_ATASAN',
                 routeLabel: 'Approval Atasan (C-06)',
                 tanggalJam: '4 Des 2026 · 17:15 - 20:15',
@@ -1313,7 +1112,6 @@
                 avatarColor: '#475569',
                 divisi: 'HRD',
                 jabatan: 'Staf HRD',
-                entitas: 'MIM',
                 routeType: 'A07_FINAL',
                 routeLabel: 'Verifikasi Final (A-07)',
                 tanggalJam: '4 Des 2026 · 17:30 - 21:00',
@@ -1333,7 +1131,6 @@
                 avatarColor: '#c2410c',
                 divisi: 'HRD',
                 jabatan: 'Staf HRD',
-                entitas: 'MUM',
                 routeType: 'A07_FINAL',
                 routeLabel: 'Verifikasi Final (A-07)',
                 tanggalJam: '29 Nov 2026 · 09:00 - 15:00',
@@ -1353,7 +1150,6 @@
                 avatarColor: '#15803d',
                 divisi: 'HRD',
                 jabatan: 'Staf HRD',
-                entitas: 'MIM',
                 routeType: 'A07_FINAL',
                 routeLabel: 'Verifikasi Final (A-07)',
                 tanggalJam: '28 Nov 2026 · 17:00 - 21:00',
@@ -1366,125 +1162,39 @@
             }
         ];
 
-        // =========================================================
-        // 3. DATA PENGAJUAN PRIBADI KADIV HRD -> KEPALA LEAP (C-06)
-        // =========================================================
-        let myRequestsToLeap = [
-            {
-                id: 'PRB-2026-004',
-                type: 'Izin',
-                category: 'Izin Darurat / Keperluan Keluarga',
-                dateText: '22 – 24 Des 2026',
-                durationText: '3 Hari',
-                reason: 'Keperluan keluarga di luar kota menjelang akhir tahun.',
-                delegation: 'Operasional harian HRD dan monitoring absensi didelegasikan ke Dewi Lestari & Siti Aminah (Staf HRD).',
-                approver: 'Kepala LEAP [A]',
-                status: 'pending',
-                leapNote: 'Menunggu tinjauan & keputusan Kepala LEAP (Alur C-06).'
-            },
-            {
-                id: 'PRB-2026-003',
-                type: 'Lembur',
-                category: 'Tabungan Jam Kerja',
-                dateText: '28 Nov 2026 (17:00 - 20:30)',
-                durationText: '3,5 Jam',
-                reason: 'Finalisasi evaluasi KPI Q4 dan penyusunan draf anggaran posisi 2027.',
-                delegation: 'Koordinasi lintas divisi telah diselesaikan.',
-                approver: 'Kepala LEAP [A]',
-                status: 'revision',
-                leapNote: 'Mohon cantumkan nomor dokumen KPI/budget yang diselesaikan agar sesuai rekap audit.'
-            },
-            {
-                id: 'PRB-2026-002',
-                type: 'Izin',
-                category: 'Izin Darurat / Keperluan Keluarga',
-                dateText: '18 Nov 2026 (13:00 - 16:30)',
-                durationText: '0,5 Hari',
-                reason: 'Keperluan administrasi keluarga mendesak.',
-                delegation: 'Jadwal interview kandidat dialihkan ke Staf HRD.',
-                approver: 'Kepala LEAP [A]',
-                status: 'approved',
-                leapNote: 'Disetujui Kepala LEAP pada 18 Nov 2026.'
-            }
-        ];
-
-        // =========================================================
-        // 4. DATA TABUNGAN JAM & REKAP IZIN KARYAWAN
-        //    (Disesuaikan dengan staf HRD di tabel lembur)
-        // =========================================================
+        // Saldo tabungan jam karyawan, diperbarui saat lembur disetujui.
         let employeeBalances = [
-            { leapId: 'LEAP-2026-071', nama: 'Dewi Lestari', divisi: 'HRD', entitas: 'MIM', sakitDarurat: '0 Hari', tabunganJamMenit: 195 },
-            { leapId: 'LEAP-2026-074', nama: 'Siti Aminah', divisi: 'HRD', entitas: 'MIM', sakitDarurat: '2 Hari', tabunganJamMenit: 120 },
-            { leapId: 'LEAP-2026-081', nama: 'Rina Marlina', divisi: 'HRD', entitas: 'MUM', sakitDarurat: '0 Hari', tabunganJamMenit: 45 },
-            { leapId: 'LEAP-2026-083', nama: 'Bagas Kara', divisi: 'HRD', entitas: 'MIM', sakitDarurat: '0 Hari', tabunganJamMenit: 225 },
-            { leapId: 'LEAP-2026-091', nama: 'Sinta Bella', divisi: 'Finance', entitas: 'MUM', sakitDarurat: '0 Hari', tabunganJamMenit: 75 },
-            { leapId: 'LEAP-2026-102', nama: 'Dimas Anggara', divisi: 'Divisi IT', entitas: 'MIM', sakitDarurat: '0 Hari', tabunganJamMenit: 90 },
-            { leapId: 'LEAP-2026-114', nama: 'Rizky Pratama', divisi: 'Marketing', entitas: 'MUM', sakitDarurat: '0 Hari (Probation)', tabunganJamMenit: 20 }
+            { leapId: 'LEAP-2026-071', nama: 'Dewi Lestari', divisi: 'HRD',sakitDarurat: '0 Hari', tabunganJamMenit: 195 },
+            { leapId: 'LEAP-2026-074', nama: 'Siti Aminah', divisi: 'HRD',sakitDarurat: '2 Hari', tabunganJamMenit: 120 },
+            { leapId: 'LEAP-2026-081', nama: 'Rina Marlina', divisi: 'HRD',sakitDarurat: '0 Hari', tabunganJamMenit: 45 },
+            { leapId: 'LEAP-2026-083', nama: 'Bagas Kara', divisi: 'HRD',sakitDarurat: '0 Hari', tabunganJamMenit: 225 },
+            { leapId: 'LEAP-2026-091', nama: 'Sinta Bella', divisi: 'Finance',sakitDarurat: '0 Hari', tabunganJamMenit: 75 },
+            { leapId: 'LEAP-2026-102', nama: 'Dimas Anggara', divisi: 'Divisi IT',sakitDarurat: '0 Hari', tabunganJamMenit: 90 },
+            { leapId: 'LEAP-2026-114', nama: 'Rizky Pratama', divisi: 'Marketing',sakitDarurat: '0 Hari (Probation)', tabunganJamMenit: 20 }
         ];
 
         let activeLeaveDecision = 'approved';
         let activeOtDecision = 'approved';
 
-        function formatMinutesToHourBank(totalMinutes) {
-            const sign = totalMinutes >= 0 ? '+' : '-';
-            const abs = Math.abs(totalMinutes);
-            const hrs = Math.floor(abs / 60);
-            const mins = String(abs % 60).padStart(2, '0');
-            return `${sign}${hrs}j ${mins}m`;
-        }
-
-        // Switcher Entitas di Top Navbar
-        function switchEntity(event, entityCode, label) {
-            if (event) event.preventDefault();
-            document.getElementById('currentRoleLabel').textContent = label;
-
-            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            if (event && event.target) {
-                event.target.classList.add('active');
-            }
-
-            const filterEntitasEl = document.getElementById('globalEntitasFilter');
-            if (filterEntitasEl) {
-                filterEntitasEl.value = entityCode;
-                renderAllTables();
-            }
-        }
-
         // Update Ringkasan KPI & Badges
         function updateSummaryKPI() {
             const pendingLeave = leaveRequests.filter(l => l.status === 'pending').length;
             const pendingOt = overtimeRequests.filter(o => o.status === 'pending').length;
-            const activeMyReq = myRequestsToLeap.filter(m => m.status === 'pending' || m.status === 'revision').length;
-            const approvedHours = overtimeRequests
-                .filter(o => o.status === 'approved')
-                .reduce((acc, item) => acc + Number(item.durasiJam), 10.5);
 
             document.getElementById('countPendingLeave').textContent = pendingLeave;
             document.getElementById('badgeLeaveTab').textContent = pendingLeave;
 
             document.getElementById('countPendingOvertime').textContent = pendingOt;
             document.getElementById('badgeOvertimeTab').textContent = pendingOt;
-
-            document.getElementById('countMyActiveRequests').textContent = activeMyReq;
-            document.getElementById('badgeMyReqTab').textContent = activeMyReq;
-
-            document.getElementById('totalApprovedHours').innerHTML = `${approvedHours.toString().replace('.', ',')} <span class="fs-6 fw-normal text-secondary">Jam</span>`;
         }
 
         // Render Semua Tabel
         function renderAllTables() {
             const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
-            const entitas = document.getElementById('globalEntitasFilter').value;
             const divisi = document.getElementById('globalDivisiFilter').value;
-            const route = document.getElementById('globalRouteFilter').value;
-            const status = document.getElementById('globalStatusFilter').value;
 
-            renderLeaveTable(query, entitas, divisi, route, status);
-            renderOvertimeTable(query, entitas, divisi, route, status);
-            renderMyRequestsTable(query, status);
-            renderBalanceTable(query, entitas, divisi);
+            renderLeaveTable(query, divisi);
+            renderOvertimeTable(query, divisi);
         }
 
         function getStatusPillHtml(status, customLabel) {
@@ -1501,18 +1211,15 @@
         }
 
         // Render Tab 1: Verifikasi Perizinan
-        function renderLeaveTable(query, entitas, divisi, route, status) {
+        function renderLeaveTable(query, divisi) {
             const tbody = document.getElementById('leaveTableBody');
             const filtered = leaveRequests.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
-                const matchRoute = route === 'ALL' || item.routeType === route;
-                const matchStatus = status === 'ALL' || item.status === status;
                 const matchQuery = !query ||
                     item.nama.toLowerCase().includes(query) ||
                     item.leapId.toLowerCase().includes(query) ||
                     item.jenis.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchRoute && matchStatus && matchQuery;
+                return matchDivisi && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -1521,10 +1228,6 @@
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
                 const routeBadge = item.routeType === 'C06_ATASAN'
                     ? `<span class="badge-route-c06">${item.routeLabel}</span>`
                     : `<span class="badge-route-a07">${item.routeLabel}</span>`;
@@ -1545,7 +1248,7 @@
                                 <div>
                                     <div class="fw-bold text-dark">${item.nama} <span class="fw-normal text-secondary small">(${item.jabatan})</span></div>
                                     <div class="small text-secondary">${item.leapId} &middot; ${item.divisi}</div>
-                                    <div class="d-flex flex-wrap gap-1 mt-1">${entityBadge} ${routeBadge}</div>
+                                    <div class="d-flex flex-wrap gap-1 mt-1">${routeBadge}</div>
                                 </div>
                             </div>
                         </td>
@@ -1572,18 +1275,15 @@
         }
 
         // Render Tab 2: Verifikasi Lembur
-        function renderOvertimeTable(query, entitas, divisi, route, status) {
+        function renderOvertimeTable(query, divisi) {
             const tbody = document.getElementById('overtimeTableBody');
             const filtered = overtimeRequests.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
-                const matchRoute = route === 'ALL' || item.routeType === route;
-                const matchStatus = status === 'ALL' || item.status === status;
                 const matchQuery = !query ||
                     item.nama.toLowerCase().includes(query) ||
                     item.leapId.toLowerCase().includes(query) ||
                     item.pekerjaan.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchRoute && matchStatus && matchQuery;
+                return matchDivisi && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -1592,10 +1292,6 @@
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
                 const routeBadge = item.routeType === 'C06_ATASAN'
                     ? `<span class="badge-route-c06">${item.routeLabel}</span>`
                     : `<span class="badge-route-a07">${item.routeLabel}</span>`;
@@ -1616,7 +1312,7 @@
                                 <div>
                                     <div class="fw-bold text-dark">${item.nama} <span class="fw-normal text-secondary small">(${item.jabatan})</span></div>
                                     <div class="small text-secondary">${item.leapId} &middot; ${item.divisi}</div>
-                                    <div class="d-flex flex-wrap gap-1 mt-1">${entityBadge} ${routeBadge}</div>
+                                    <div class="d-flex flex-wrap gap-1 mt-1">${routeBadge}</div>
                                 </div>
                             </div>
                         </td>
@@ -1639,102 +1335,6 @@
             }).join('');
         }
 
-        // Render Tab 3: Pengajuan Saya (Kadiv HRD ke Kepala LEAP - C-06)
-        function renderMyRequestsTable(query, status) {
-            const tbody = document.getElementById('myRequestsTableBody');
-            const filtered = myRequestsToLeap.filter(item => {
-                const matchStatus = status === 'ALL' || item.status === status;
-                const matchQuery = !query ||
-                    item.category.toLowerCase().includes(query) ||
-                    item.reason.toLowerCase().includes(query) ||
-                    item.id.toLowerCase().includes(query);
-                return matchStatus && matchQuery;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Belum ada riwayat pengajuan pribadi yang sesuai filter.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(item => {
-                const typeBadge = item.type === 'Lembur'
-                    ? '<span class="badge bg-primary-subtle text-primary">Lembur</span>'
-                    : '<span class="badge bg-info-subtle text-info-emphasis">Izin</span>';
-
-                let statusLabel = 'Menunggu Kepala LEAP';
-                if (item.status === 'revision') statusLabel = 'Perlu Revisi';
-                else if (item.status === 'approved') statusLabel = 'Disetujui Kepala LEAP';
-                else if (item.status === 'rejected') statusLabel = 'Ditolak Kepala LEAP';
-
-                const btnHtml = item.status === 'revision'
-                    ? `<button class="btn btn-info btn-sm text-white rounded-3 px-3 fw-semibold" onclick="openPersonalRequestModal('${item.id}')"><i class="bi bi-pencil-square me-1"></i>Revisi &amp; Ajukan Ulang</button>`
-                    : `<span class="text-secondary small">Tercatat di A-07</span>`;
-
-                return `
-                    <tr>
-                        <td>
-                            <div class="d-flex align-items-center gap-2 mb-1">
-                                <span class="text-secondary small fw-bold">${item.id}</span>
-                                ${typeBadge}
-                            </div>
-                            <div class="fw-bold text-dark">${item.category}</div>
-                        </td>
-                        <td>
-                            <div class="fw-semibold text-dark">${item.dateText}</div>
-                            <div class="small text-primary fw-medium">Durasi: ${item.durationText}</div>
-                        </td>
-                        <td>
-                            <div class="small text-dark">${item.reason}</div>
-                            <div class="small text-secondary mt-1"><strong>Delegasi:</strong> ${item.delegation}</div>
-                        </td>
-                        <td>
-                            <span class="badge bg-light text-dark border fw-semibold">${item.approver}</span>
-                        </td>
-                        <td>
-                            ${getStatusPillHtml(item.status, statusLabel)}
-                            <div class="small text-secondary mt-1" style="max-width: 240px;">${item.leapNote}</div>
-                        </td>
-                        <td class="text-end">${btnHtml}</td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        // Render Tab 4: Tabungan Jam & Rekap Izin (Tanpa Cuti Tahunan)
-        function renderBalanceTable(query, entitas, divisi) {
-            const tbody = document.getElementById('balanceTableBody');
-            const filtered = employeeBalances.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
-                const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
-                const matchQuery = !query ||
-                    item.nama.toLowerCase().includes(query) ||
-                    item.leapId.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchQuery;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="3" class="text-center py-4 text-secondary">Tidak ada data karyawan yang sesuai filter.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
-                return `
-                    <tr>
-                        <td>
-                            <div class="fw-bold text-dark">${item.nama}</div>
-                            <div class="small text-secondary">${item.leapId} &middot; ${item.divisi} ${entityBadge}</div>
-                        </td>
-                        <td class="small text-secondary">${item.sakitDarurat}</td>
-                        <td><span class="badge bg-primary-subtle text-primary fw-bold px-2 py-1">${formatMinutesToHourBank(item.tabunganJamMenit)}</span></td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
         // =========================================================
         // MODAL 1 HANDLERS: PERIZINAN (APPROVE / REVISI / TOLAK)
         // =========================================================
@@ -1745,9 +1345,6 @@
             document.getElementById('activeLeaveId').value = item.id;
             document.getElementById('modalLeaveCode').textContent = item.id;
 
-            const entityBadge = document.getElementById('modalLeaveEntity');
-            entityBadge.textContent = item.entitas;
-            entityBadge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
 
             const routeBadge = document.getElementById('modalLeaveRouteBadge');
             routeBadge.textContent = item.routeLabel;
@@ -1831,9 +1428,6 @@
             document.getElementById('activeOtId').value = item.id;
             document.getElementById('modalOtCode').textContent = item.id;
 
-            const entityBadge = document.getElementById('modalOtEntity');
-            entityBadge.textContent = item.entitas;
-            entityBadge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
 
             const routeBadge = document.getElementById('modalOtRouteBadge');
             routeBadge.textContent = item.routeLabel;
@@ -1896,7 +1490,7 @@
             item.skema = scheme;
             item.catatanHRD = note || `Disetujui (${approvedHrs.toString().replace('.', ',')} jam · ${scheme}).`;
 
-            // Tambahkan ke saldo tabungan jam karyawan di Tab 4 jika disetujui
+            // Tambahkan jam yang disetujui ke saldo karyawan.
             if (activeOtDecision === 'approved' && !wasAlreadyApproved && scheme === 'Tabungan Jam Kerja') {
                 const bal = employeeBalances.find(b => b.leapId === item.leapId);
                 if (bal) {
@@ -1915,101 +1509,6 @@
             } else {
                 showToast(`Pengajuan lembur ${item.nama} DITOLAK & notifikasi WA [I] terkirim.`, 'danger');
             }
-        }
-
-        // =========================================================
-        // MODAL 3 HANDLERS: PENGAJUAN PRIBADI KADIV HRD -> KEPALA LEAP (C-06)
-        // =========================================================
-        function togglePersonalCategoryOptions() {
-            const typeVal = document.getElementById('personalType').value;
-            const catEl = document.getElementById('personalCategory');
-            if (typeVal === 'Lembur') {
-                catEl.innerHTML = `
-                    <option value="Tabungan Jam Kerja">Lembur · Konversi Tabungan Jam Kerja</option>
-                    <option value="Insentif Lembur / Event">Lembur · Kegiatan / Event Perusahaan</option>
-                `;
-            } else {
-                catEl.innerHTML = `
-                    <option value="Izin Sakit">Izin Sakit</option>
-                    <option value="Izin Darurat / Keperluan Keluarga">Izin Darurat / Keperluan Keluarga</option>
-                    <option value="Tugas Luar / Dinas">Tugas Luar / Dinas</option>
-                `;
-            }
-        }
-
-        function openPersonalRequestModal(reqId) {
-            const banner = document.getElementById('personalRevisionBanner');
-            const titleEl = document.getElementById('modalPersonalTitle');
-            document.getElementById('editPersonalReqId').value = reqId || '';
-
-            if (reqId) {
-                const existing = myRequestsToLeap.find(m => m.id === reqId);
-                if (!existing) return;
-
-                titleEl.textContent = `Revisi & Ajukan Ulang (${existing.id})`;
-                document.getElementById('personalType').value = existing.type;
-                togglePersonalCategoryOptions();
-                document.getElementById('personalCategory').value = existing.category;
-                document.getElementById('personalDateText').value = existing.dateText;
-                document.getElementById('personalDurationText').value = existing.durationText;
-                document.getElementById('personalReason').value = existing.reason;
-                document.getElementById('personalDelegation').value = existing.delegation;
-
-                banner.classList.remove('d-none');
-                document.getElementById('personalRevisionNoteText').textContent = existing.leapNote;
-            } else {
-                titleEl.textContent = 'Ajukan Izin / Lembur Pribadi (Kadiv HRD)';
-                document.getElementById('formAjukanPribadi').reset();
-                togglePersonalCategoryOptions();
-                banner.classList.add('d-none');
-            }
-
-            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalAjukanPribadi')).show();
-        }
-
-        function submitPersonalRequest(event) {
-            event.preventDefault();
-            const editId = document.getElementById('editPersonalReqId').value;
-            const typeVal = document.getElementById('personalType').value;
-            const catVal = document.getElementById('personalCategory').value;
-            const dateVal = document.getElementById('personalDateText').value.trim();
-            const durVal = document.getElementById('personalDurationText').value.trim();
-            const reasonVal = document.getElementById('personalReason').value.trim();
-            const delVal = document.getElementById('personalDelegation').value.trim();
-
-            if (editId) {
-                const existing = myRequestsToLeap.find(m => m.id === editId);
-                if (existing) {
-                    existing.type = typeVal;
-                    existing.category = catVal;
-                    existing.dateText = dateVal;
-                    existing.durationText = durVal;
-                    existing.reason = reasonVal;
-                    existing.delegation = delVal;
-                    existing.status = 'pending';
-                    existing.leapNote = 'Revisi diajukan ulang pada 5 Des 2026 · Menunggu Approval Kepala LEAP [A].';
-                }
-            } else {
-                myRequestsToLeap.unshift({
-                    id: 'PRB-2026-00' + (myRequestsToLeap.length + 2),
-                    type: typeVal,
-                    category: catVal,
-                    dateText: dateVal,
-                    durationText: durVal,
-                    reason: reasonVal,
-                    delegation: delVal,
-                    approver: 'Kepala LEAP [A]',
-                    status: 'pending',
-                    leapNote: 'Diajukan pada 5 Des 2026 · Menunggu Approval Kepala LEAP (Alur C-06).'
-                });
-            }
-
-            updateSummaryKPI();
-            renderAllTables();
-            bootstrap.Modal.getInstance(document.getElementById('modalAjukanPribadi')).hide();
-            bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-pengajuan-saya-btn')).show();
-
-            showToast('Pengajuan pribadi Kadiv HRD berhasil diteruskan ke Kepala LEAP [A] via alur C-06.', 'success');
         }
 
         // Toast Helper

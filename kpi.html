@@ -19,6 +19,7 @@
 
     <!-- AdminLTE 4 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="sidebar-auto-collapse.css">
 
     <style>
         :root {
@@ -227,18 +228,20 @@
         }
 
         .module-tabs .nav-link {
-            border: none;
-            border-bottom: 3px solid transparent;
-            border-radius: 0;
+            border: 1px solid transparent;
+            border-bottom: 0;
+            border-radius: 0.75rem 0.75rem 0 0;
             color: #64748b;
             font-weight: 600;
             font-size: 0.91rem;
-            padding: 1rem 0.85rem;
+            padding: 0.9rem 0.85rem 1rem;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
             background: transparent;
             white-space: nowrap;
+            margin-bottom: -1px;
+            transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
         .module-tabs .nav-link:hover {
@@ -247,8 +250,10 @@
 
         .module-tabs .nav-link.active {
             color: #0b66e4;
-            border-bottom-color: #0b66e4;
-            background: transparent;
+            border-color: #dbe4f0;
+            border-bottom-color: #ffffff;
+            background: #ffffff;
+            box-shadow: 0 -2px 6px rgba(15, 23, 42, 0.06);
         }
 
         /* Table Styling */
@@ -280,23 +285,7 @@
         }
 
         /* Badges */
-        .badge-entity-mim {
-            background-color: #e0e7ff;
-            color: #3730a3;
-            font-weight: 700;
-            font-size: 0.71rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
-        }
 
-        .badge-entity-mum {
-            background-color: #ccfbf1;
-            color: #115e59;
-            font-weight: 700;
-            font-size: 0.71rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 6px;
-        }
 
         .badge-raci {
             background-color: #f1f5f9;
@@ -573,7 +562,7 @@
     </style>
 </head>
 
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg sidebar-auto-collapse bg-body-tertiary">
 
     <div class="app-wrapper">
 
@@ -590,21 +579,8 @@
                     </li>
                 </ul>
 
-                <!-- Right Navbar: Entity Switcher & Profile -->
+                <!-- Right Navbar: Profile -->
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
-                            <i class="bi bi-building text-secondary"></i>
-                            <span id="currentRoleLabel">Kadiv HRD</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
-                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
-                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
-                        </ul>
-                    </li>
-
                     <li class="nav-item dropdown">
                         <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
                             <span class="avatar-circle">KH</span>
@@ -640,7 +616,7 @@
                         <li class="nav-item">
                             <a href="index.html" class="nav-link">
                                 <i class="nav-icon bi bi-grid-1x2"></i>
-                                <p>Dashboard HRD</p>
+                                <p>Dashboard</p>
                             </a>
                         </li>
 
@@ -649,7 +625,7 @@
                         <li class="nav-item">
                             <a href="budgetposisi.html" class="nav-link">
                                 <i class="nav-icon bi bi-clipboard-check"></i>
-                                <p>Approval Budget &amp; Posisi</p>
+                                <p>Permintaan Karyawan</p>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -709,7 +685,13 @@
                         <li class="nav-item">
                             <a href="pengumuman.html" class="nav-link">
                                 <i class="nav-icon bi bi-megaphone"></i>
-                                <p>Pengumuman &amp; SOP</p>
+                                <p>Pengumuman HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sop.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>SOP &amp; Kebijakan</p>
                             </a>
                         </li>
 
@@ -730,7 +712,7 @@
                         <div>
                             <h2 class="fw-bold mb-1" style="font-size: 1.6rem; color: #0f172a;">KPI &amp; Kinerja</h2>
                             <p class="text-secondary mb-0" style="font-size: 0.88rem;">
-                                Penyusunan template &amp; penilaian KPI Staf HRD (bawahan langsung) serta pengisian self-assessment KPI Kadiv HRD (dari Kepala LEAP) (Alur B-10)
+                                Penyusunan template &amp; penilaian KPI Staf HRD serta pemantauan KPI karyawan lintas divisi oleh Kadiv HRD (Alur B-10)
                             </p>
                         </div>
 
@@ -752,30 +734,30 @@
             <div class="app-content pb-4">
                 <div class="container-fluid px-3 px-lg-4">
 
-                    <!-- ROW 1: 4 RINGKASAN KPI (ALUR B-10 · SKALA 1,0 - 5,0) -->
+                    <!-- ROW 1: RINGKASAN KPI -->
                     <div class="row g-3 mb-4">
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-6">
                             <div class="stat-card">
                                 <div>
-                                    <div class="text-secondary small fw-medium mb-1">Rata-Rata KPI Staf HRD</div>
-                                    <div class="fs-3 fw-bold text-dark" id="hrdAvgScore">4,5 <span class="fs-6 fw-normal text-secondary">/ 5,0</span></div>
+                                    <div class="text-secondary small fw-medium mb-1">Kelengkapan Penilaian Divisi</div>
+                                    <div class="fs-3 fw-bold text-dark" id="divisionKpiCompletion">42 / 48</div>
                                     <div class="text-primary small fw-medium mt-1">
-                                        <i class="bi bi-bar-chart-fill me-1"></i>Rata-rata tim HRD (skala 1,0–5,0)
+                                        <i class="bi bi-check2-circle me-1"></i>Staf sudah dinilai Kadiv masing-masing.
                                     </div>
                                 </div>
                                 <div class="stat-icon-box" style="background-color: #e0e7ff; color: #3730a3;">
-                                    <i class="bi bi-graph-up-arrow"></i>
+                                    <i class="bi bi-people-fill"></i>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="col-12 col-sm-6 col-xl-6">
                             <div class="stat-card">
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Penilaian KPI Staf HRD</div>
                                     <div class="fs-3 fw-bold text-dark" id="countPendingHrdStaff">2</div>
                                     <div class="text-warning small fw-medium mt-1">
-                                        <i class="bi bi-hourglass-split me-1"></i>Sudah self-assessment di LP
+                                        <i class="bi bi-hourglass-split me-1"></i>Sudah self-assessment di LP.
                                     </div>
                                 </div>
                                 <div class="stat-icon-box" style="background-color: #fef3c7; color: #b45309;">
@@ -783,39 +765,9 @@
                                 </div>
                             </div>
                         </div>
-
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card">
-                                <div>
-                                    <div class="text-secondary small fw-medium mb-1">KPI Saya (Dari Kepala LEAP)</div>
-                                    <div class="fs-3 fw-bold text-dark" id="myPersonalKpiStat">4,5 <span class="fs-6 fw-normal text-secondary">/ 5,0</span></div>
-                                    <div class="text-info small fw-medium mt-1" id="myPersonalKpiSubtext">
-                                        <i class="bi bi-clock-history me-1"></i>Draft · Tenggat LP 15 Des 2026
-                                    </div>
-                                </div>
-                                <div class="stat-icon-box" style="background-color: #e0f2fe; color: #0369a1;">
-                                    <i class="bi bi-person-badge-fill"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-12 col-sm-6 col-xl-3">
-                            <div class="stat-card">
-                                <div>
-                                    <div class="text-secondary small fw-medium mb-1">Staf HRD di Bawah Target (&lt;3,0)</div>
-                                    <div class="fs-3 fw-bold text-dark" id="countLowPerformer">0</div>
-                                    <div class="text-danger small fw-medium mt-1">
-                                        <i class="bi bi-exclamation-triangle-fill me-1"></i>Rujukan pembinaan / SP (B-10)
-                                    </div>
-                                </div>
-                                <div class="stat-icon-box" style="background-color: #fee2e2; color: #b91c1c;">
-                                    <i class="bi bi-person-exclamation"></i>
-                                </div>
-                            </div>
-                        </div>
                     </div>
 
-                    <!-- ROW 2: TABBED WORKSPACE CARD (3 TAB ALUR B-10) -->
+                    <!-- ROW 2: TABBED WORKSPACE CARD -->
                     <div class="dash-card">
                         <!-- Navigation Tabs -->
                         <ul class="nav module-tabs flex-nowrap overflow-auto" id="kpiModuleTabs" role="tablist">
@@ -835,11 +787,11 @@
                                 </button>
                             </li>
                             <li class="nav-item" role="presentation">
-                                <button class="nav-link" id="tab-kpi-saya-btn" data-bs-toggle="tab"
-                                    data-bs-target="#tab-kpi-saya" type="button" role="tab">
-                                    <i class="bi bi-person-workspace"></i>
-                                    <span>KPI Saya (Dari Kepala LEAP)</span>
-                                    <span class="badge rounded-pill bg-info text-dark" id="badgeMyKpiTab">Tenggat 15 Des</span>
+                                <button class="nav-link" id="tab-kpi-divisi-btn" data-bs-toggle="tab"
+                                    data-bs-target="#tab-kpi-divisi" type="button" role="tab">
+                                    <i class="bi bi-people"></i>
+                                    <span>KPI Divisi Lain</span>
+                                    <span class="badge rounded-pill bg-primary-subtle text-primary" id="divisionKpiTabBadge">42 / 48</span>
                                 </button>
                             </li>
                         </ul>
@@ -854,7 +806,7 @@
                                 <!-- Filter Bar khusus Staf HRD -->
                                 <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
                                     <div class="row g-2 align-items-center">
-                                        <div class="col-12 col-md-4">
+                                        <div class="col-12 col-md-6">
                                             <div class="input-group input-group-sm">
                                                 <span class="input-group-text bg-white border-end-0 text-secondary">
                                                     <i class="bi bi-search"></i>
@@ -863,17 +815,10 @@
                                                     placeholder="Cari nama staf HRD atau jabatan..." oninput="renderAllViews()">
                                             </div>
                                         </div>
-                                        <div class="col-6 col-md-2">
+                                        <div class="col-6 col-md-3">
                                             <select id="globalPeriodeFilter" class="form-select form-select-sm rounded-3" onchange="renderAllViews()">
                                                 <option value="Q4 2026" selected>Periode: Q4 2026</option>
                                                 <option value="Q3 2026">Periode: Q3 2026</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-6 col-md-3">
-                                            <select id="globalEntitasFilter" class="form-select form-select-sm rounded-3" onchange="renderAllViews()">
-                                                <option value="ALL">Entitas: Semua</option>
-                                                <option value="MIM">Entitas: MIM</option>
-                                                <option value="MUM">Entitas: MUM</option>
                                             </select>
                                         </div>
                                         <div class="col-12 col-md-3">
@@ -898,7 +843,8 @@
                                     <table class="table hr-table mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Staf HRD &amp; Entitas</th>
+                                                <th style="width: 60px;">No</th>
+                                                <th>Staf HRD</th>
                                                 <th>Status Self-Assessment (LP)</th>
                                                 <th>Skor Self-Assessment</th>
                                                 <th>Skor Akhir Kadiv HRD</th>
@@ -955,106 +901,72 @@
                                 </div>
                             </div>
 
-                            <!-- =================================================
-                                 TAB 3: KPI SAYA (DARI KEPALA LEAP - GAYA PORTAL KARYAWAN)
-                                 ================================================= -->
-                            <div class="tab-pane fade" id="tab-kpi-saya" role="tabpanel">
-                                <div class="p-3 p-lg-4">
-
-                                    <!-- Header Periode & Simulasi State (Untuk Pratinjau Alur) -->
-                                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pb-3 mb-4 border-bottom">
-                                        <div>
-                                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                                <span class="badge bg-primary-subtle text-primary fw-semibold">Penyusun Template &amp; Penilai: Kepala LEAP [R]</span>
-                                                <span class="badge bg-light text-dark border">Cakupan: MIM &amp; MUM</span>
-                                            </div>
-                                            <h5 class="fw-bold text-dark mb-0">Evaluasi Kinerja Kepala Divisi HRD</h5>
-                                        </div>
-
-                                        <div class="d-flex flex-wrap align-items-center gap-2">
-                                            <!-- Periode Pill -->
-                                            <div class="bg-light border rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2">
-                                                <i class="bi bi-calendar-range text-primary"></i>
-                                                <div class="lh-sm">
-                                                    <div class="text-muted" style="font-size: 0.68rem;">Periode aktif</div>
-                                                    <div class="fw-bold text-dark small">Q4 2026 (Batas: 15 Des 2026)</div>
-                                                </div>
-                                                <span class="badge rounded-pill bg-success-subtle text-success ms-1">Aktif</span>
-                                            </div>
-
-                                            <!-- Simulasi Tahap Penilaian (Mockup Control) -->
-                                            <div class="bg-light border rounded-3 px-2.5 py-1.5 d-inline-flex align-items-center gap-2">
-                                                <span class="text-muted small fw-semibold"><i class="bi bi-sliders me-1"></i>Simulasi Tahap:</span>
-                                                <select id="myKpiStageSelector" class="form-select form-select-sm border-0 bg-white fw-semibold text-primary rounded-2"
-                                                    style="width: auto;" onchange="changeMyKpiStage(this.value)">
-                                                    <option value="draft" selected>1. Draft Self-Assessment</option>
-                                                    <option value="submitted">2. Terkirim (Menunggu Kepala LEAP)</option>
-                                                    <option value="published">3. Hasil Akhir Terbit</option>
-                                                </select>
-                                            </div>
+                            <!-- TAB 3: REKAP KPI SELURUH DIVISI -->
+                            <div class="tab-pane fade" id="tab-kpi-divisi" role="tabpanel">
+                                <div class="p-3 p-lg-4 border-bottom bg-light-subtle d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                    <div>
+                                        <span class="badge bg-primary-subtle text-primary fw-semibold mb-1">Cakupan: Seluruh Divisi</span>
+                                        <h5 class="fw-bold text-dark mb-1">Rekap KPI Karyawan Lintas Divisi</h5>
+                                        <p class="text-secondary small mb-0">Data simulasi Q4 2026 untuk pratinjau pemantauan penilaian oleh Kadiv HRD.</p>
+                                    </div>
+                                    <div class="bg-white border rounded-3 px-3 py-2 d-inline-flex align-items-center gap-2">
+                                        <i class="bi bi-calendar-range text-primary"></i>
+                                        <div class="lh-sm">
+                                            <div class="text-muted" style="font-size: 0.68rem;">Periode aktif</div>
+                                            <div class="fw-bold text-dark small">Q4 2026</div>
                                         </div>
                                     </div>
-
-                                    <!-- SECTION A: PROGRESS PENILAIAN (3-STEP TIMELINE) -->
-                                    <div class="sub-section-card p-3 p-lg-4 mb-4" id="myProgressSection">
-                                        <div class="mb-4">
-                                            <h6 class="fw-bold text-dark mb-1">Progress Penilaian</h6>
-                                            <p class="text-secondary small mb-0">Tahapan proses penilaian KPI Kadiv HRD pada periode ini.</p>
-                                        </div>
-                                        <ol class="kpi-stepper" id="myKpiStepper"></ol>
-                                    </div>
-
-                                    <!-- SECTION B: FORM SELF-ASSESSMENT (INLINE CARDS 1-5) -->
-                                    <div class="sub-section-card p-3 p-lg-4 mb-4" id="myAssessmentSection">
-                                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
-                                            <div>
-                                                <h6 class="fw-bold text-dark mb-1">Self-Assessment</h6>
-                                                <p class="text-secondary small mb-0">Nilai pencapaian Anda pada setiap indikator KPI yang ditetapkan oleh Kepala LEAP.</p>
-                                            </div>
-                                            <div style="min-width: 240px;">
-                                                <div class="text-secondary small mb-1">
-                                                    <strong class="text-dark" id="myProgCount">4/4</strong> indikator dinilai &bull; skor terbobot <strong class="text-primary" id="myProgAvg">4,5</strong> <span class="text-muted">/ 5,0</span>
-                                                </div>
-                                                <div class="progress" style="height: 8px; border-radius: 50rem; background-color: #f1f5f9;">
-                                                    <div class="progress-bar" id="myProgBar" role="progressbar" style="width: 100%; background-color: #0b66e4;"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div id="myAssessmentBody"></div>
-                                    </div>
-
-                                    <!-- SECTION C: HASIL PENILAIAN AKHIR -->
-                                    <div class="sub-section-card p-3 p-lg-4 mb-4" id="myResultSection">
-                                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
-                                            <div>
-                                                <h6 class="fw-bold text-dark mb-1">Hasil Penilaian Akhir</h6>
-                                                <p class="text-secondary small mb-0">Hasil evaluasi KPI resmi setelah penilaian dari Kepala LEAP diterbitkan.</p>
-                                            </div>
-                                            <span id="myResultBadge"></span>
-                                        </div>
-                                        <div id="myResultBody"></div>
-                                    </div>
-
-                                    <!-- SECTION D: RIWAYAT PENILAIAN -->
-                                    <div class="sub-section-card p-3 p-lg-4" id="myHistorySection">
-                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                                            <div>
-                                                <h6 class="fw-bold text-dark mb-1">Riwayat Penilaian</h6>
-                                                <p class="text-secondary small mb-0">Arsip hasil evaluasi KPI Kadiv HRD dari periode sebelumnya.</p>
-                                            </div>
-                                            <div>
-                                                <select class="form-select form-select-sm rounded-3 bg-light border fw-medium" id="myHistoryYearFilter"
-                                                    style="min-width: 150px;" onchange="renderMyKpiHistory()">
-                                                    <option value="all">Semua Tahun</option>
-                                                    <option value="2026">2026</option>
-                                                    <option value="2025">2025</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div id="myHistoryBody"></div>
-                                    </div>
-
                                 </div>
+
+                                <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
+                                    <div class="row g-2 align-items-center">
+                                        <div class="col-12 col-md-6">
+                                            <div class="input-group input-group-sm">
+                                                <span class="input-group-text bg-white border-end-0 text-secondary"><i class="bi bi-search"></i></span>
+                                                <input type="search" id="divisionKpiSearch" class="form-control border-start-0 ps-0"
+                                                    placeholder="Cari nama, jabatan, atau ID karyawan..." oninput="filterDivisionKpiTable()">
+                                            </div>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <select id="divisionKpiFilter" class="form-select form-select-sm rounded-3" onchange="filterDivisionKpiTable()">
+                                                <option value="ALL">Divisi: Semua</option>
+                                                <option value="Divisi IT">Divisi IT</option>
+                                                <option value="Divisi Marketing">Divisi Marketing</option>
+                                                <option value="Divisi Akademik">Divisi Akademik</option>
+                                                <option value="Divisi Finance">Divisi Finance</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-6 col-md-3">
+                                            <select id="divisionKpiStatusFilter" class="form-select form-select-sm rounded-3" onchange="filterDivisionKpiTable()">
+                                                <option value="ALL">Status: Semua</option>
+                                                <option value="completed">Selesai Dinilai</option>
+                                                <option value="pending_supervisor">Menunggu Penilaian</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex flex-wrap justify-content-between gap-2 mt-3 small text-secondary">
+                                        <span><i class="bi bi-info-circle-fill text-primary me-1"></i>Skor Atasan adalah hasil penilaian Kadiv divisi terkait.</span>
+                                        <span id="divisionKpiCountInfo" aria-live="polite"></span>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table hr-table align-middle mb-0">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 60px;">No</th>
+                                                <th>Karyawan</th>
+                                                <th>Divisi</th>
+                                                <th>Status Self-Assessment (LP)</th>
+                                                <th>Skor Self-Assessment</th>
+                                                <th>Skor Atasan</th>
+                                                <th>Status Penilaian</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="divisionKpiTableBody"></tbody>
+                                    </table>
+                                </div>
+                                <div id="divisionKpiPagination" class="d-flex flex-wrap justify-content-between align-items-center gap-2 p-3 border-top"></div>
                             </div>
 
                         </div>
@@ -1089,7 +1001,6 @@
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="badge bg-light text-secondary border" id="modalStaffCode">KPI-HRD-01</span>
-                            <span id="modalStaffEntity" class="badge-entity-mim">MIM</span>
                             <span class="badge-raci">[MANUAL] [R] Kadiv HRD Menilai Bawahan</span>
                         </div>
                         <h5 class="modal-title fw-bold mt-2" id="modalStaffName">Dewi Lestari (Staf HRD)</h5>
@@ -1253,7 +1164,7 @@
         let hrdStaffTemplates = [
             {
                 id: 'TPL-HRD-01',
-                indikator: 'Ketepatan Rekap Absensi, Lembur & Saldo Tabungan Jam (MIM & MUM)',
+                indikator: 'Ketepatan Rekap Absensi, Lembur & Saldo Tabungan Jam',
                 target: '100% rekonsiliasi tepat waktu sebelum tanggal 25 setiap bulan',
                 bobot: 35,
                 keterangan: 'Mengacu pada modul Absensi & Perizinan.'
@@ -1293,7 +1204,6 @@
                 avatarBg: '#fef3c7',
                 avatarColor: '#b45309',
                 jabatan: 'Staf HRD (Rekrutmen & Legal)',
-                entitas: 'MIM',
                 status: 'pending_kadiv',
                 tanggalSubmitLP: '4 Des 2026, 16:20 WIB',
                 skorSelf: 4.6,
@@ -1314,14 +1224,13 @@
                 avatarBg: '#f1f5f9',
                 avatarColor: '#475569',
                 jabatan: 'Staf HRD (Operasional & Absensi)',
-                entitas: 'MIM',
                 status: 'pending_kadiv',
                 tanggalSubmitLP: '5 Des 2026, 09:10 WIB',
                 skorSelf: 4.4,
                 skorKadiv: null,
                 catatanKadiv: '',
                 detailNilai: [
-                    { indikator: 'Ketepatan Rekap Absensi, Lembur & Saldo Tabungan Jam', bobot: 35, target: '100% tepat waktu', realisasiSelf: 'Monitoring presensi harian MIM berjalan lancar, 1 revisi jadwal shift.', skorSelf: 4.4, skorKadiv: 4.4 },
+                    { indikator: 'Ketepatan Rekap Absensi, Lembur & Saldo Tabungan Jam', bobot: 35, target: '100% tepat waktu', realisasiSelf: 'Monitoring presensi harian berjalan lancar, 1 revisi jadwal shift.', skorSelf: 4.4, skorKadiv: 4.4 },
                     { indikator: 'SLA Proses Rekrutmen & Administrasi Kontrak / Probation', bobot: 30, target: 'Maks H+3', realisasiSelf: 'Membantu administrasi onboarding 3 karyawan baru.', skorSelf: 4.3, skorKadiv: 4.3 },
                     { indikator: 'Kepatuhan Dokumentasi SP, Offboarding & Pengumuman SOP', bobot: 20, target: '100% lengkap', realisasiSelf: 'Checklist aset offboarding selesai 100%.', skorSelf: 4.4, skorKadiv: 4.4 },
                     { indikator: 'Kedisiplinan Kehadiran & Responsivitas Layanan Karyawan', bobot: 15, target: '0 Alpha', realisasiSelf: '0 Alpha, izin sakit 2 hari disertai surat dokter resmi.', skorSelf: 4.5, skorKadiv: 4.4 }
@@ -1335,23 +1244,77 @@
                 avatarBg: '#ccfbf1',
                 avatarColor: '#0f766e',
                 jabatan: 'Staf HRD & GA',
-                entitas: 'MUM',
                 status: 'completed',
                 tanggalSubmitLP: '2 Des 2026, 14:05 WIB',
                 skorSelf: 4.5,
                 skorKadiv: 4.5,
-                catatanKadiv: 'Sangat teliti menangani administrasi presensi dan pengajuan karyawan cabang MUM.',
+                catatanKadiv: 'Sangat teliti menangani administrasi presensi dan pengajuan karyawan.',
                 detailNilai: [
-                    { indikator: 'Ketepatan Rekap Absensi, Lembur & Saldo Tabungan Jam', bobot: 35, target: '100% tepat waktu', realisasiSelf: 'Rekap absensi cabang MUM selesai 100% tepat waktu.', skorSelf: 4.5, skorKadiv: 4.5 },
-                    { indikator: 'SLA Proses Rekrutmen & Administrasi Kontrak / Probation', bobot: 30, target: 'Maks H+3', realisasiSelf: 'Koordinasi tes pelamar MUM selesai sesuai tenggat.', skorSelf: 4.4, skorKadiv: 4.5 },
-                    { indikator: 'Kepatuhan Dokumentasi SP, Offboarding & Pengumuman SOP', bobot: 20, target: '100% lengkap', realisasiSelf: 'Arsip dokumen SDM MUM terkelola dengan baik.', skorSelf: 4.4, skorKadiv: 4.4 },
+                    { indikator: 'Ketepatan Rekap Absensi, Lembur & Saldo Tabungan Jam', bobot: 35, target: '100% tepat waktu', realisasiSelf: 'Rekap absensi karyawan selesai 100% tepat waktu.', skorSelf: 4.5, skorKadiv: 4.5 },
+                    { indikator: 'SLA Proses Rekrutmen & Administrasi Kontrak / Probation', bobot: 30, target: 'Maks H+3', realisasiSelf: 'Koordinasi tes pelamar selesai sesuai tenggat.', skorSelf: 4.4, skorKadiv: 4.5 },
+                    { indikator: 'Kepatuhan Dokumentasi SP, Offboarding & Pengumuman SOP', bobot: 20, target: '100% lengkap', realisasiSelf: 'Arsip dokumen SDM terkelola dengan baik.', skorSelf: 4.4, skorKadiv: 4.4 },
                     { indikator: 'Kedisiplinan Kehadiran & Responsivitas Layanan Karyawan', bobot: 15, target: '0 Alpha', realisasiSelf: 'Kehadiran penuh tanpa keterlambatan.', skorSelf: 4.6, skorKadiv: 4.6 }
                 ]
             }
         ];
 
         // =========================================================
-        // 3. DATA KPI PRIBADI KADIV HRD (DARI KEPALA LEAP - GAYA EMPLOYEE)
+        // 3. DATA SIMULASI KPI LINTAS DIVISI
+        // =========================================================
+        const kpiDivisionEmployees = [
+            'Aditya Pratama', 'Rizky Pratama', 'Dimas Anggara', 'Kevin Wijaya',
+            'Fajar Ramadhan', 'Andi Saputra', 'Bima Santoso', 'Arif Setiawan',
+            'Raka Pratama', 'Yoga Permana', 'Danu Kurniawan', 'Farhan Maulana',
+            'Nadia Kusuma', 'Sinta Bella', 'Larasati Ningrum', 'Maya Putri',
+            'Dewi Anggraini', 'Intan Permata', 'Rani Puspita', 'Citra Lestari',
+            'Ayu Safitri', 'Nisa Rahmawati', 'Vina Maharani', 'Putri Amelia',
+            'Bagas Prakoso', 'Clarissa Putri', 'Dimas Pratama', 'Rizky Firmansyah',
+            'Satria Nugraha', 'Rendra Saputra', 'Ilham Maulana', 'Rafi Kurnia',
+            'Ratna Dewi', 'Rina Marlina', 'Lukman Hakim', 'Teguh Wibowo',
+            'Hana Fitriani', 'Dian Pertiwi', 'Mira Oktaviani', 'Salsa Nabila',
+            'Fikri Hidayat', 'Taufik Akbar', 'Naufal Rizaldi', 'Wulan Sari',
+            'Eka Prasetyo', 'Yuni Kartika', 'Aldi Firmansyah', 'Nanda Putra'
+        ];
+        const kpiDivisionNames = ['Divisi IT', 'Divisi Marketing', 'Divisi Akademik', 'Divisi Finance'];
+        const kpiDivisionCodes = ['IT', 'MKT', 'AKD', 'FIN'];
+        const kpiDivisionAvatarStyles = [
+            ['#dbeafe', '#1d4ed8'],
+            ['#fce7f3', '#be185d'],
+            ['#dcfce7', '#15803d'],
+            ['#fef3c7', '#b45309']
+        ];
+        const kpiDivisionPositions = [
+            'Staf Operasional',
+            'Staf Administrasi',
+            'Staf Specialist',
+            'Koordinator'
+        ];
+        const kpiDivisionEvaluations = kpiDivisionEmployees.map((nama, index) => {
+            const divisionIndex = Math.floor(index / 12);
+            const divisionPosition = index % 12 + 1;
+            const scoreSelf = Number((4 + ((index * 3) % 9) / 10).toFixed(1));
+            const scoreAtasan = index < 42
+                ? Number(Math.max(3, scoreSelf + ((index % 5) - 2) / 10).toFixed(1))
+                : null;
+
+            return {
+                id: `KPI-${kpiDivisionCodes[divisionIndex]}-${String(divisionPosition).padStart(2, '0')}`,
+                leapId: `LEAP-DEMO-${String(index + 1).padStart(3, '0')}`,
+                nama,
+                inisial: nama.split(' ').map(part => part[0]).slice(0, 2).join(''),
+                jabatan: kpiDivisionPositions[index % kpiDivisionPositions.length],
+                divisi: kpiDivisionNames[divisionIndex],
+                avatarBg: kpiDivisionAvatarStyles[divisionIndex][0],
+                avatarColor: kpiDivisionAvatarStyles[divisionIndex][1],
+                tanggalSubmitLP: `${1 + index % 12} Des 2026`,
+                skorSelf: scoreSelf,
+                skorAtasan: scoreAtasan,
+                status: index < 42 ? 'completed' : 'pending_supervisor'
+            };
+        });
+
+        // =========================================================
+        // 4. DATA KPI PRIBADI KADIV HRD (DARI KEPALA LEAP - GAYA EMPLOYEE)
         // =========================================================
         const KPI_SCALE = [
             { v: 1, l: 'Sangat Kurang' },
@@ -1367,11 +1330,11 @@
             submittedAt: '10 Des 2026, 11:30 WIB',
             deadline: '15 Des 2026',
             publishedScore: 4.6,
-            publishedFeedback: 'Pengendalian SLA rekrutmen dan audit kontrak lintas entitas (MIM & MUM) berjalan sangat solid. Pertahankan kecepatan penyelarasan SOP dan tindak lanjut evaluasi kinerja tim HRD.',
+            publishedFeedback: 'Pengendalian SLA rekrutmen dan audit kontrak lintas divisi berjalan sangat solid. Pertahankan kecepatan penyelarasan SOP dan tindak lanjut evaluasi kinerja tim HRD.',
             indicators: [
                 {
                     id: 'MY-KPI-01',
-                    indikator: 'Pemenuhan SLA Rekrutmen & Efisiensi Budget Posisi (MIM & MUM)',
+                    indikator: 'Pemenuhan SLA Rekrutmen & Efisiensi Budget Posisi',
                     desc: 'Ketepatan waktu pengisian posisi disetujui dan pengendalian pagu gaji sesuai persetujuan Direktur.',
                     bobot: 35,
                     target: 'Minimal 90% posisi disetujui terpenuhi tepat waktu sesuai pagu anggaran.',
@@ -1382,9 +1345,9 @@
                 {
                     id: 'MY-KPI-02',
                     indikator: 'Akurasi Tata Kelola Absensi, Perizinan, Kontrak & Kepatuhan Legal',
-                    desc: 'Ketertiban verifikasi evaluasi probation, perpanjangan PKWT, dan sinkronisasi tabungan jam lintas entitas.',
+                    desc: 'Ketertiban verifikasi evaluasi probation, perpanjangan PKWT, dan sinkronisasi tabungan jam lintas divisi.',
                     bobot: 30,
-                    target: '100% verifikasi kontrak/probation & rekap presensi lintas entitas bebas temuan.',
+                    target: '100% verifikasi kontrak/probation & rekap presensi lintas divisi bebas temuan.',
                     realisasiSelf: 'Seluruh evaluasi probation, perpanjangan PKWT, dan sinkronisasi tabungan jam terverifikasi 100%.',
                     buktiLink: 'drive.google.com/leap-hrd/audit-kontrak-presensi',
                     skorSelf: 5
@@ -1425,7 +1388,7 @@
                         ['Penyelesaian Siklus Penilaian KPI & Pembinaan SDM', 4, 4],
                         ['Implementasi Pelatihan, Talent Pool & Kebijakan SOP', 4, 4]
                     ],
-                    feedback: 'Koordinasi rekrutmen kuartal 3 dan penertiban administrasi kontrak berjalan sangat konsisten di MIM maupun MUM.'
+                    feedback: 'Koordinasi rekrutmen kuartal 3 dan penertiban administrasi kontrak berjalan sangat konsisten lintas divisi.'
                 },
                 {
                     id: '2026-Q2',
@@ -1498,110 +1461,46 @@
             return '<span class="kpi-grade-pill bg-danger-subtle text-danger">Perlu Pembinaan</span>';
         }
 
-        // Switcher Entitas di Top Navbar
-        function switchEntity(event, entityCode, label) {
-            if (event) event.preventDefault();
-            document.getElementById('currentRoleLabel').textContent = label;
-
-            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            if (event && event.target) {
-                event.target.classList.add('active');
-            }
-
-            const filterEntitasEl = document.getElementById('globalEntitasFilter');
-            if (filterEntitasEl) {
-                filterEntitasEl.value = entityCode;
-                renderAllViews();
-            }
-        }
-
-        // Update Ringkasan 4 KPI Cards Atas
+        // Update Ringkasan KPI
         function updateTopSummaryCards() {
             const pendingHrd = hrdStaffEvaluations.filter(s => s.status === 'pending_kadiv').length;
             document.getElementById('countPendingHrdStaff').textContent = pendingHrd;
             document.getElementById('badgePendingHrdTab').textContent = pendingHrd;
 
-            const hrdScores = hrdStaffEvaluations
-                .map(s => s.skorKadiv !== null ? s.skorKadiv : s.skorSelf)
-                .filter(v => v !== null);
-            const avgHrd = hrdScores.length > 0
-                ? (hrdScores.reduce((a, b) => a + b, 0) / hrdScores.length).toFixed(1)
-                : '0.0';
-
-            document.getElementById('hrdAvgScore').innerHTML = `${avgHrd.replace('.', ',')} <span class="fs-6 fw-normal text-secondary">/ 5,0</span>`;
-
-            // KPI Pribadi Kadiv HRD
-            const selfScore = calcWeightedScale5(myKpiState.indicators, 'skorSelf');
-            const displayScore = myKpiState.stage === 'published'
-                ? myKpiState.publishedScore
-                : (selfScore !== null ? selfScore : 0);
-
-            document.getElementById('myPersonalKpiStat').innerHTML = `${formatScore5(displayScore)} <span class="fs-6 fw-normal text-secondary">/ 5,0</span>`;
-
-            const subEl = document.getElementById('myPersonalKpiSubtext');
-            const tabBadgeEl = document.getElementById('badgeMyKpiTab');
-
-            if (myKpiState.stage === 'published') {
-                subEl.innerHTML = '<i class="bi bi-shield-check me-1"></i>Resmi Terbit · Dinilai Kepala LEAP';
-                subEl.className = 'text-success small fw-medium mt-1';
-                tabBadgeEl.textContent = 'Terbit';
-                tabBadgeEl.className = 'badge rounded-pill bg-success';
-            } else if (myKpiState.stage === 'submitted') {
-                subEl.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>Terkirim · Menunggu Kepala LEAP';
-                subEl.className = 'text-primary small fw-medium mt-1';
-                tabBadgeEl.textContent = 'Terkirim';
-                tabBadgeEl.className = 'badge rounded-pill bg-primary';
-            } else {
-                subEl.innerHTML = `<i class="bi bi-clock-history me-1"></i>Draft · Tenggat LP ${myKpiState.deadline}`;
-                subEl.className = 'text-info small fw-medium mt-1';
-                tabBadgeEl.textContent = 'Tenggat 15 Des';
-                tabBadgeEl.className = 'badge rounded-pill bg-info text-dark';
-            }
-
-            const lowCount = hrdStaffEvaluations.filter(s => {
-                const effectiveScore = s.skorKadiv !== null ? s.skorKadiv : s.skorSelf;
-                return effectiveScore !== null && effectiveScore < 3.0;
-            }).length;
-            document.getElementById('countLowPerformer').textContent = lowCount;
+            const ratedDivisionCount = kpiDivisionEvaluations.filter(item => item.status === 'completed').length;
+            document.getElementById('divisionKpiCompletion').textContent = `${ratedDivisionCount} / ${kpiDivisionEvaluations.length}`;
+            document.getElementById('divisionKpiTabBadge').textContent = `${ratedDivisionCount} / ${kpiDivisionEvaluations.length}`;
         }
 
         function renderAllViews() {
             const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
-            const entitas = document.getElementById('globalEntitasFilter').value;
             const status = document.getElementById('globalStatusFilter').value;
 
-            renderHrdStaffTable(query, entitas, status);
+            renderHrdStaffTable(query, status);
             renderHrdTemplateTable();
-            renderMyKpiTab();
+            renderDivisionKpiTable();
         }
 
         // =========================================================
         // 5. RENDER TAB 1: PENILAIAN KPI STAF HRD
         // =========================================================
-        function renderHrdStaffTable(query, entitas, status) {
+        function renderHrdStaffTable(query, status) {
             const tbody = document.getElementById('hrdStaffTableBody');
             const filtered = hrdStaffEvaluations.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchStatus = status === 'ALL' || item.status === status;
                 const matchQuery = !query ||
                     item.nama.toLowerCase().includes(query) ||
                     item.jabatan.toLowerCase().includes(query) ||
                     item.leapId.toLowerCase().includes(query);
-                return matchEntitas && matchStatus && matchQuery;
+                return matchStatus && matchQuery;
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada data KPI Staf HRD yang sesuai filter.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-secondary">Tidak ada data KPI Staf HRD yang sesuai filter.</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
+            tbody.innerHTML = filtered.map((item, index) => {
                 const finalScoreHtml = item.skorKadiv !== null
                     ? `<div class="d-flex flex-wrap align-items-center gap-1">
                            <span class="kpi-score-badge bg-success-subtle text-success">${formatScore5(item.skorKadiv)} / 5,0</span>
@@ -1619,13 +1518,13 @@
 
                 return `
                     <tr>
+                        <td class="text-secondary small">${index + 1}</td>
                         <td>
                             <div class="d-flex align-items-center gap-3">
                                 <div class="emp-avatar" style="background-color: ${item.avatarBg}; color: ${item.avatarColor};">${item.inisial}</div>
                                 <div>
                                     <div class="fw-bold text-dark">${item.nama}</div>
                                     <div class="small text-secondary">${item.leapId} &middot; ${item.jabatan}</div>
-                                    <div class="mt-1">${entityBadge}</div>
                                 </div>
                             </div>
                         </td>
@@ -1645,6 +1544,117 @@
                     </tr>
                 `;
             }).join('');
+        }
+
+        const KPI_DIVISION_PAGE_SIZE = 10;
+        let divisionKpiCurrentPage = 1;
+
+        function filterDivisionKpiTable() {
+            divisionKpiCurrentPage = 1;
+            renderDivisionKpiTable();
+        }
+
+        function setDivisionKpiPage(page) {
+            divisionKpiCurrentPage = page;
+            renderDivisionKpiTable();
+        }
+
+        function renderDivisionKpiTable() {
+            const tbody = document.getElementById('divisionKpiTableBody');
+            const pagination = document.getElementById('divisionKpiPagination');
+            const query = document.getElementById('divisionKpiSearch').value.toLowerCase().trim();
+            const division = document.getElementById('divisionKpiFilter').value;
+            const status = document.getElementById('divisionKpiStatusFilter').value;
+            const filtered = kpiDivisionEvaluations.filter(item => {
+                const matchesQuery = !query ||
+                    item.nama.toLowerCase().includes(query) ||
+                    item.leapId.toLowerCase().includes(query) ||
+                    item.jabatan.toLowerCase().includes(query) ||
+                    item.divisi.toLowerCase().includes(query);
+                const matchesDivision = division === 'ALL' || item.divisi === division;
+                const matchesStatus = status === 'ALL' || item.status === status;
+                return matchesQuery && matchesDivision && matchesStatus;
+            });
+
+            const totalPages = Math.ceil(filtered.length / KPI_DIVISION_PAGE_SIZE);
+            divisionKpiCurrentPage = Math.min(divisionKpiCurrentPage, totalPages || 1);
+            const startIndex = (divisionKpiCurrentPage - 1) * KPI_DIVISION_PAGE_SIZE;
+            const endIndex = Math.min(startIndex + KPI_DIVISION_PAGE_SIZE, filtered.length);
+            const pageItems = filtered.slice(startIndex, endIndex);
+            document.getElementById('divisionKpiCountInfo').textContent = `${filtered.length} karyawan ditemukan`;
+
+            if (!filtered.length) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-secondary">Tidak ada data KPI yang sesuai filter.</td></tr>';
+                pagination.innerHTML = '';
+                return;
+            }
+
+            tbody.innerHTML = pageItems.map((item, index) => {
+                const supervisorScore = item.skorAtasan !== null
+                    ? `<div class="d-flex flex-wrap align-items-center gap-1">
+                           <span class="kpi-score-badge bg-success-subtle text-success">${formatScore5(item.skorAtasan)} / 5,0</span>
+                           ${getKpiGradeBadge(item.skorAtasan)}
+                       </div>`
+                    : '<span class="text-secondary small fst-italic">Belum dinilai</span>';
+                const statusBadge = item.status === 'completed'
+                    ? '<span class="status-pill status-approved"><i class="bi bi-check-circle-fill"></i>Selesai Dinilai Kadiv</span>'
+                    : '<span class="status-pill status-pending"><i class="bi bi-clock-fill"></i>Menunggu Penilaian Kadiv</span>';
+
+                return `
+                    <tr>
+                        <td class="text-secondary small">${startIndex + index + 1}</td>
+                        <td>
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="emp-avatar" style="background-color: ${item.avatarBg}; color: ${item.avatarColor};">${escHtml(item.inisial)}</div>
+                                <div>
+                                    <div class="fw-bold text-dark">${escHtml(item.nama)}</div>
+                                    <div class="small text-secondary">${escHtml(item.leapId)} &middot; ${escHtml(item.jabatan)}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="fw-medium text-dark">${escHtml(item.divisi)}</td>
+                        <td>
+                            <div class="small fw-semibold text-success"><i class="bi bi-check2-circle me-1"></i>Sudah Mengisi LP</div>
+                            <div class="small text-secondary">${escHtml(item.tanggalSubmitLP)}</div>
+                        </td>
+                        <td><span class="kpi-score-badge bg-primary-subtle text-primary">${formatScore5(item.skorSelf)} / 5,0</span></td>
+                        <td>${supervisorScore}</td>
+                        <td>${statusBadge}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            pagination.innerHTML = `
+                <span class="small text-secondary">Menampilkan ${startIndex + 1}–${endIndex} dari ${filtered.length} karyawan</span>
+                <nav aria-label="Halaman data KPI lintas divisi">
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item ${divisionKpiCurrentPage === 1 ? 'disabled' : ''}">
+                            <button type="button" class="page-link" aria-label="Halaman sebelumnya"
+                                ${divisionKpiCurrentPage === 1 ? 'disabled' : `onclick="setDivisionKpiPage(${divisionKpiCurrentPage - 1})"`}>
+                                <span aria-hidden="true">&laquo;</span>
+                            </button>
+                        </li>
+                        ${Array.from({ length: totalPages }, (_, index) => {
+                            const page = index + 1;
+                            const isCurrentPage = page === divisionKpiCurrentPage;
+                            return `
+                                <li class="page-item ${isCurrentPage ? 'active' : ''}">
+                                    <button type="button" class="page-link" aria-label="Halaman ${page}"
+                                        ${isCurrentPage ? 'aria-current="page"' : `onclick="setDivisionKpiPage(${page})"`}>
+                                        ${page}
+                                    </button>
+                                </li>
+                            `;
+                        }).join('')}
+                        <li class="page-item ${divisionKpiCurrentPage === totalPages ? 'disabled' : ''}">
+                            <button type="button" class="page-link" aria-label="Halaman berikutnya"
+                                ${divisionKpiCurrentPage === totalPages ? 'disabled' : `onclick="setDivisionKpiPage(${divisionKpiCurrentPage + 1})"`}>
+                                <span aria-hidden="true">&raquo;</span>
+                            </button>
+                        </li>
+                    </ul>
+                </nav>
+            `;
         }
 
         // =========================================================
@@ -1687,7 +1697,7 @@
                 },
                 {
                     t: 'Penilaian Kepala LEAP',
-                    d: 'Kepala LEAP meninjau bukti capaian lintas entitas (MIM & MUM) dan memberikan skor.'
+                    d: 'Kepala LEAP meninjau bukti capaian lintas divisi dan memberikan skor.'
                 },
                 {
                     t: 'Hasil Akhir',
@@ -1793,7 +1803,7 @@
                         <div>
                             <strong class="d-block mb-1">Petunjuk pengisian self-assessment Kadiv HRD</strong>
                             <ol class="ps-3 mb-2">
-                                <li>Pilih skor <strong>1–5</strong> pada setiap indikator berdasarkan realisasi kerja lintas entitas (MIM &amp; MUM).</li>
+                                <li>Pilih skor <strong>1–5</strong> pada setiap indikator berdasarkan realisasi kerja lintas divisi.</li>
                                 <li>Lengkapi uraian capaian dan tautan dokumen bukti kerja agar Kepala LEAP mudah memverifikasi hasil Anda.</li>
                                 <li>Gunakan <strong>Simpan Draft</strong> jika belum selesai, atau klik <strong>Kirim Penilaian ke Kepala LEAP</strong> jika sudah final.</li>
                             </ol>
@@ -2226,9 +2236,6 @@
             document.getElementById('activeStaffKpiId').value = item.id;
             document.getElementById('modalStaffCode').textContent = item.id;
 
-            const entityBadge = document.getElementById('modalStaffEntity');
-            entityBadge.textContent = item.entitas;
-            entityBadge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
 
             document.getElementById('modalStaffName').textContent = `${item.nama} (${item.jabatan})`;
             document.getElementById('modalStaffInfo').textContent = `${item.leapId} · Divisi HRD`;

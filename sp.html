@@ -19,6 +19,7 @@
 
     <!-- AdminLTE 4 -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="sidebar-auto-collapse.css">
 
     <style>
         :root {
@@ -271,24 +272,6 @@
         }
 
         /* Badges */
-        .badge-entity-mim {
-            background-color: #e0e7ff;
-            color: #3730a3;
-            font-weight: 700;
-            font-size: 0.72rem;
-            padding: 0.22rem 0.55rem;
-            border-radius: 6px;
-        }
-
-        .badge-entity-mum {
-            background-color: #ccfbf1;
-            color: #115e59;
-            font-weight: 700;
-            font-size: 0.72rem;
-            padding: 0.22rem 0.55rem;
-            border-radius: 6px;
-        }
-
         .sp-level-badge {
             font-size: 0.75rem;
             font-weight: 700;
@@ -357,6 +340,24 @@
             color: #92400e;
         }
 
+        .status-waiting-leap {
+            background-color: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+        }
+
+        .status-target-hrd {
+            background-color: #e0e7ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+        }
+
+        .status-target-kadiv {
+            background-color: #f3e8ff;
+            color: #6b21a8;
+            border: 1px solid #e9d5ff;
+        }
+
         .status-active-sp {
             background-color: #fee2e2;
             color: #991b1b;
@@ -377,8 +378,9 @@
             color: #475569;
         }
 
-        /* Decision Radio Cards in Modal */
-        .decision-option {
+        /* Decision & Target Radio Cards in Modals */
+        .decision-option,
+        .target-option {
             border: 1.5px solid #e2e8f0;
             border-radius: 12px;
             padding: 0.85rem 1rem;
@@ -386,7 +388,8 @@
             transition: all 0.15s ease;
         }
 
-        .decision-option:hover {
+        .decision-option:hover,
+        .target-option:hover {
             border-color: #94a3b8;
             background-color: #f8fafc;
         }
@@ -401,11 +404,37 @@
             background-color: #f8fafc;
         }
 
+        .target-option.selected-target-hrd {
+            border-color: #4338ca;
+            background-color: #eef2ff;
+        }
+
+        .target-option.selected-target-kadiv {
+            border-color: #7e22ce;
+            background-color: #faf5ff;
+        }
+
         .evidence-box {
             background-color: #f8fafc;
             border-left: 3px solid #dc2626;
             border-radius: 0 10px 10px 0;
             padding: 0.75rem 1rem;
+        }
+
+        .leap-info-box {
+            background-color: #eef2ff;
+            border: 1px solid #c7d2fe;
+            border-left: 4px solid #4338ca;
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            color: #312e81;
+        }
+
+        .leap-info-box.kadiv-theme {
+            background-color: #faf5ff;
+            border-color: #e9d5ff;
+            border-left-color: #7e22ce;
+            color: #581c87;
         }
 
         .dispute-box {
@@ -416,11 +445,14 @@
         }
 
         #modalKeputusanSP .modal-dialog,
-        #modalKeputusanSP .modal-content {
+        #modalKeputusanSP .modal-content,
+        #modalAjukanSpStafHrd .modal-dialog,
+        #modalAjukanSpStafHrd .modal-content {
             max-height: calc(100vh - 1rem);
         }
 
-        #modalKeputusanSP form {
+        #modalKeputusanSP form,
+        #modalAjukanSpStafHrd form {
             display: flex;
             flex: 1 1 auto;
             flex-direction: column;
@@ -428,7 +460,8 @@
             overflow: hidden;
         }
 
-        #modalKeputusanSP .modal-body {
+        #modalKeputusanSP .modal-body,
+        #modalAjukanSpStafHrd .modal-body {
             flex: 1 1 auto;
             min-height: 0;
             overflow-y: auto;
@@ -437,7 +470,7 @@
     </style>
 </head>
 
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixed sidebar-expand-lg sidebar-auto-collapse bg-body-tertiary">
 
     <div class="app-wrapper">
 
@@ -454,21 +487,8 @@
                     </li>
                 </ul>
 
-                <!-- Right Navbar: Entity Switcher & Profile -->
+                <!-- Right Navbar: Profile -->
                 <ul class="navbar-nav ms-auto align-items-center gap-2">
-                    <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 text-dark fw-medium" href="#" data-bs-toggle="dropdown">
-                            <i class="bi bi-building text-secondary"></i>
-                            <span id="currentRoleLabel">Kadiv HRD</span>
-                        </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" id="entityMenu">
-                            <li><h6 class="dropdown-header">Entitas / Mode Akses</h6></li>
-                            <li><a class="dropdown-item active" href="#" onclick="switchEntity(event, 'ALL', 'Kadiv HRD')">Semua Entitas (MIM &amp; MUM)</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MIM', 'Kadiv HRD · MIM')">Entitas MIM</a></li>
-                            <li><a class="dropdown-item" href="#" onclick="switchEntity(event, 'MUM', 'Kadiv HRD · MUM')">Entitas MUM</a></li>
-                        </ul>
-                    </li>
-
                     <li class="nav-item dropdown">
                         <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
                             <span class="avatar-circle">KH</span>
@@ -504,7 +524,7 @@
                         <li class="nav-item">
                             <a href="index.html" class="nav-link">
                                 <i class="nav-icon bi bi-grid-1x2"></i>
-                                <p>Dashboard HRD</p>
+                                <p>Dashboard</p>
                             </a>
                         </li>
 
@@ -513,7 +533,7 @@
                         <li class="nav-item">
                             <a href="budgetposisi.html" class="nav-link">
                                 <i class="nav-icon bi bi-clipboard-check"></i>
-                                <p>Approval Budget &amp; Posisi</p>
+                                <p>Permintaan Karyawan</p>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -573,7 +593,13 @@
                         <li class="nav-item">
                             <a href="pengumuman.html" class="nav-link">
                                 <i class="nav-icon bi bi-megaphone"></i>
-                                <p>Pengumuman &amp; SOP</p>
+                                <p>Pengumuman HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sop.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>SOP &amp; Kebijakan</p>
                             </a>
                         </li>
 
@@ -594,11 +620,11 @@
                         <div>
                             <h2 class="fw-bold mb-1" style="font-size: 1.6rem; color: #0f172a;">Surat Peringatan</h2>
                             <p class="text-secondary mb-0" style="font-size: 0.88rem;">
-                                Verifikasi &amp; ACC pengajuan Surat Peringatan dari Kadiv Divisi Lain (B-10), pemantauan masa berlaku SP aktif, serta pengajuan SP Staf HRD ke Kepala LEAP
+                                Verifikasi &amp; ACC pengajuan Surat Peringatan dari Kadiv Divisi Lain (B-10), pemantauan masa berlaku SP aktif, serta pengajuan SP Staf HRD &amp; Kadiv Divisi Lain ke Kepala LEAP
                             </p>
                         </div>
 
-                        <div class="d-flex flex-column align-items-end gap-2">
+                        <div class="d-flex flex-column align-items-start gap-2">
                             <nav aria-label="breadcrumb">
                                 <ol class="breadcrumb mb-0" style="font-size: 0.84rem;">
                                     <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
@@ -610,7 +636,7 @@
                             <div class="d-flex flex-wrap gap-2">
                                 <button type="button" class="btn btn-danger rounded-3 px-3 py-2 fw-semibold shadow-sm"
                                     data-bs-toggle="modal" data-bs-target="#modalAjukanSpStafHrd">
-                                    <i class="bi bi-exclamation-triangle me-1"></i> Ajukan SP Staf HRD
+                                    <i class="bi bi-exclamation-triangle me-1"></i> Ajukan Surat Peringatan
                                 </button>
                             </div>
                         </div>
@@ -629,7 +655,7 @@
                                 <div>
                                     <div class="text-secondary small fw-medium mb-1">Evaluasi &amp; ACC SP Tertunda</div>
                                     <div class="fs-3 fw-bold text-dark" id="countPendingSp">1</div>
-                                    <div class="text-warning small fw-medium mt-1">
+                                    <div class="text-warning small fw-medium mt-1" id="countPendingSpSub">
                                         <i class="bi bi-hourglass-split me-1"></i>Pengajuan Kadiv Divisi Lain
                                     </div>
                                 </div>
@@ -645,7 +671,7 @@
                                     <div class="text-secondary small fw-medium mb-1">Surat Peringatan Aktif</div>
                                     <div class="fs-3 fw-bold text-dark" id="countActiveSp">3</div>
                                     <div class="text-danger small fw-medium mt-1">
-                                        <i class="bi bi-shield-exclamation me-1"></i>Pemantauan lintas MIM &amp; MUM
+                                        <i class="bi bi-shield-exclamation me-1"></i>Pemantauan karyawan
                                     </div>
                                 </div>
                                 <div class="stat-icon-box" style="background-color: #fee2e2; color: #b91c1c;">
@@ -701,7 +727,7 @@
                                 <button class="nav-link" id="tab-monitoring-sp-btn" data-bs-toggle="tab"
                                     data-bs-target="#tab-monitoring-sp" type="button" role="tab">
                                     <i class="bi bi-shield-exclamation"></i>
-                                    <span>Monitoring SP Aktif &amp; Riwayat</span>
+                                    <span>Arsip SP</span>
                                     <span class="badge rounded-pill bg-danger" id="badgeActiveSpTab">4</span>
                                 </button>
                             </li>
@@ -710,7 +736,7 @@
                         <!-- Global Filter Bar -->
                         <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
                             <div class="row g-2 align-items-center">
-                                <div class="col-12 col-md-4">
+                                <div class="col-12 col-md-6">
                                     <div class="input-group input-group-sm">
                                         <span class="input-group-text bg-white border-end-0 text-secondary">
                                             <i class="bi bi-search"></i>
@@ -718,13 +744,6 @@
                                         <input type="text" id="globalSearchInput" class="form-control border-start-0 ps-0"
                                             placeholder="Cari nama karyawan, LEAP ID, atau nomor surat..." oninput="renderAllTables()">
                                     </div>
-                                </div>
-                                <div class="col-6 col-md-3">
-                                    <select id="globalEntitasFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
-                                        <option value="ALL">Entitas: Semua (MIM &amp; MUM)</option>
-                                        <option value="MIM">Entitas: MIM</option>
-                                        <option value="MUM">Entitas: MUM</option>
-                                    </select>
                                 </div>
                                 <div class="col-6 col-md-3">
                                     <select id="globalDivisiFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
@@ -751,17 +770,18 @@
                         <div class="tab-content">
 
                             <!-- =================================================
-                                 TAB 1: PERSETUJUAN & PENERBITAN SP (DARI KADIV LAIN)
+                                 TAB 1: PERSETUJUAN & PENERBITAN SP
+                                 (Pengajuan Staf Divisi Lain & Eskalasi SP Staf HRD / Kadiv Lain ke Kepala LEAP)
                                  ================================================= -->
                             <div class="tab-pane fade show active" id="tab-pengajuan-sp" role="tabpanel">
                                 <div class="table-responsive">
                                     <table class="table hr-table mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Karyawan &amp; Entitas</th>
+                                                <th>Karyawan / Subjek SP</th>
                                                 <th>Tingkat &amp; Status Nomor Surat</th>
                                                 <th>Kategori &amp; Ringkasan Pelanggaran</th>
-                                                <th>Pengaju (Kadiv Divisi Lain)</th>
+                                                <th>Pengaju &amp; Approver</th>
                                                 <th>Status</th>
                                                 <th class="text-end">Tindakan</th>
                                             </tr>
@@ -774,14 +794,14 @@
                             </div>
 
                             <!-- =================================================
-                                 TAB 2: MONITORING SP AKTIF & RIWAYAT (LINTAS MIM & MUM)
+                                 TAB 2: MONITORING SP AKTIF & RIWAYAT
                                  ================================================= -->
                             <div class="tab-pane fade" id="tab-monitoring-sp" role="tabpanel">
                                 <div class="table-responsive">
                                     <table class="table hr-table mb-0">
                                         <thead>
                                             <tr>
-                                                <th>Karyawan &amp; Entitas</th>
+                                                <th>Karyawan</th>
                                                 <th>Tingkat &amp; Nomor SP</th>
                                                 <th>Masa Berlaku</th>
                                                 <th>Progres &amp; Catatan Pemantauan</th>
@@ -819,7 +839,8 @@
     </div>
 
     <!-- =========================================================
-         MODAL 1: TINJAU & KEPUTUSAN PENERBITAN SURAT PERINGATAN (B-10)
+         MODAL 1: TINJAU & KEPUTUSAN PENERBITAN SP (B-10 & C-07)
+         (Otomatis Read-Only untuk kasus SP Staf HRD & Kadiv Lain -> Kepala LEAP [A])
          ========================================================= -->
     <div class="modal fade" id="modalKeputusanSP" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
@@ -828,9 +849,9 @@
                     <div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <span class="badge bg-light text-secondary border" id="modalSpCode">SP-REQ-02</span>
-                            <span id="modalSpEntity" class="badge-entity-mum">MUM</span>
                             <span id="modalSpLevelBadge" class="sp-level-badge sp-level-2">SP 2</span>
-                            <span class="badge bg-primary-subtle text-primary fw-semibold">Approver: Kadiv HRD [A]</span>
+                            <span class="badge status-target-kadiv fw-semibold d-none" id="modalSpTargetTypeBadge">Subjek: Kadiv Divisi Lain</span>
+                            <span class="badge bg-primary-subtle text-primary fw-semibold" id="modalSpApproverBadge">Approver: Kadiv HRD [A]</span>
                         </div>
                         <h5 class="modal-title fw-bold mt-2" id="modalSpEmpName">Ferry Kurniawan</h5>
                     </div>
@@ -862,78 +883,89 @@
 
                         <!-- Kronologi & Bukti Pelanggaran -->
                         <div class="mb-3">
-                            <h6 class="fw-bold small text-uppercase text-secondary mb-1">
+                            <h6 class="fw-bold small text-uppercase text-secondary mb-1" id="modalSpChronologyLabel">
                                 <i class="bi bi-file-earmark-text me-1 text-danger"></i>Alasan &amp; Kronologi Pelanggaran (Pengajuan Kadiv)
                             </h6>
-                            <div class="evidence-box small text-dark" id="modalSpChronology"></div>
+                            <div class="evidence-box small text-dark">
+                                <div class="fw-semibold text-dark mb-1" id="modalSpCategory"></div>
+                                <div id="modalSpChronology"></div>
+                            </div>
                         </div>
 
                         <div class="mb-4 d-flex flex-wrap align-items-center justify-content-between gap-2 p-2 px-3 bg-light rounded-3 border">
-                            <div class="small text-secondary">
+                            <div class="small text-secondary text-break">
                                 <i class="bi bi-google me-1 text-primary"></i>Bukti Link Google Drive: <strong class="text-dark" id="modalSpAttachment">https://drive.google.com/file/d/bukti-sp</strong>
                             </div>
-                            <button type="button" class="btn btn-sm btn-outline-dark rounded-3"
-                                onclick="showToast('Membuka tautan folder/dokumen bukti pelanggaran di Google Drive...', 'info')">
+                            <a id="modalSpDriveLinkBtn" href="#" target="_blank" rel="noopener noreferrer"
+                                class="btn btn-sm btn-outline-dark rounded-3 flex-shrink-0">
                                 <i class="bi bi-box-arrow-up-right me-1"></i>Buka Link Drive
-                            </button>
+                            </a>
                         </div>
 
                         <hr class="my-3">
 
-                        <!-- Penetapan Tingkat & Masa Berlaku SP -->
-                        <div class="row g-3 mb-3">
-                            <div class="col-12 col-md-4">
-                                <label class="form-label small fw-semibold">Tingkat SP Disetujui</label>
-                                <select class="form-select rounded-3 fw-semibold" id="modalSpFinalLevel">
-                                    <option value="SP 1">Surat Peringatan 1 (SP 1)</option>
-                                    <option value="SP 2">Surat Peringatan 2 (SP 2)</option>
-                                    <option value="SP 3">Surat Peringatan 3 (SP 3)</option>
-                                </select>
+                        <!-- MODE READ-ONLY KHUSUS SP STAF HRD & KADIV DIVISI LAIN (ESKALASI KE KEPALA LEAP [A]) -->
+                        <div id="spWaitingLeapInfoBox" class="leap-info-box small d-none">
+                            <div class="fw-bold mb-1" id="spWaitingLeapTitle">
+                                <i class="bi bi-shield-lock-fill me-1"></i>Menunggu Persetujuan Akhir Kepala LEAP [A] (Mode Pantau)
                             </div>
-                            <div class="col-12 col-md-8">
-                                <label class="form-label small fw-semibold">Penetapan Masa Berlaku SP (Kadiv HRD)</label>
-                                <input type="text" class="form-control rounded-3" id="modalSpValidityPeriod"
-                                    value="9 Des 2026 s/d 9 Jun 2027 (6 Bulan)">
+                            <div id="spWaitingLeapDesc">
+                                Karena subjek adalah <strong>Staf HRD</strong>, <strong>Kadiv HRD</strong> hanya bertindak sebagai <strong>pengaju bukti [R]</strong> dan tidak memiliki tombol persetujuan untuk mencegah konflik kepentingan (<em>anti self-approval</em>). Setelah disetujui oleh <strong>Kepala LEAP [A]</strong>, surat diproses ke tahap penomoran dan diterbitkan ke portal karyawan untuk diterima atau disanggah.
                             </div>
                         </div>
 
-                        <h6 class="fw-bold mb-2">Keputusan Kadiv HRD <span class="badge bg-success-subtle text-success ms-1">[A]</span></h6>
-                        <div class="row g-2 mb-3">
-                            <div class="col-12 col-md-6">
-                                <div class="decision-option selected-approve h-100" id="optSpApprove" onclick="selectSpChoice('approved')">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <input class="form-check-input mt-0" type="radio" name="spDecisionRadio" id="radioSpApprove" value="approved" checked>
-                                        <label class="fw-bold text-danger mb-0" for="radioSpApprove">Iya · Setujui Penerbitan SP</label>
-                                    </div>
-                                    <div class="text-secondary small mt-1">
-                                        Diteruskan ke <strong>Staff HRD [R]</strong> untuk input nomor surat &amp; kategori SP, dengan masa berlaku sesuai ketetapan Kadiv HRD.
-                                    </div>
+                        <!-- MODE KEPUTUSAN KADIV HRD (KHUSUS STAF DIVISI LAIN) -->
+                        <div id="spDecisionControlsSection">
+                            <!-- Penetapan Tingkat & Masa Berlaku SP -->
+                            <div class="row g-3 mb-3">
+                                <div class="col-12 col-md-4">
+                                    <label class="form-label small fw-semibold" for="modalSpFinalLevel">Tingkat SP Disetujui</label>
+                                    <select class="form-select rounded-3 fw-semibold" id="modalSpFinalLevel">
+                                        <option value="SP 1">Surat Peringatan 1 (SP 1)</option>
+                                        <option value="SP 2">Surat Peringatan 2 (SP 2)</option>
+                                        <option value="SP 3">Surat Peringatan 3 (SP 3)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-8">
+                                    <label class="form-label small fw-semibold" for="modalSpValidityPeriod">Penetapan Masa Berlaku SP (Kadiv HRD)</label>
+                                    <input type="text" class="form-control rounded-3" id="modalSpValidityPeriod"
+                                        value="17 Des 2026 s/d 17 Jun 2027 (6 Bulan)">
                                 </div>
                             </div>
 
-                            <div class="col-12 col-md-6">
-                                <div class="decision-option h-100" id="optSpReject" onclick="selectSpChoice('rejected')">
-                                    <div class="d-flex align-items-center gap-2">
-                                        <input class="form-check-input mt-0" type="radio" name="spDecisionRadio" id="radioSpReject" value="rejected">
-                                        <label class="fw-bold text-secondary mb-0" for="radioSpReject">Tidak · Tolak Pengajuan SP</label>
+                            <h6 class="fw-bold mb-2">Keputusan Kadiv HRD <span class="badge bg-success-subtle text-success ms-1">[A]</span></h6>
+                            <div class="row g-2 mb-1">
+                                <div class="col-12 col-md-6">
+                                    <div class="decision-option selected-approve h-100" id="optSpApprove" onclick="selectSpChoice('approved')">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input class="form-check-input mt-0" type="radio" name="spDecisionRadio" id="radioSpApprove" value="approved" checked>
+                                            <label class="fw-bold text-danger mb-0" for="radioSpApprove">Iya · Setujui Penerbitan SP</label>
+                                        </div>
+                                        <div class="text-secondary small mt-1">
+                                            Diteruskan ke <strong>Staff HRD [R]</strong> untuk input nomor surat &amp; kategori SP, dengan masa berlaku sesuai ketetapan Kadiv HRD.
+                                        </div>
                                     </div>
-                                    <div class="text-secondary small mt-1">
-                                        Bukti pelanggaran belum mencukupi kriteria SP; alur pengajuan berhenti (Selesai) tanpa penerbitan surat.
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <div class="decision-option h-100" id="optSpReject" onclick="selectSpChoice('rejected')">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input class="form-check-input mt-0" type="radio" name="spDecisionRadio" id="radioSpReject" value="rejected">
+                                            <label class="fw-bold text-secondary mb-0" for="radioSpReject">Tidak · Tolak Pengajuan SP</label>
+                                        </div>
+                                        <div class="text-secondary small mt-1">
+                                            Bukti pelanggaran belum mencukupi kriteria SP; alur pengajuan berhenti (Selesai) tanpa penerbitan surat.
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div>
-                            <label for="spDecisionNote" class="form-label small fw-semibold">Hasil Tinjauan &amp; Diskusi Internal [C]</label>
-                            <input type="text" class="form-control rounded-3" id="spDecisionNote"
-                                placeholder="Contoh: Bukti link Drive telah ditinjau bersama Kadiv terkait; disetujui lanjut penomoran oleh Staff HRD.">
-                        </div>
                     </div>
 
                     <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
-                        <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold">
+                        <button type="button" class="btn btn-outline-secondary rounded-3 px-3" id="modalSpBtnCancel" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold" id="modalSpBtnSubmit">
                             <i class="bi bi-check2-circle me-1"></i> Simpan Keputusan
                         </button>
                     </div>
@@ -943,41 +975,64 @@
     </div>
 
     <!-- =========================================================
-         MODAL 2: AJUKAN SP STAF HRD (ESKALASI KE KEPALA LEAP [A])
+         MODAL 2: AJUKAN SP STAF HRD & KADIV DIVISI LAIN
+         (Eskalasi langsung ke Kepala LEAP [A])
          ========================================================= -->
     <div class="modal fade" id="modalAjukanSpStafHrd" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4">
                 <div class="modal-header border-bottom px-4 py-3">
                     <div>
-                        <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold mb-1">Alur Khusus Anti Self-Approval &middot; Approver: Kepala LEAP [A]</span>
-                        <h5 class="modal-title fw-bold">Ajukan Surat Peringatan Staf HRD</h5>
+                        <span class="badge bg-warning-subtle text-warning-emphasis fw-semibold mb-1" id="modalAjukanSpBadge">
+                            Alur Khusus Anti Self-Approval &middot; Approver: Kepala LEAP [A]
+                        </span>
+                        <h5 class="modal-title fw-bold" id="modalAjukanSpTitle">Ajukan Surat Peringatan Staf HRD</h5>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
 
-                <form id="formAjukanSpStafHrd" onsubmit="submitStaffHrdSpProposal(event)">
+                <form id="formAjukanSpStafHrd" onsubmit="submitEscalatedSpProposal(event)">
                     <div class="modal-body px-4 py-3">
-                        <div class="alert alert-light border small text-secondary rounded-3 py-2 px-3 mb-3">
-                            <i class="bi bi-shield-lock-fill text-primary me-1"></i>
-                            Karena pengaju adalah <strong>Kadiv HRD [R]</strong> dan yang dikenai sanksi adalah bawahan langsung (<strong>Staf HRD</strong>), persetujuan akhir otomatis dialihkan kepada <strong>Kepala LEAP [A]</strong>.
+                        <!-- Pilih Tipe Subjek SP: Staf HRD atau Kadiv Divisi Lain -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold mb-2">Subjek Surat Peringatan <span class="text-danger">*</span></label>
+                            <div class="row g-2">
+                                <div class="col-12 col-md-6">
+                                    <div class="target-option selected-target-hrd h-100" id="optTargetHrd" onclick="selectSpTargetType('staff_hrd')">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input class="form-check-input mt-0" type="radio" name="spTargetType" id="radioTargetHrd" value="staff_hrd" checked
+                                                onchange="selectSpTargetType(this.value)">
+                                            <label class="fw-bold mb-0" style="color: #3730a3;" for="radioTargetHrd">
+                                                <i class="bi bi-people-fill me-1"></i>Staf HRD
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <div class="target-option h-100" id="optTargetKadiv" onclick="selectSpTargetType('kadiv_lain')">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input class="form-check-input mt-0" type="radio" name="spTargetType" id="radioTargetKadiv" value="kadiv_lain"
+                                                onchange="selectSpTargetType(this.value)">
+                                            <label class="fw-bold mb-0" style="color: #6b21a8;" for="radioTargetKadiv">
+                                                <i class="bi bi-person-badge-fill me-1"></i>Kadiv Divisi Lain
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="row g-3">
-                            <div class="col-12 col-md-5">
-                                <label class="form-label small fw-semibold">Pilih Staf HRD <span class="text-danger">*</span></label>
-                                <select class="form-select rounded-3" id="hrdStaffSelect" onchange="syncHrdStaffEntity()" required>
-                                    <option value="Dewi Lestari|LEAP-2026-071|MIM">Dewi Lestari (LEAP-2026-071 · MIM)</option>
-                                    <option value="Siti Aminah|LEAP-2026-074|MIM">Siti Aminah (LEAP-2026-074 · MIM)</option>
-                                    <option value="Nadia Putri|LEAP-2026-079|MUM">Nadia Putri (LEAP-2026-079 · MUM)</option>
+                            <div class="col-12 col-md-7">
+                                <label class="form-label small fw-semibold" id="spTargetSelectLabel" for="hrdStaffSelect">
+                                    Pilih Staf HRD <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select rounded-3" id="hrdStaffSelect" required>
+                                    <!-- Diisi otomatis oleh selectSpTargetType() -->
                                 </select>
                             </div>
-                            <div class="col-6 col-md-3">
-                                <label class="form-label small fw-semibold">Entitas</label>
-                                <input type="text" class="form-control rounded-3 bg-light fw-bold" id="hrdStaffEntitas" value="MIM" readonly>
-                            </div>
-                            <div class="col-6 col-md-4">
-                                <label class="form-label small fw-semibold">Usulan Tingkat SP <span class="text-danger">*</span></label>
+                            <div class="col-12 col-md-5">
+                                <label class="form-label small fw-semibold" for="hrdStaffSpLevel">Usulan Tingkat SP <span class="text-danger">*</span></label>
                                 <select class="form-select rounded-3" id="hrdStaffSpLevel">
                                     <option value="SP 1">Surat Peringatan 1 (SP 1)</option>
                                     <option value="SP 2">Surat Peringatan 2 (SP 2)</option>
@@ -985,20 +1040,20 @@
                                 </select>
                             </div>
 
-                            <div class="col-12 col-md-6">
-                                <label class="form-label small fw-semibold">Link Bukti Google Drive <span class="text-danger">*</span></label>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold" for="hrdStaffDriveLink">Link Bukti Google Drive <span class="text-danger">*</span></label>
                                 <input type="url" class="form-control rounded-3" id="hrdStaffDriveLink"
                                     placeholder="https://drive.google.com/..." required>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label small fw-semibold">Kategori Pelanggaran Disiplin / Kinerja <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-semibold" for="hrdStaffSpKategori">Kategori Pelanggaran Disiplin / Kinerja <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control rounded-3" id="hrdStaffSpKategori"
                                     placeholder="Contoh: Keterlambatan rekap absensi bulanan atau skor evaluasi KPI di bawah target (< 3,0)" required>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label small fw-semibold">Alasan &amp; Kronologi Pelanggaran <span class="text-danger">*</span></label>
+                                <label class="form-label small fw-semibold" for="hrdStaffSpUraian">Alasan &amp; Kronologi Pelanggaran <span class="text-danger">*</span></label>
                                 <textarea class="form-control rounded-3" id="hrdStaffSpUraian" rows="3"
                                     placeholder="Tuliskan kronologi lengkap pelanggaran untuk ditinjau oleh Kepala LEAP..." required></textarea>
                             </div>
@@ -1043,7 +1098,7 @@
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label small fw-semibold">
+                                <label class="form-label small fw-semibold" for="hrdDiscussionInput">
                                     Masukan Kadiv HRD dalam Diskusi Internal <span class="badge bg-info-subtle text-info-emphasis">[C]</span> <span class="text-danger">*</span>
                                 </label>
                                 <textarea class="form-control rounded-3" id="hrdDiscussionInput" rows="2"
@@ -1063,7 +1118,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label small fw-semibold">Status Pemantauan / Hasil Keputusan</label>
+                            <label class="form-label small fw-semibold" for="evalSpNewStatus">Status Pemantauan / Hasil Keputusan</label>
                             <select class="form-select rounded-3" id="evalSpNewStatus">
                                 <option value="active">SP Berlaku &middot; Dalam Pemantauan Masa Aktif</option>
                                 <option value="disputed">Ditolak Karyawan &middot; Proses Diskusi Internal [C] &rarr; Kepala LEAP [A]</option>
@@ -1073,7 +1128,7 @@
                         </div>
 
                         <div>
-                            <label class="form-label small fw-semibold">Catatan Pemantauan / Histori Sistem <span class="text-danger">*</span></label>
+                            <label class="form-label small fw-semibold" for="evalSpNoteInput">Catatan Pemantauan / Histori Sistem <span class="text-danger">*</span></label>
                             <textarea class="form-control rounded-3" id="evalSpNoteInput" rows="2"
                                 placeholder="Tuliskan perkembangan kedisiplinan atau ringkasan hasil keputusan..." required></textarea>
                         </div>
@@ -1113,9 +1168,43 @@
     <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
 
     <script>
+        // Helper keamanan teks & URL saat merender input dinamis
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[ch]);
+        }
+
+        function getSafeDriveUrl(url) {
+            const trimmed = String(url ?? '').trim();
+            if (/^https?:\/\//i.test(trimmed)) return trimmed;
+            return '#';
+        }
+
+        // Daftar subjek SP eskalasi ke Kepala LEAP [A]
+        const HRD_STAFF_TARGETS = [
+            { nama: 'Dewi Lestari', leapId: 'LEAP-2026-071', jabatan: 'Staf HRD', divisi: 'HRD' },
+            { nama: 'Siti Aminah', leapId: 'LEAP-2026-074', jabatan: 'Staf HRD', divisi: 'HRD' },
+            { nama: 'Rina Marlina', leapId: 'LEAP-2026-079', jabatan: 'Staf HRD', divisi: 'HRD' }
+        ];
+
+        const KADIV_LAIN_TARGETS = [
+            { nama: 'Bima Sakti', leapId: 'LEAP-2026-012', jabatan: 'Kadiv Marketing', divisi: 'Marketing' },
+            { nama: 'Hendra Saputra', leapId: 'LEAP-2026-014', jabatan: 'Kadiv Akademik', divisi: 'Akademik' },
+            { nama: 'Ratna Dewi', leapId: 'LEAP-2026-016', jabatan: 'Kadiv Finance', divisi: 'Finance' },
+            { nama: 'Arif Budiman', leapId: 'LEAP-2026-018', jabatan: 'Kadiv IT', divisi: 'Divisi IT' }
+        ];
+
         // =========================================================
-        // 1. DATA PENGAJUAN SP DARI KADIV DIVISI LAIN (ALUR B-10)
-        //    Catatan B-10: Nomor surat baru diinput Staff HRD SETELAH Kadiv HRD ACC
+        // 1. DATA PENGAJUAN SP (TAB 1)
+        //    - Staf divisi lain: status 'pending' -> Approver Kadiv HRD [A]
+        //    - Staf HRD (targetRoleType: 'staff_hrd') & Kadiv Lain ('kadiv_lain'):
+        //      status 'waiting_leap' -> Pengaju Kadiv HRD [R], Approver Kepala LEAP [A]
+        //    Catatan B-10: Nomor surat baru diinput Staff HRD SETELAH approver ACC
         // =========================================================
         let spProposals = [
             {
@@ -1127,18 +1216,19 @@
                 avatarColor: '#9a3412',
                 jabatan: 'Field Admission Officer',
                 divisi: 'Marketing',
-                entitas: 'MUM',
                 tingkat: 'SP 2',
                 nomorSurat: '', // Belum ada nomor karena menunggu ACC Kadiv HRD -> Staff HRD
                 kategori: 'Keterlambatan Berulang & Pelanggaran SOP Laporan',
                 ringkasan: 'Terlambat hadir > 20 menit sebanyak 6 kali selama November 2026 saat masih dalam masa pemantauan SP 1.',
-                kronologi: 'Karyawan saat ini berstatus SP 1 aktif (terbit 10 Sep 2026). Berdasarkan rekap presensi November 2026 yang dilampirkan Kadiv Marketing, tercatat 6 kali keterlambatan tanpa izin dan keterlambatan input data prospek siswa di CRM MUM.',
+                kronologi: 'Karyawan saat ini berstatus SP 1 aktif (terbit 10 Sep 2026). Berdasarkan rekap presensi November 2026 yang dilampirkan Kadiv Marketing, tercatat 6 kali keterlambatan tanpa izin dan keterlambatan input data prospek siswa di CRM.',
                 riwayatSP: 'SP 1 Aktif (10 Sep 2026)',
                 pengaju: 'Bima Sakti (Kadiv Marketing)',
+                approver: 'Kadiv HRD [A]',
+                isEscalatedToLeap: false,
+                targetRoleType: 'staff_lain',
                 tanggalAjuan: '3 Des 2026',
                 driveLink: 'https://drive.google.com/drive/folders/bukti-sp-ferry-mum',
-                status: 'pending',
-                catatanHRD: ''
+                status: 'pending'
             },
             {
                 id: 'SP-REQ-01',
@@ -1149,7 +1239,6 @@
                 avatarColor: '#b91c1c',
                 jabatan: 'Part-time English Tutor',
                 divisi: 'Akademik',
-                entitas: 'MIM',
                 tingkat: 'SP 1',
                 nomorSurat: '019/HRD-SP1/MIM/XII/2026',
                 kategori: 'Ketidakhadiran Tanpa Pemberitahuan (Alpha)',
@@ -1157,10 +1246,12 @@
                 kronologi: 'Pada tanggal 24 Nov dan 1 Des 2026, karyawan tidak masuk mengajar kelas reguler tanpa pemberitahuan minimal H-1 sehingga kelas harus dialihkan mendadak. Sudah dilakukan teguran lisan oleh Kadiv Akademik pada 25 Nov 2026.',
                 riwayatSP: 'Belum pernah menerima SP sebelumnya',
                 pengaju: 'Hendra Saputra (Kadiv Akademik)',
+                approver: 'Kadiv HRD [A]',
+                isEscalatedToLeap: false,
+                targetRoleType: 'staff_lain',
                 tanggalAjuan: '2 Des 2026',
                 driveLink: 'https://drive.google.com/drive/folders/ba-kelas-raka-mim',
-                status: 'approved',
-                catatanHRD: 'Disetujui Kadiv HRD; nomor SP & kategori telah diinput oleh Staff HRD.'
+                status: 'approved'
             },
             {
                 id: 'SP-REQ-03',
@@ -1171,7 +1262,6 @@
                 avatarColor: '#475569',
                 jabatan: 'Admin Operasional',
                 divisi: 'Finance',
-                entitas: 'MUM',
                 tingkat: 'SP 1',
                 nomorSurat: '018/HRD-SP1/MUM/XI/2026',
                 kategori: 'Keterlambatan Input Bukti Kas Harian',
@@ -1179,15 +1269,17 @@
                 kronologi: 'Telah dilakukan pembinaan lisan oleh Kadiv Finance dan disepakati penerbitan SP 1 sebagai peringatan administratif.',
                 riwayatSP: 'Belum pernah menerima SP',
                 pengaju: 'Ratna Dewi (Kadiv Finance)',
+                approver: 'Kadiv HRD [A]',
+                isEscalatedToLeap: false,
+                targetRoleType: 'staff_lain',
                 tanggalAjuan: '20 Nov 2026',
                 driveLink: 'https://drive.google.com/drive/folders/log-audit-kas-mum',
-                status: 'approved',
-                catatanHRD: 'SP 1 resmi diterbitkan dan diterima karyawan.'
+                status: 'approved'
             }
         ];
 
         // =========================================================
-        // 2. DATA MONITORING SP AKTIF, PENOLAKAN KARYAWAN & RIWAYAT
+        // 2. DATA ARSIP SP AKTIF, PENOLAKAN KARYAWAN & RIWAYAT
         // =========================================================
         let activeSpRecords = [
             {
@@ -1195,7 +1287,6 @@
                 leapId: 'LEAP-2026-105',
                 nama: 'Ferry Kurniawan',
                 divisi: 'Marketing',
-                entitas: 'MUM',
                 tingkat: 'SP 1',
                 nomorSurat: '014/HRD-SP1/MUM/IX/2026',
                 alasanSingkat: 'Keterlambatan presensi & pelaporan harian',
@@ -1214,7 +1305,6 @@
                 leapId: 'LEAP-2026-119',
                 nama: 'Raka Pradipta',
                 divisi: 'Akademik',
-                entitas: 'MIM',
                 tingkat: 'SP 1',
                 nomorSurat: '019/HRD-SP1/MIM/XII/2026',
                 alasanSingkat: 'Ketidakhadiran mengajar tanpa konfirmasi',
@@ -1233,7 +1323,6 @@
                 leapId: 'LEAP-2026-083',
                 nama: 'Dedi Setiawan',
                 divisi: 'Divisi IT',
-                entitas: 'MIM',
                 tingkat: 'SP 2',
                 nomorSurat: '011/HRD-SP2/MIM/VIII/2026',
                 alasanSingkat: 'Kelalaian backup rutin server lab',
@@ -1252,7 +1341,6 @@
                 leapId: 'LEAP-2026-077',
                 nama: 'Nadia Putri',
                 divisi: 'Akademik',
-                entitas: 'MIM',
                 tingkat: 'SP 1',
                 nomorSurat: '005/HRD-SP1/MIM/V/2026',
                 alasanSingkat: 'Keterlambatan pengumpulan nilai ujian',
@@ -1268,36 +1356,33 @@
             }
         ];
 
-        // Switcher Entitas Top Navbar
-        function switchEntity(event, entityCode, label) {
-            if (event) event.preventDefault();
-            document.getElementById('currentRoleLabel').textContent = label;
-
-            document.querySelectorAll('#entityMenu .dropdown-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            if (event && event.target) {
-                event.target.classList.add('active');
-            }
-
-            const filterEntitasEl = document.getElementById('globalEntitasFilter');
-            if (filterEntitasEl) {
-                filterEntitasEl.value = entityCode;
-                renderAllTables();
-            }
-        }
-
         // Update Ringkasan Stat Cards
         function updateSummaryKPI() {
             const pendingCount = spProposals.filter(p => p.status === 'pending').length;
+            const waitingLeapHrd = spProposals.filter(p => p.status === 'waiting_leap' && p.targetRoleType === 'staff_hrd').length;
+            const waitingLeapKadiv = spProposals.filter(p => p.status === 'waiting_leap' && p.targetRoleType === 'kadiv_lain').length;
+            const waitingLeapTotal = waitingLeapHrd + waitingLeapKadiv;
+
             const activeCount = activeSpRecords.filter(a => a.status === 'active').length;
             const disputedCount = activeSpRecords.filter(a => a.status === 'disputed').length;
             const resolvedCount = activeSpRecords.filter(a => a.status === 'resolved' || a.status === 'cancelled').length + 3;
 
             document.getElementById('countPendingSp').textContent = pendingCount;
-            document.getElementById('badgePendingSpTab').textContent = pendingCount;
+
+            const pendingSubEl = document.getElementById('countPendingSpSub');
+            if (waitingLeapHrd > 0 && waitingLeapKadiv > 0) {
+                pendingSubEl.innerHTML = `<i class="bi bi-shield-lock me-1"></i>+${waitingLeapHrd} Staf HRD &middot; +${waitingLeapKadiv} Kadiv Lain (Kepala LEAP)`;
+            } else if (waitingLeapKadiv > 0) {
+                pendingSubEl.innerHTML = `<i class="bi bi-shield-lock me-1"></i>+${waitingLeapKadiv} SP Kadiv Lain di Kepala LEAP`;
+            } else if (waitingLeapHrd > 0) {
+                pendingSubEl.innerHTML = `<i class="bi bi-shield-lock me-1"></i>+${waitingLeapHrd} SP Staf HRD di Kepala LEAP`;
+            } else {
+                pendingSubEl.innerHTML = `<i class="bi bi-hourglass-split me-1"></i>Pengajuan Kadiv Divisi Lain`;
+            }
+
+            document.getElementById('badgePendingSpTab').textContent = pendingCount + waitingLeapTotal;
             document.getElementById('countActiveSp').textContent = activeCount + disputedCount;
-            document.getElementById('badgeActiveSpTab').textContent = activeCount + disputedCount;
+            document.getElementById('badgeActiveSpTab').textContent = activeSpRecords.length;
             document.getElementById('countDisputedSp').textContent = disputedCount;
             document.getElementById('countResolvedSp').textContent = resolvedCount;
         }
@@ -1305,12 +1390,11 @@
         // Render Semua Tabel
         function renderAllTables() {
             const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
-            const entitas = document.getElementById('globalEntitasFilter').value;
             const divisi = document.getElementById('globalDivisiFilter').value;
             const level = document.getElementById('globalLevelFilter').value;
 
-            renderSpProposalTable(query, entitas, divisi, level);
-            renderSpActiveTable(query, entitas, divisi, level);
+            renderSpProposalTable(query, divisi, level);
+            renderSpActiveTable(query, divisi, level);
         }
 
         function getSpLevelBadge(level) {
@@ -1319,58 +1403,68 @@
             return '<span class="sp-level-badge sp-level-3">SP 3</span>';
         }
 
-        // Render Tab 1: Persetujuan & Penerbitan SP (Pengajuan dari Kadiv Divisi Lain)
-        function renderSpProposalTable(query, entitas, divisi, level) {
+        // Render Tab 1: Persetujuan & Penerbitan SP (Staf Divisi Lain + Eskalasi Staf HRD / Kadiv Lain)
+        function renderSpProposalTable(query, divisi, level) {
             const tbody = document.getElementById('spProposalTableBody');
             const filtered = spProposals.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
+                if (item.status !== 'pending' && item.status !== 'waiting_leap') return false;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
                 const matchLevel = level === 'ALL' || item.tingkat === level;
                 const matchQuery = !query ||
                     item.nama.toLowerCase().includes(query) ||
                     item.leapId.toLowerCase().includes(query) ||
                     (item.nomorSurat && item.nomorSurat.toLowerCase().includes(query));
-                return matchEntitas && matchDivisi && matchLevel && matchQuery;
+                return matchDivisi && matchLevel && matchQuery;
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada data pengajuan Surat Peringatan dari Kadiv Divisi Lain yang sesuai filter.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada data pengajuan Surat Peringatan yang sesuai filter.</td></tr>';
                 return;
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
+                const isWaitingLeap = item.status === 'waiting_leap' || item.isEscalatedToLeap;
+                const isKadivTarget = item.targetRoleType === 'kadiv_lain';
 
-                // Nomor surat baru muncul setelah disetujui & diinput Staff HRD (Alur B-10)
-                const numberHtml = item.nomorSurat
-                    ? `<span class="letter-no-box">${item.nomorSurat}</span>`
-                    : `<span class="waiting-no-badge"><i class="bi bi-hourglass-split"></i>Menunggu penomoran Staff HRD</span>`;
-
-                let statusBadge = '';
-                let btnHtml = '';
-
-                if (item.status === 'pending') {
-                    statusBadge = '<span class="status-pill status-pending"><i class="bi bi-clock-fill"></i>Menunggu Keputusan</span>';
-                    btnHtml = `<button class="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onclick="openSpDecisionModal('${item.id}')">Tinjau &amp; Putuskan</button>`;
-                } else if (item.status === 'approved') {
-                    statusBadge = '<span class="status-pill status-active-sp"><i class="bi bi-exclamation-circle-fill"></i>SP Diterbitkan</span>';
-                    btnHtml = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openSpDecisionModal('${item.id}')">Detail</button>`;
-                } else {
-                    statusBadge = '<span class="status-pill status-rejected"><i class="bi bi-x-circle-fill"></i>Ditolak</span>';
-                    btnHtml = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openSpDecisionModal('${item.id}')">Detail</button>`;
+                // Penanda tipe subjek khusus eskalasi Kepala LEAP
+                let subjectBadgeHtml = '';
+                if (isKadivTarget) {
+                    subjectBadgeHtml = `<span class="badge status-target-kadiv ms-1" style="font-size: 0.69rem;">Kadiv Divisi Lain</span>`;
+                } else if (item.targetRoleType === 'staff_hrd') {
+                    subjectBadgeHtml = `<span class="badge status-target-hrd ms-1" style="font-size: 0.69rem;">Staf HRD</span>`;
                 }
+
+                // Nomor surat baru muncul setelah disetujui oleh approver terkait
+                const numberHtml = item.nomorSurat
+                    ? `<span class="letter-no-box">${escapeHtml(item.nomorSurat)}</span>`
+                    : (isWaitingLeap
+                        ? `<span class="waiting-no-badge"><i class="bi bi-hourglass-split"></i>Menunggu ACC Kepala LEAP</span>`
+                        : `<span class="waiting-no-badge"><i class="bi bi-hourglass-split"></i>Menunggu penomoran Staff HRD</span>`);
+
+                const statusBadge = isWaitingLeap
+                    ? '<span class="status-pill status-waiting-leap"><i class="bi bi-shield-lock-fill"></i>Menunggu ACC Kepala LEAP</span>'
+                    : '<span class="status-pill status-pending"><i class="bi bi-clock-fill"></i>Menunggu Keputusan</span>';
+
+                // Kadiv HRD hanya bisa menilai staf divisi lain; SP Staf HRD & Kadiv Divisi Lain bersifat read-only
+                const btnHtml = isWaitingLeap
+                    ? `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3 fw-medium" onclick="openSpDecisionModal('${escapeHtml(item.id)}')"><i class="bi bi-eye me-1"></i>Lihat Detail</button>`
+                    : `<button class="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onclick="openSpDecisionModal('${escapeHtml(item.id)}')">Tinjau &amp; Putuskan</button>`;
+
+                const approverLine = isWaitingLeap
+                    ? `<div class="mt-1"><span class="badge bg-warning-subtle text-warning-emphasis fw-semibold">Approver: Kepala LEAP [A]</span></div>`
+                    : `<div class="mt-1"><span class="badge bg-primary-subtle text-primary fw-semibold">Approver: ${escapeHtml(item.approver || 'Kadiv HRD [A]')}</span></div>`;
 
                 return `
                     <tr>
                         <td>
                             <div class="d-flex align-items-center gap-3">
-                                <div class="emp-avatar" style="background-color: ${item.avatarBg}; color: ${item.avatarColor};">${item.inisial}</div>
+                                <div class="emp-avatar" style="background-color: ${item.avatarBg}; color: ${item.avatarColor};">${escapeHtml(item.inisial)}</div>
                                 <div>
-                                    <div class="fw-bold text-dark">${item.nama}</div>
-                                    <div class="small text-secondary">${item.leapId} &middot; ${item.jabatan}</div>
-                                    <div class="mt-1">${entityBadge} <span class="small text-secondary ms-1">${item.divisi}</span></div>
+                                    <div class="fw-bold text-dark d-flex flex-wrap align-items-center">
+                                        <span>${escapeHtml(item.nama)}</span>${subjectBadgeHtml}
+                                    </div>
+                                    <div class="small text-secondary">${escapeHtml(item.leapId)} &middot; ${escapeHtml(item.jabatan)}</div>
+                                    <div class="mt-1"><span class="small text-secondary">${escapeHtml(item.divisi)}</span></div>
                                 </div>
                             </div>
                         </td>
@@ -1379,12 +1473,13 @@
                             ${numberHtml}
                         </td>
                         <td style="max-width: 270px;">
-                            <div class="fw-semibold text-dark small">${item.kategori}</div>
-                            <div class="small text-secondary mt-1">${item.ringkasan}</div>
+                            <div class="fw-semibold text-dark small">${escapeHtml(item.kategori)}</div>
+                            <div class="small text-secondary mt-1">${escapeHtml(item.ringkasan)}</div>
                         </td>
                         <td>
-                            <div class="small fw-medium text-dark">${item.pengaju}</div>
-                            <div class="small text-secondary">${item.tanggalAjuan}</div>
+                            <div class="small fw-medium text-dark">${escapeHtml(item.pengaju)}</div>
+                            ${approverLine}
+                            <div class="small text-secondary mt-1">${escapeHtml(item.tanggalAjuan)}</div>
                         </td>
                         <td>${statusBadge}</td>
                         <td class="text-end">${btnHtml}</td>
@@ -1393,17 +1488,17 @@
             }).join('');
         }
 
-        // Render Tab 2: Monitoring SP Aktif & Riwayat
-        function renderSpActiveTable(query, entitas, divisi, level) {
+        // Render Tab 2: Arsip SP
+        function renderSpActiveTable(query, divisi, level) {
             const tbody = document.getElementById('spActiveTableBody');
             const filtered = activeSpRecords.filter(item => {
-                const matchEntitas = entitas === 'ALL' || item.entitas === entitas;
                 const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
                 const matchLevel = level === 'ALL' || item.tingkat === level;
                 const matchQuery = !query ||
                     item.nama.toLowerCase().includes(query) ||
+                    item.leapId.toLowerCase().includes(query) ||
                     item.nomorSurat.toLowerCase().includes(query);
-                return matchEntitas && matchDivisi && matchLevel && matchQuery;
+                return matchDivisi && matchLevel && matchQuery;
             });
 
             if (filtered.length === 0) {
@@ -1412,18 +1507,14 @@
             }
 
             tbody.innerHTML = filtered.map(item => {
-                const entityBadge = item.entitas === 'MIM'
-                    ? '<span class="badge-entity-mim">MIM</span>'
-                    : '<span class="badge-entity-mum">MUM</span>';
-
                 let statusBadge = '<span class="status-pill status-active-sp"><i class="bi bi-eye-fill"></i>Berlaku (Diterima)</span>';
                 let barColor = 'bg-danger';
-                let actionBtn = `<button class="btn btn-outline-primary btn-sm rounded-3 px-3" onclick="openSpEvaluationModal('${item.id}')">Evaluasi</button>`;
+                let actionBtn = `<button class="btn btn-outline-primary btn-sm rounded-3 px-3" onclick="openSpEvaluationModal('${escapeHtml(item.id)}')">Evaluasi</button>`;
 
                 if (item.status === 'disputed') {
                     statusBadge = '<span class="status-pill status-disputed"><i class="bi bi-chat-dots-fill"></i>Ditolak Karyawan (Diskusi [C])</span>';
                     barColor = 'bg-info';
-                    actionBtn = `<button class="btn btn-info text-white btn-sm rounded-3 px-3 fw-semibold" onclick="openSpEvaluationModal('${item.id}')">Diskusi Internal</button>`;
+                    actionBtn = `<button class="btn btn-info text-white btn-sm rounded-3 px-3 fw-semibold" onclick="openSpEvaluationModal('${escapeHtml(item.id)}')">Diskusi Internal</button>`;
                 } else if (item.status === 'resolved') {
                     statusBadge = '<span class="status-pill status-resolved"><i class="bi bi-check-circle-fill"></i>Kedaluwarsa / Selesai</span>';
                     barColor = 'bg-success';
@@ -1435,23 +1526,23 @@
                 return `
                     <tr>
                         <td>
-                            <div class="fw-bold text-dark">${item.nama}</div>
-                            <div class="small text-secondary">${item.leapId} &middot; ${item.divisi} ${entityBadge}</div>
+                            <div class="fw-bold text-dark">${escapeHtml(item.nama)}</div>
+                            <div class="small text-secondary">${escapeHtml(item.leapId)} &middot; ${escapeHtml(item.divisi)}</div>
                         </td>
                         <td>
                             <div class="mb-1">${getSpLevelBadge(item.tingkat)}</div>
-                            <span class="letter-no-box">${item.nomorSurat}</span>
-                            <div class="small text-secondary mt-1">${item.alasanSingkat}</div>
+                            <span class="letter-no-box">${escapeHtml(item.nomorSurat)}</span>
+                            <div class="small text-secondary mt-1">${escapeHtml(item.alasanSingkat)}</div>
                         </td>
                         <td>
-                            <div class="small fw-semibold text-dark">${item.mulai} &ndash; ${item.berakhir}</div>
-                            <div class="small text-primary fw-medium">${item.sisaHariText}</div>
+                            <div class="small fw-semibold text-dark">${escapeHtml(item.mulai)} &ndash; ${escapeHtml(item.berakhir)}</div>
+                            <div class="small text-primary fw-medium">${escapeHtml(item.sisaHariText)}</div>
                         </td>
                         <td style="min-width: 200px;">
                             <div class="progress mb-1" style="height: 7px;">
                                 <div class="progress-bar ${barColor}" style="width: ${item.progresPersen}%;"></div>
                             </div>
-                            <div class="small text-secondary">${item.catatanPantau}</div>
+                            <div class="small text-secondary">${escapeHtml(item.catatanPantau)}</div>
                         </td>
                         <td>${statusBadge}</td>
                         <td class="text-end">${actionBtn}</td>
@@ -1460,21 +1551,40 @@
             }).join('');
         }
 
-        // Buka Modal Keputusan SP (Alur B-10)
+        // Buka Modal Keputusan / Detail SP (Otomatis Read-Only untuk Staf HRD & Kadiv Divisi Lain)
         function openSpDecisionModal(spId) {
             const item = spProposals.find(p => p.id === spId);
             if (!item) return;
 
+            const isWaitingLeap = item.status === 'waiting_leap' || item.isEscalatedToLeap;
+            const isKadivTarget = item.targetRoleType === 'kadiv_lain';
+
             document.getElementById('activeSpProposalId').value = item.id;
             document.getElementById('modalSpCode').textContent = item.id;
-
-            const entityBadge = document.getElementById('modalSpEntity');
-            entityBadge.textContent = item.entitas;
-            entityBadge.className = item.entitas === 'MIM' ? 'badge-entity-mim' : 'badge-entity-mum';
 
             const lvlBadge = document.getElementById('modalSpLevelBadge');
             lvlBadge.textContent = item.tingkat;
             lvlBadge.className = 'sp-level-badge ' + (item.tingkat === 'SP 1' ? 'sp-level-1' : (item.tingkat === 'SP 2' ? 'sp-level-2' : 'sp-level-3'));
+
+            const targetTypeBadge = document.getElementById('modalSpTargetTypeBadge');
+            if (isKadivTarget) {
+                targetTypeBadge.textContent = 'Subjek: Kadiv Divisi Lain';
+                targetTypeBadge.className = 'badge status-target-kadiv fw-semibold';
+            } else if (item.targetRoleType === 'staff_hrd') {
+                targetTypeBadge.textContent = 'Subjek: Staf HRD';
+                targetTypeBadge.className = 'badge status-target-hrd fw-semibold';
+            } else {
+                targetTypeBadge.className = 'badge d-none';
+            }
+
+            const approverBadge = document.getElementById('modalSpApproverBadge');
+            if (isWaitingLeap) {
+                approverBadge.textContent = 'Approver: Kepala LEAP [A]';
+                approverBadge.className = 'badge bg-warning-subtle text-warning-emphasis fw-semibold';
+            } else {
+                approverBadge.textContent = `Approver: ${item.approver || 'Kadiv HRD [A]'}`;
+                approverBadge.className = 'badge bg-primary-subtle text-primary fw-semibold';
+            }
 
             document.getElementById('modalSpEmpName').textContent = `${item.nama} (${item.leapId})`;
             document.getElementById('modalSpDivRole').textContent = `${item.divisi} · ${item.jabatan}`;
@@ -1482,19 +1592,60 @@
 
             const numBox = document.getElementById('modalSpNumberStatusBox');
             if (item.nomorSurat) {
-                numBox.innerHTML = `<span class="letter-no-box">${item.nomorSurat}</span>`;
+                numBox.innerHTML = `<span class="letter-no-box">${escapeHtml(item.nomorSurat)}</span>`;
+            } else if (isWaitingLeap) {
+                numBox.innerHTML = `<span class="waiting-no-badge"><i class="bi bi-hourglass-split"></i>Menunggu ACC Kepala LEAP &rarr; Penomoran SP</span>`;
             } else {
                 numBox.innerHTML = `<span class="waiting-no-badge"><i class="bi bi-hourglass-split"></i>Menunggu ACC &rarr; Diinput Staff HRD [R]</span>`;
             }
 
-            document.getElementById('modalSpProposer').textContent = `Pengaju: ${item.pengaju}`;
+            document.getElementById('modalSpProposer').textContent = isWaitingLeap
+                ? `Pengaju Bukti: ${item.pengaju} · Eskalasi Kepala LEAP [A]`
+                : `Pengaju: ${item.pengaju}`;
+
+            document.getElementById('modalSpChronologyLabel').innerHTML = isWaitingLeap
+                ? (isKadivTarget
+                    ? '<i class="bi bi-file-earmark-text me-1 text-danger"></i>Alasan &amp; Kronologi Pelanggaran (Pengajuan Bukti Kadiv HRD [R] &mdash; Kadiv Divisi Lain)'
+                    : '<i class="bi bi-file-earmark-text me-1 text-danger"></i>Alasan &amp; Kronologi Pelanggaran (Pengajuan Bukti Kadiv HRD [R])')
+                : '<i class="bi bi-file-earmark-text me-1 text-danger"></i>Alasan &amp; Kronologi Pelanggaran (Pengajuan Kadiv)';
+
+            document.getElementById('modalSpCategory').textContent = item.kategori;
             document.getElementById('modalSpChronology').textContent = item.kronologi;
             document.getElementById('modalSpAttachment').textContent = item.driveLink;
-            document.getElementById('modalSpFinalLevel').value = item.tingkat;
-            document.getElementById('spDecisionNote').value = item.catatanHRD || '';
+            document.getElementById('modalSpDriveLinkBtn').href = getSafeDriveUrl(item.driveLink);
 
-            const defaultChoice = item.status === 'rejected' ? 'rejected' : 'approved';
-            selectSpChoice(defaultChoice);
+            const decisionControls = document.getElementById('spDecisionControlsSection');
+            const waitingLeapInfo = document.getElementById('spWaitingLeapInfoBox');
+            const waitingLeapTitle = document.getElementById('spWaitingLeapTitle');
+            const waitingLeapDesc = document.getElementById('spWaitingLeapDesc');
+            const btnCancel = document.getElementById('modalSpBtnCancel');
+            const btnSubmit = document.getElementById('modalSpBtnSubmit');
+
+            if (isWaitingLeap) {
+                // Mode pantau saja (anti self-approval & eskalasi rekan setara)
+                decisionControls.classList.add('d-none');
+                waitingLeapInfo.classList.remove('d-none');
+                waitingLeapInfo.classList.toggle('kadiv-theme', isKadivTarget);
+                waitingLeapTitle.innerHTML = isKadivTarget
+                    ? '<i class="bi bi-shield-lock-fill me-1"></i>Menunggu Persetujuan Akhir Kepala LEAP [A] (Mode Pantau &mdash; Kadiv Divisi Lain)'
+                    : '<i class="bi bi-shield-lock-fill me-1"></i>Menunggu Persetujuan Akhir Kepala LEAP [A] (Mode Pantau)';
+                waitingLeapDesc.innerHTML = isKadivTarget
+                    ? 'Karena subjek adalah <strong>Kadiv Divisi Lain</strong> (rekan setara / <em>peer</em>), <strong>Kadiv HRD</strong> hanya bertindak sebagai <strong>pengaju bukti [R]</strong> dan tidak memiliki tombol persetujuan. Keputusan akhir berada di tangan <strong>Kepala LEAP [A]</strong>. Setelah disetujui, surat diproses ke tahap penomoran oleh Staf HRD [R] dan diterbitkan ke portal Kadiv terkait untuk diterima atau disanggah.'
+                    : 'Karena subjek adalah <strong>Staf HRD</strong>, <strong>Kadiv HRD</strong> hanya bertindak sebagai <strong>pengaju bukti [R]</strong> dan tidak memiliki tombol persetujuan untuk mencegah konflik kepentingan (<em>anti self-approval</em>). Setelah disetujui oleh <strong>Kepala LEAP [A]</strong>, surat diproses ke tahap penomoran dan diterbitkan ke portal karyawan untuk diterima atau disanggah.';
+                btnSubmit.classList.add('d-none');
+                btnCancel.textContent = 'Tutup';
+            } else {
+                // Mode keputusan Kadiv HRD untuk staf divisi lain
+                decisionControls.classList.remove('d-none');
+                waitingLeapInfo.classList.add('d-none');
+                waitingLeapInfo.classList.remove('kadiv-theme');
+                btnSubmit.classList.remove('d-none');
+                btnCancel.textContent = 'Batal';
+                document.getElementById('modalSpFinalLevel').value = item.tingkat;
+                const defaultChoice = item.status === 'rejected' ? 'rejected' : 'approved';
+                selectSpChoice(defaultChoice);
+            }
+
             bootstrap.Modal.getOrCreateInstance(document.getElementById('modalKeputusanSP')).show();
         }
 
@@ -1514,21 +1665,22 @@
         function submitSpDecision(event) {
             event.preventDefault();
             const spId = document.getElementById('activeSpProposalId').value;
+            const item = spProposals.find(p => p.id === spId);
+
+            // Guard: Kadiv HRD tidak boleh menyetujui/menolak pengajuan eskalasi Kepala LEAP sendiri
+            if (!item || item.status !== 'pending' || item.isEscalatedToLeap) {
+                return;
+            }
+
             const choice = document.querySelector('input[name="spDecisionRadio"]:checked').value;
             const finalLevel = document.getElementById('modalSpFinalLevel').value;
             const validityPeriod = document.getElementById('modalSpValidityPeriod').value.trim();
-            const note = document.getElementById('spDecisionNote').value.trim();
-
-            const item = spProposals.find(p => p.id === spId);
-            if (!item) return;
 
             item.tingkat = finalLevel;
             item.status = choice;
-            item.catatanHRD = note;
-
             if (choice === 'approved') {
                 // Simulasi langkah lanjutan B-10: Staff HRD input nomor & kategori setelah Kadiv HRD ACC
-                const generatedLetterNo = item.nomorSurat || `020/HRD-${finalLevel.replace(' ', '')}/${item.entitas}/XII/2026`;
+                const generatedLetterNo = item.nomorSurat || `020/HRD-${finalLevel.replace(' ', '')}/XII/2026`;
                 item.nomorSurat = generatedLetterNo;
 
                 activeSpRecords.unshift({
@@ -1536,25 +1688,24 @@
                     leapId: item.leapId,
                     nama: item.nama,
                     divisi: item.divisi,
-                    entitas: item.entitas,
                     tingkat: finalLevel,
                     nomorSurat: generatedLetterNo,
                     alasanSingkat: item.kategori,
-                    mulai: '9 Des 2026',
-                    berakhir: '9 Jun 2027',
+                    mulai: '17 Des 2026',
+                    berakhir: '17 Jun 2027',
                     progresPersen: 5,
                     sisaHariText: 'Sisa 180 hari',
                     status: 'active',
                     alasanPenolakanKaryawan: '',
                     masukanDiskusiHRD: '',
                     beritaAcaraUploaded: false,
-                    catatanPantau: note || `Masa berlaku ${validityPeriod} ditetapkan Kadiv HRD.`
+                    catatanPantau: `Masa berlaku ${validityPeriod} ditetapkan Kadiv HRD.`
                 });
             }
 
             updateSummaryKPI();
             renderAllTables();
-            bootstrap.Modal.getInstance(document.getElementById('modalKeputusanSP')).hide();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalKeputusanSP')).hide();
 
             if (choice === 'approved') {
                 showToast(`Penerbitan ${finalLevel} untuk ${item.nama} disetujui. Staff HRD menomori (${item.nomorSurat}) & SP masuk daftar aktif.`, 'danger');
@@ -1564,50 +1715,120 @@
         }
 
         // =========================================================
-        // MODAL 2 HANDLERS: AJUKAN SP STAF HRD -> KEPALA LEAP [A]
+        // MODAL 2 HANDLERS: AJUKAN SP STAF HRD & KADIV DIVISI LAIN
+        // (Masuk Tab 1 berstatus waiting_leap, BUKAN aktif di Arsip SP)
         // =========================================================
-        function syncHrdStaffEntity() {
-            const val = document.getElementById('hrdStaffSelect').value;
-            const parts = val.split('|');
-            document.getElementById('hrdStaffEntitas').value = parts[2] || 'MIM';
+        function selectSpTargetType(targetType) {
+            const optHrd = document.getElementById('optTargetHrd');
+            const optKadiv = document.getElementById('optTargetKadiv');
+            const selectEl = document.getElementById('hrdStaffSelect');
+            const selectLabel = document.getElementById('spTargetSelectLabel');
+            const kategoriInput = document.getElementById('hrdStaffSpKategori');
+            const badgeEl = document.getElementById('modalAjukanSpBadge');
+            const titleEl = document.getElementById('modalAjukanSpTitle');
+
+            optHrd.classList.remove('selected-target-hrd');
+            optKadiv.classList.remove('selected-target-kadiv');
+
+            const isKadiv = targetType === 'kadiv_lain';
+            const list = isKadiv ? KADIV_LAIN_TARGETS : HRD_STAFF_TARGETS;
+
+            if (isKadiv) {
+                document.getElementById('radioTargetKadiv').checked = true;
+                optKadiv.classList.add('selected-target-kadiv');
+                badgeEl.textContent = 'Alur Khusus Peer / Kepala Divisi · Approver: Kepala LEAP [A]';
+                titleEl.textContent = 'Ajukan Surat Peringatan Kadiv Divisi Lain';
+                selectLabel.innerHTML = 'Pilih Kadiv Divisi Lain <span class="text-danger">*</span>';
+                kategoriInput.placeholder = 'Contoh: Kegagalan supervisi target divisi (< 3,0), kelalaian kepatuhan SOP, atau keterlambatan laporan manajemen';
+            } else {
+                document.getElementById('radioTargetHrd').checked = true;
+                optHrd.classList.add('selected-target-hrd');
+                badgeEl.textContent = 'Alur Khusus Anti Self-Approval · Approver: Kepala LEAP [A]';
+                titleEl.textContent = 'Ajukan Surat Peringatan Staf HRD';
+                selectLabel.innerHTML = 'Pilih Staf HRD <span class="text-danger">*</span>';
+                kategoriInput.placeholder = 'Contoh: Keterlambatan rekap absensi bulanan atau skor evaluasi KPI di bawah target (< 3,0)';
+            }
+
+            selectEl.innerHTML = list.map(person => {
+                const value = `${person.nama}|${person.leapId}|${person.jabatan}|${person.divisi}`;
+                const display = isKadiv
+                    ? `${person.nama} — ${person.jabatan} (${person.leapId})`
+                    : `${person.nama} (${person.leapId})`;
+                return `<option value="${escapeHtml(value)}">${escapeHtml(display)}</option>`;
+            }).join('');
         }
 
-        function submitStaffHrdSpProposal(event) {
+        function submitEscalatedSpProposal(event) {
             event.preventDefault();
-            const staffVal = document.getElementById('hrdStaffSelect').value.split('|');
-            const nama = staffVal[0];
-            const leapId = staffVal[1];
-            const entitas = staffVal[2];
-            const level = document.getElementById('hrdStaffSpLevel').value;
-            const kategori = document.getElementById('hrdStaffSpKategori').value.trim();
+            const targetType = document.querySelector('input[name="spTargetType"]:checked').value;
+            const isKadiv = targetType === 'kadiv_lain';
 
-            activeSpRecords.unshift({
-                id: 'SP-ACT-' + Date.now(),
+            const parts = document.getElementById('hrdStaffSelect').value.split('|');
+            const nama = parts[0];
+            const leapId = parts[1];
+            const jabatan = parts[2] || (isKadiv ? 'Kadiv Divisi Lain' : 'Staf HRD');
+            const divisi = parts[3] || 'HRD';
+
+            const level = document.getElementById('hrdStaffSpLevel').value;
+            const driveLink = document.getElementById('hrdStaffDriveLink').value.trim();
+            const kategori = document.getElementById('hrdStaffSpKategori').value.trim();
+            const uraian = document.getElementById('hrdStaffSpUraian').value.trim();
+
+            const inisial = nama.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
+            const existingSp = activeSpRecords.find(r => r.leapId === leapId && (r.status === 'active' || r.status === 'disputed'));
+            const riwayatSP = existingSp ? `${existingSp.tingkat} Aktif (${existingSp.mulai})` : 'Belum pernah menerima SP sebelumnya';
+
+            const seq = spProposals.filter(p => p.targetRoleType === targetType).length + 1;
+            const prefix = isKadiv ? 'SP-KDV' : 'SP-HRD';
+            const reqId = `${prefix}-${String(seq).padStart(2, '0')}`;
+            const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+            const ringkasan = uraian.length > 110 ? uraian.slice(0, 110) + '...' : uraian;
+
+            spProposals.unshift({
+                id: reqId,
                 leapId: leapId,
                 nama: nama,
-                divisi: 'HRD',
-                entitas: entitas,
+                inisial: inisial,
+                avatarBg: isKadiv ? '#f3e8ff' : '#e0e7ff',
+                avatarColor: isKadiv ? '#6b21a8' : '#3730a3',
+                jabatan: jabatan,
+                divisi: divisi,
                 tingkat: level,
-                nomorSurat: 'Menunggu ACC Kepala LEAP [A]',
-                alasanSingkat: kategori,
-                mulai: '9 Des 2026',
-                berakhir: 'Menunggu ACC',
-                progresPersen: 0,
-                sisaHariText: 'Eskalasi Kepala LEAP',
-                status: 'active',
-                alasanPenolakanKaryawan: '',
-                masukanDiskusiHRD: '',
-                beritaAcaraUploaded: false,
-                catatanPantau: `Diajukan Kadiv HRD [R] untuk Staf HRD · Menunggu persetujuan akhir Kepala LEAP [A].`
+                nomorSurat: '', // Belum terbit karena menunggu ACC Kepala LEAP [A]
+                kategori: kategori,
+                ringkasan: ringkasan,
+                kronologi: uraian,
+                riwayatSP: riwayatSP,
+                pengaju: 'Kadiv HRD [R]',
+                approver: 'Kepala LEAP [A]',
+                isEscalatedToLeap: true,
+                targetRoleType: targetType,
+                tanggalAjuan: todayStr,
+                driveLink: driveLink,
+                status: 'waiting_leap'
             });
 
-            bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-monitoring-sp-btn')).show();
+            // Pastikan filter tidak menyembunyikan baris yang baru diajukan
+            const divFilter = document.getElementById('globalDivisiFilter');
+            if (divFilter.value !== 'ALL' && divFilter.value !== divisi) {
+                divFilter.value = 'ALL';
+            }
+            const lvlFilter = document.getElementById('globalLevelFilter');
+            if (lvlFilter.value !== 'ALL' && lvlFilter.value !== level) {
+                lvlFilter.value = 'ALL';
+            }
+            document.getElementById('globalSearchInput').value = '';
+
+            bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-pengajuan-sp-btn')).show();
             updateSummaryKPI();
             renderAllTables();
+
             document.getElementById('formAjukanSpStafHrd').reset();
-            syncHrdStaffEntity();
-            bootstrap.Modal.getInstance(document.getElementById('modalAjukanSpStafHrd')).hide();
-            showToast(`Pengajuan ${level} untuk ${nama} (Staf HRD) berhasil diteruskan ke Kepala LEAP [A].`, 'success');
+            selectSpTargetType('staff_hrd');
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalAjukanSpStafHrd')).hide();
+
+            const roleLabel = isKadiv ? jabatan : 'Staf HRD';
+            showToast(`Pengajuan ${level} untuk ${nama} (${roleLabel}) diteruskan ke Kepala LEAP [A]. Belum aktif sampai disetujui.`, 'info');
         }
 
         // =========================================================
@@ -1675,7 +1896,7 @@
 
             updateSummaryKPI();
             renderAllTables();
-            bootstrap.Modal.getInstance(document.getElementById('modalEvaluasiSP')).hide();
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalEvaluasiSP')).hide();
             showToast(`Pembaruan SP milik ${rec.nama} berhasil disimpan.`, 'success');
         }
 
@@ -1701,6 +1922,7 @@
 
         // Inisialisasi awal
         window.addEventListener('DOMContentLoaded', () => {
+            selectSpTargetType('staff_hrd');
             updateSummaryKPI();
             renderAllTables();
         });

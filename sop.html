@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP &amp; Kebijakan - LEAP Surabaya</title>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+
+    <!-- OverlayScrollbars -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/styles/overlayscrollbars.min.css">
+
+    <!-- AdminLTE 4 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="sidebar-auto-collapse.css">
+
+    <style>
+        :root {
+            --lte-sidebar-width: 275px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f4f6f9;
+            color: #1e293b;
+        }
+
+        /* =========================================================
+           CUSTOM SIDEBAR STYLING (Konsisten dengan seluruh modul HRD)
+           ========================================================= */
+        .app-sidebar {
+            background-color: #343a40 !important;
+            border-right: none;
+            width: var(--lte-sidebar-width);
+        }
+
+        .app-sidebar .sidebar-brand {
+            height: 62px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0 1.25rem;
+        }
+
+        .app-sidebar .brand-link {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .app-sidebar .brand-text {
+            color: #ffffff;
+            font-size: 1.22rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        .sidebar-menu {
+            padding: 0.4rem 0.85rem 1.25rem;
+        }
+
+        .sidebar-menu .nav-header {
+            font-size: 0.71rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #9ca3af;
+            padding: 0.95rem 0.75rem 0.35rem;
+            margin-top: 0.1rem;
+        }
+
+        .sidebar-menu .nav-header:first-child {
+            padding-top: 0.55rem;
+        }
+
+        .sidebar-menu .nav-item {
+            margin-bottom: 0.2rem;
+        }
+
+        .sidebar-menu .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.56rem 0.85rem;
+            border-radius: 10px;
+            color: #d1d5db;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link .nav-icon {
+            font-size: 1.08rem;
+            width: 1.25rem;
+            text-align: center;
+            color: #9ca3af;
+            flex-shrink: 0;
+            transition: color 0.16s ease;
+        }
+
+        .sidebar-menu .nav-link p {
+            margin: 0;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: unset;
+        }
+
+        .sidebar-menu .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.07);
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link:hover .nav-icon {
+            color: #ffffff;
+        }
+
+        .sidebar-menu .nav-link.active {
+            background-color: #3f5bd8 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(63, 91, 216, 0.35);
+        }
+
+        .sidebar-menu .nav-link.active .nav-icon {
+            color: #ffffff !important;
+        }
+
+        /* =========================================================
+           TOP NAVBAR STYLING
+           ========================================================= */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+            height: 62px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        .avatar-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #0b66e4;
+            color: #ffffff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =========================================================
+           STAT CARDS & CONTENT CONTAINERS
+           ========================================================= */
+        .stat-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 14px;
+            padding: 1.15rem 1.25rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+        }
+
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .dash-card {
+            background-color: #ffffff;
+            border: 1px solid #edf2f7;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+
+        /* Main Module Tabs */
+        .module-tabs {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0 1.25rem;
+            gap: 0.5rem;
+        }
+
+        .module-tabs .nav-link {
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.92rem;
+            padding: 1rem 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: transparent;
+            white-space: nowrap;
+        }
+
+        .module-tabs .nav-link:hover {
+            color: #0f172a;
+        }
+
+        .module-tabs .nav-link.active {
+            color: #0b66e4;
+            border-bottom-color: #0b66e4;
+            background: transparent;
+        }
+
+        /* Table Styling */
+        .hr-table th {
+            font-size: 0.79rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #64748b;
+            background-color: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.85rem 1rem;
+            white-space: nowrap;
+        }
+
+        .hr-table td {
+            padding: 1rem;
+            vertical-align: middle;
+            font-size: 0.89rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .hr-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .hr-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Badges & Flow Pills */
+        .badge-flow-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: #eef2ff;
+            color: #3730a3;
+            padding: 0.18rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid #c7d2fe;
+        }
+
+        .badge-raci {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 0.16rem 0.45rem;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+        }
+
+
+
+
+        .doc-code-box {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 0.22rem 0.55rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            display: inline-block;
+        }
+
+        .status-pill {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 0.32rem 0.75rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-published {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-revision {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Decision Radio Cards in Modal */
+        .decision-option {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            height: 100%;
+        }
+
+        .decision-option:hover {
+            border-color: #94a3b8;
+            background-color: #f8fafc;
+        }
+
+        .decision-option.selected-approve {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+        }
+
+        .decision-option.selected-revision {
+            border-color: #dc2626;
+            background-color: #fef2f2;
+        }
+
+        .modal-dialog-scrollable .modal-content > form {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .modal-dialog-scrollable .modal-content > form > .modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+        }
+
+    </style>
+</head>
+
+<body class="layout-fixed sidebar-expand-lg sidebar-auto-collapse bg-body-tertiary">
+
+    <div class="app-wrapper">
+
+        <!-- =========================================================
+             TOP NAVBAR
+             ========================================================= -->
+        <nav class="app-header navbar navbar-expand bg-body">
+            <div class="container-fluid px-3">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" data-lte-toggle="sidebar" href="#" role="button">
+                            <i class="bi bi-list fs-5"></i>
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Right Navbar: Profile -->
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center gap-2 text-dark" href="#" data-bs-toggle="dropdown">
+                            <span class="avatar-circle">KH</span>
+                            <span class="fw-medium d-none d-sm-inline">Kadiv HRD</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profil Saya</a></li>
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-clock-history me-2"></i>Absensi Pribadi</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-box-arrow-right me-2"></i>Keluar</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- =========================================================
+             SIDEBAR KADIV HRD
+             ========================================================= -->
+        <aside class="app-sidebar shadow" data-bs-theme="dark">
+            <div class="sidebar-brand">
+                <a href="index.html" class="brand-link">
+                    <span class="brand-text">Leap Surabaya</span>
+                </a>
+            </div>
+
+            <div class="sidebar-wrapper">
+                <nav class="mt-1">
+                    <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" role="menu">
+
+                        <!-- KELOMPOK 1: HR MANAGEMENT -->
+                        <li class="nav-header">HR MANAGEMENT</li>
+                        <li class="nav-item">
+                            <a href="index.html" class="nav-link">
+                                <i class="nav-icon bi bi-grid-1x2"></i>
+                                <p>Dashboard</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 2: MANAJEMEN SDM -->
+                        <li class="nav-header">MANAJEMEN SDM</li>
+                        <li class="nav-item">
+                            <a href="budgetposisi.html" class="nav-link">
+                                <i class="nav-icon bi bi-clipboard-check"></i>
+                                <p>Permintaan Karyawan</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="seleksipelamar.html" class="nav-link">
+                                <i class="nav-icon bi bi-person-plus"></i>
+                                <p>Seleksi Pelamar</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="probation.html" class="nav-link">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>Probation &amp; Kontrak</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 3: OPERASIONAL HR -->
+                        <li class="nav-header">OPERASIONAL HR</li>
+                        <li class="nav-item">
+                            <a href="absenkalender.html" class="nav-link">
+                                <i class="nav-icon bi bi-clock"></i>
+                                <p>Absensi &amp; Kalender HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="perizinan.html" class="nav-link">
+                                <i class="nav-icon bi bi-calendar-check"></i>
+                                <p>Perizinan &amp; Lembur</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="kpi.html" class="nav-link">
+                                <i class="nav-icon bi bi-graph-up-arrow"></i>
+                                <p>KPI &amp; Kinerja</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sp.html" class="nav-link">
+                                <i class="nav-icon bi bi-exclamation-circle"></i>
+                                <p>Surat Peringatan</p>
+                            </a>
+                        </li>
+
+                        <!-- KELOMPOK 4: TALENTA & KEBIJAKAN -->
+                        <li class="nav-header">TALENTA &amp; KEBIJAKAN</li>
+                        <li class="nav-item">
+                            <a href="talentpool.html" class="nav-link">
+                                <i class="nav-icon bi bi-award"></i>
+                                <p>Pelatihan &amp; Talent Pool</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="resign.html" class="nav-link">
+                                <i class="nav-icon bi bi-box-arrow-right"></i>
+                                <p>Resign &amp; Offboarding</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="pengumuman.html" class="nav-link">
+                                <i class="nav-icon bi bi-megaphone"></i>
+                                <p>Pengumuman HR</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="sop.html" class="nav-link active">
+                                <i class="nav-icon bi bi-file-earmark-text"></i>
+                                <p>SOP &amp; Kebijakan</p>
+                            </a>
+                        </li>
+
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN CONTENT
+             ========================================================= -->
+        <main class="app-main">
+
+            <!-- Content Header -->
+            <div class="app-content-header pt-3 pb-2">
+                <div class="container-fluid px-3 px-lg-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                        <div>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <h2 class="fw-bold mb-0" style="font-size: 1.6rem; color: #0f172a;">SOP &amp; Kebijakan</h2>
+                                <span class="badge-flow-code">Modul C-11 &middot; Review SOP / Kebijakan</span>
+                            </div>
+                            <p class="text-secondary mb-0" style="font-size: 0.88rem;">
+                                Review dan keputusan dokumen SOP / Kebijakan dari Kadiv Divisi Lain.
+                            </p>
+                        </div>
+
+                        <nav aria-label="breadcrumb" class="ms-auto">
+                            <ol class="breadcrumb mb-0" style="font-size: 0.84rem;">
+                                <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Home</a></li>
+                                <li class="breadcrumb-item text-secondary">Talenta &amp; Kebijakan</li>
+                                <li class="breadcrumb-item active" aria-current="page">SOP &amp; Kebijakan</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Body -->
+            <div class="app-content pb-4">
+                <div class="container-fluid px-3 px-lg-4">
+
+                    <!-- Ringkasan SOP -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-12 col-md-6">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Menunggu Keputusan</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countSopPending">2</div>
+                                    <div class="text-primary small fw-medium mt-1">
+                                        <i class="bi bi-hourglass-split me-1"></i>Usulan SOP / Kebijakan
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #e0e7ff; color: #3730a3;">
+                                    <i class="bi bi-journal-check"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <div class="stat-card">
+                                <div>
+                                    <div class="text-secondary small fw-medium mb-1">Dikembalikan Revisi</div>
+                                    <div class="fs-3 fw-bold text-dark" id="countRevision">0</div>
+                                    <div class="text-danger small fw-medium mt-1">
+                                        <i class="bi bi-arrow-return-left me-1"></i>Kembali ke pengaju
+                                    </div>
+                                </div>
+                                <div class="stat-icon-box" style="background-color: #fee2e2; color: #b91c1c;">
+                                    <i class="bi bi-arrow-counterclockwise"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Daftar SOP -->
+                    <div class="dash-card">
+                        <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
+                            <div class="row g-2 align-items-center">
+                                <div class="col-12 col-md-4">
+                                    <div class="input-group input-group-sm">
+                                        <span class="input-group-text bg-white border-end-0 text-secondary">
+                                            <i class="bi bi-search"></i>
+                                        </span>
+                                        <input type="text" id="globalSearchInput" class="form-control border-start-0 ps-0"
+                                            placeholder="Cari kode dokumen, judul, pengaju, atau divisi..." oninput="renderAllTables()">
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-3">
+                                    <select id="globalPengajuFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
+                                        <option value="ALL">Semua Pengaju</option>
+                                        <option value="Kadiv Divisi Lain">Kadiv Divisi Lain</option>
+                                        <option value="PIC Divisi">PIC Divisi [R]</option>
+                                        <option value="Staf HRD">Staf HRD</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-2">
+                                    <select id="globalStatusFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
+                                        <option value="ALL">Status: Semua</option>
+                                        <option value="pending">Menunggu Keputusan</option>
+                                        <option value="published">Disahkan</option>
+                                        <option value="revision">Dikembalikan Revisi</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table hr-table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Nomor &amp; Judul Dokumen SOP</th>
+                                        <th>Pengaju &amp; Divisi</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Tindakan</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="sopDraftTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </main>
+
+        <!-- =========================================================
+             FOOTER
+             ========================================================= -->
+        <footer class="app-footer d-flex flex-wrap justify-content-between align-items-center px-4 py-3 bg-white border-top">
+            <div>
+                <strong>&copy; 2026 Leap Surabaya.</strong> <span class="text-secondary">All rights reserved.</span>
+            </div>
+            <div class="text-secondary small">
+                SOP &amp; Kebijakan (C-11)
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="modal fade" id="modalApprovalSOP" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="doc-code-box" id="mSopCode"></span>
+                            <span class="badge bg-primary-subtle text-primary">Dokumen SOP / Kebijakan</span>
+                        </div>
+                        <h5 class="modal-title fw-bold mt-1" id="mSopTitle"></h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="formApprovalSOP" onsubmit="submitSopDecision(event)">
+                    <input type="hidden" id="activeSopId">
+                    <div class="modal-body px-4 py-3">
+                        <div class="p-3 rounded-3 bg-light mb-3">
+                            <div class="text-secondary small">Pengaju Dokumen</div>
+                            <div class="fw-semibold text-dark mt-1" id="mSopAuthor"></div>
+                            <div class="text-secondary small mt-1" id="mSopAuthorRole"></div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mSopDriveLink" class="form-label small fw-semibold">Link Google Drive SOP dari Pengaju</label>
+                            <div class="input-group">
+                                <input type="url" class="form-control rounded-start-3" id="mSopDriveLink" readonly
+                                    aria-describedby="mSopDriveLinkHint">
+                                <a class="btn btn-outline-primary rounded-end-3 d-none" id="mSopDriveLinkPreview"
+                                    href="#" target="_blank" rel="noopener noreferrer">Buka SOP</a>
+                            </div>
+                            <div id="mSopDriveLinkHint" class="form-text">Tautan contoh yang dikirim oleh pengaju SOP.</div>
+                        </div>
+                        <h6 class="fw-bold mb-2">Keputusan Kadiv HRD</h6>
+                        <div class="row g-2 mb-3">
+                            <div class="col-12 col-md-6">
+                                <div class="decision-option selected-approve" id="optSopApprove" onclick="selectSopChoice('published')">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-check-input mt-0" type="radio" name="sopDecisionRadio" id="radioSopApprove" value="published" checked>
+                                        <label class="fw-bold text-success mb-0" for="radioSopApprove">Setujui SOP / Kebijakan</label>
+                                    </div>
+                                    <div class="text-secondary small mt-1">Dokumen disahkan setelah ditinjau.</div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="decision-option" id="optSopRevision" onclick="selectSopChoice('revision')">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input class="form-check-input mt-0" type="radio" name="sopDecisionRadio" id="radioSopRevision" value="revision">
+                                        <label class="fw-bold text-danger mb-0" for="radioSopRevision">Revisi — Kembalikan ke Pengaju</label>
+                                    </div>
+                                    <div class="text-secondary small mt-1">Dokumen dikembalikan kepada pengaju untuk diperbaiki.</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="sopGroupingWrapper" class="p-3 rounded-3 bg-light border mb-3">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                                <span class="fw-bold small text-uppercase"><i class="bi bi-people-fill text-primary me-1"></i>Penentuan Grouping / Target Audiens <span class="badge-raci">[A]</span></span>
+                                <span class="badge bg-primary-subtle text-primary">Wajib sebelum Publish [SISTEM]</span>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-12 col-md-6">
+                                    <label for="sopDivisionScope" class="form-label small fw-semibold">Divisi Sasaran</label>
+                                    <select class="form-select form-select-sm rounded-3" id="sopDivisionScope" onchange="toggleGroupingDetails('sop')">
+                                        <option value="ALL">Semua Divisi</option>
+                                        <option value="SELECTED">Divisi Tertentu</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-6">
+                                    <label for="sopGroupScope" class="form-label small fw-semibold">Cakupan Grouping Audiens</label>
+                                    <select class="form-select form-select-sm rounded-3" id="sopGroupScope" onchange="toggleGroupingDetails('sop')">
+                                        <option value="ALL">Semua Karyawan</option>
+                                        <option value="ROLE">Role Tertentu</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div id="sopDivisiChecks" class="d-none">
+                                <div class="small fw-semibold text-secondary mb-1">Pilih Divisi:</div>
+                                <div class="d-flex flex-wrap gap-3 bg-white p-2 rounded-3 border">
+                                    <div class="form-check mb-0"><input class="form-check-input sop-div-chk" type="checkbox" value="Akademik" id="sopDivAkd"><label class="form-check-label small" for="sopDivAkd">Akademik</label></div>
+                                    <div class="form-check mb-0"><input class="form-check-input sop-div-chk" type="checkbox" value="Divisi IT" id="sopDivIt"><label class="form-check-label small" for="sopDivIt">Divisi IT</label></div>
+                                    <div class="form-check mb-0"><input class="form-check-input sop-div-chk" type="checkbox" value="Finance" id="sopDivFin"><label class="form-check-label small" for="sopDivFin">Finance</label></div>
+                                    <div class="form-check mb-0"><input class="form-check-input sop-div-chk" type="checkbox" value="Marketing" id="sopDivMkt"><label class="form-check-label small" for="sopDivMkt">Marketing</label></div>
+                                    <div class="form-check mb-0"><input class="form-check-input sop-div-chk" type="checkbox" value="HRD" id="sopDivHrd"><label class="form-check-label small" for="sopDivHrd">HRD</label></div>
+                                </div>
+                            </div>
+                            <div id="sopRoleChecks" class="d-none">
+                                <div class="small fw-semibold text-secondary mb-1">Pilih Role:</div>
+                                <div class="d-flex flex-wrap gap-3 bg-white p-2 rounded-3 border">
+                                    <div class="form-check mb-0"><input class="form-check-input sop-role-chk" type="checkbox" value="Kadiv Divisi" id="sopRoleKadiv"><label class="form-check-label small" for="sopRoleKadiv">Kadiv Divisi</label></div>
+                                    <div class="form-check mb-0"><input class="form-check-input sop-role-chk" type="checkbox" value="PIC Divisi" id="sopRolePic"><label class="form-check-label small" for="sopRolePic">PIC Divisi</label></div>
+                                    <div class="form-check mb-0"><input class="form-check-input sop-role-chk" type="checkbox" value="Staf / Instruktur" id="sopRoleStaf"><label class="form-check-label small" for="sopRoleStaf">Staf / Instruktur</label></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="sopRevisionNoteWrapper" class="d-none">
+                            <label for="mSopNote" class="form-label small fw-semibold">Catatan Revisi</label>
+                            <textarea class="form-control rounded-3" id="mSopNote" rows="3" placeholder="Tuliskan catatan revisi untuk pengaju SOP..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
+                        <button type="button" class="btn btn-outline-secondary rounded-3 px-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary rounded-3 px-4 fw-semibold">
+                            <i class="bi bi-check2-circle me-1"></i> Simpan Keputusan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- =========================================================
+         TOAST NOTIFICATION CONTAINER
+         ========================================================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+        <div id="actionToast" class="toast align-items-center text-bg-dark border-0 rounded-3 shadow-lg" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill text-success fs-5" id="toastIcon"></i>
+                    <span id="toastMessage">Perubahan berhasil disimpan.</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LIBRARIES -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="notifications.js?v=2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.17.1/browser/overlayscrollbars.browser.es6.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.10.4/dist/js/adminlte.min.js"></script>
+
+    <script>
+        const sopDrafts = [
+            {
+                id: 'SOP-01',
+                kode: 'SOP-AKD-004',
+                judul: 'SOP Penanganan Kelas Pengganti & Absensi Siswa Kelas Intensif',
+                pengaju: 'Hendra Saputra (Kadiv Akademik)',
+                rolePengaju: 'Kadiv Divisi Lain',
+                divisiPengaju: 'Akademik',
+                tglAjuan: '3 Des 2026',
+                driveLink: 'https://drive.google.com/file/d/1SOPAKD004DUMMY/view',
+                grouping: { divisionScope: 'ALL', scope: 'ALL', divisions: [], roles: [] },
+                status: 'pending',
+                catatanHRD: ''
+            },
+            {
+                id: 'SOP-02',
+                kode: 'SOP-IT-003',
+                judul: 'Kebijakan Keamanan Akun Leap, Akses Server & Serah Terima Perangkat',
+                pengaju: 'Dimas Pratama (PIC Divisi IT)',
+                rolePengaju: 'PIC Divisi',
+                divisiPengaju: 'Divisi IT',
+                tglAjuan: '4 Des 2026',
+                driveLink: 'https://drive.google.com/file/d/1SOPIT003DUMMY/view',
+                grouping: { divisionScope: 'ALL', scope: 'ALL', divisions: [], roles: [] },
+                status: 'pending',
+                catatanHRD: ''
+            },
+            {
+                id: 'SOP-03',
+                kode: 'SOP-HR-006',
+                judul: 'SOP Pengajuan Lembur & Konversi Tabungan Jam Kerja',
+                pengaju: 'Dewi Lestari (Staf HRD)',
+                rolePengaju: 'Staf HRD',
+                divisiPengaju: 'HRD',
+                tglAjuan: '28 Nov 2026',
+                driveLink: 'https://drive.google.com/file/d/1SOPHR006DUMMY/view',
+                grouping: { divisionScope: 'ALL', scope: 'ALL', divisions: [], roles: [] },
+                status: 'published',
+                catatanHRD: 'Disahkan.'
+            }
+        ];
+
+        function updateSummaryKPI() {
+            document.getElementById('countSopPending').textContent = sopDrafts.filter(item => item.status === 'pending').length;
+            document.getElementById('countRevision').textContent = sopDrafts.filter(item => item.status === 'revision').length;
+        }
+
+        function renderAllTables() {
+            const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
+            const pengaju = document.getElementById('globalPengajuFilter').value;
+            const status = document.getElementById('globalStatusFilter').value;
+            const tbody = document.getElementById('sopDraftTableBody');
+            const filtered = sopDrafts.filter(item => {
+                const matchPengaju = pengaju === 'ALL' || item.rolePengaju === pengaju;
+                const matchStatus = status === 'ALL' || item.status === status;
+                const matchQuery = !query ||
+                    item.judul.toLowerCase().includes(query) ||
+                    item.kode.toLowerCase().includes(query) ||
+                    item.pengaju.toLowerCase().includes(query) ||
+                    item.divisiPengaju.toLowerCase().includes(query);
+                return matchPengaju && matchStatus && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-secondary">Tidak ada usulan SOP / Kebijakan yang sesuai filter.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                let statusBadge;
+                let button;
+                if (item.status === 'pending') {
+                    statusBadge = '<span class="status-pill status-pending"><i class="bi bi-hourglass-split"></i>Menunggu Keputusan</span>';
+                    button = `<button class="btn btn-primary btn-sm rounded-3 px-3 fw-medium" onclick="openSopModal('${item.id}')">Tinjau &amp; Putuskan</button>`;
+                } else if (item.status === 'published') {
+                    statusBadge = '<span class="status-pill status-published"><i class="bi bi-patch-check-fill"></i>Disahkan</span>';
+                    button = `<button class="btn btn-outline-secondary btn-sm rounded-3 px-3" onclick="openSopModal('${item.id}')">Detail</button>`;
+                } else {
+                    statusBadge = '<span class="status-pill status-revision"><i class="bi bi-arrow-return-left"></i>Dikembalikan Revisi</span>';
+                    button = `<button class="btn btn-outline-danger btn-sm rounded-3 px-3" onclick="openSopModal('${item.id}')">Lihat Catatan</button>`;
+                }
+                const groupingInfo = item.status === 'published'
+                    ? `<div class="small text-secondary mt-1">Audiens: ${formatGrouping(item.grouping)}</div>`
+                    : '';
+
+                return `<tr>
+                    <td style="max-width: 360px;">
+                        <span class="doc-code-box mb-1">${item.kode}</span>
+                        <div class="fw-bold text-dark">${item.judul}</div>
+                        <div class="small text-secondary">Diajukan: ${item.tglAjuan}</div>
+                    </td>
+                    <td>
+                        <div class="fw-semibold text-dark small">${item.pengaju}</div>
+                        <div class="mt-1"><span class="small text-secondary">${item.divisiPengaju}</span></div>
+                    </td>
+                    <td>${statusBadge}${groupingInfo}</td>
+                    <td class="text-end">${button}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        function toggleGroupingDetails(prefix) {
+            const divisionScope = document.getElementById(`${prefix}DivisionScope`).value;
+            const audienceScope = document.getElementById(`${prefix}GroupScope`).value;
+            document.getElementById(`${prefix}DivisiChecks`).classList.toggle('d-none', divisionScope !== 'SELECTED');
+            document.getElementById(`${prefix}RoleChecks`).classList.toggle('d-none', audienceScope !== 'ROLE');
+        }
+
+        function applyGroupingToForm(prefix, grouping) {
+            const selected = grouping || { divisionScope: 'ALL', scope: 'ALL', divisions: [], roles: [] };
+            const divisionScope = selected.divisionScope || (selected.scope === 'DIVISI' ? 'SELECTED' : 'ALL');
+            document.getElementById(`${prefix}DivisionScope`).value = divisionScope;
+            document.getElementById(`${prefix}GroupScope`).value = selected.scope === 'ROLE' ? 'ROLE' : 'ALL';
+            document.querySelectorAll(`.${prefix}-div-chk`).forEach(input => {
+                input.checked = (selected.divisions || []).includes(input.value);
+            });
+            document.querySelectorAll(`.${prefix}-role-chk`).forEach(input => {
+                input.checked = (selected.roles || []).includes(input.value);
+            });
+            toggleGroupingDetails(prefix);
+        }
+
+        function readGroupingFromForm(prefix) {
+            return {
+                divisionScope: document.getElementById(`${prefix}DivisionScope`).value,
+                scope: document.getElementById(`${prefix}GroupScope`).value,
+                divisions: Array.from(document.querySelectorAll(`.${prefix}-div-chk:checked`)).map(input => input.value),
+                roles: Array.from(document.querySelectorAll(`.${prefix}-role-chk:checked`)).map(input => input.value)
+            };
+        }
+
+        function formatGrouping(grouping) {
+            if (!grouping) return 'Semua Karyawan';
+            const details = [];
+            if (grouping.divisionScope === 'SELECTED' || grouping.scope === 'DIVISI') {
+                details.push(`Divisi: ${(grouping.divisions || []).join(', ')}`);
+            }
+            if (grouping.scope === 'ROLE') {
+                details.push(`Role: ${(grouping.roles || []).join(', ')}`);
+            }
+            return details.length ? details.join(' · ') : 'Semua Karyawan';
+        }
+
+        function getGoogleDriveUrl(value) {
+            if (!value) return '';
+            try {
+                const url = new URL(value);
+                return url.protocol === 'https:' && url.hostname === 'drive.google.com' ? url.href : '';
+            } catch (error) {
+                return '';
+            }
+        }
+
+        function renderSopDriveLinkPreview() {
+            const input = document.getElementById('mSopDriveLink');
+            const preview = document.getElementById('mSopDriveLinkPreview');
+            const link = getGoogleDriveUrl(input.value.trim());
+            preview.classList.toggle('d-none', !link);
+            if (link) {
+                preview.href = link;
+            } else {
+                preview.removeAttribute('href');
+            }
+        }
+
+        function openSopModal(sopId) {
+            const item = sopDrafts.find(draft => draft.id === sopId);
+            if (!item) return;
+
+            document.getElementById('activeSopId').value = item.id;
+            document.getElementById('mSopCode').textContent = item.kode;
+            document.getElementById('mSopTitle').textContent = item.judul;
+            document.getElementById('mSopAuthor').textContent = item.pengaju;
+            document.getElementById('mSopAuthorRole').textContent = `${item.rolePengaju} · ${item.divisiPengaju}`;
+            document.getElementById('mSopDriveLink').value = item.driveLink || '';
+            renderSopDriveLinkPreview();
+            document.getElementById('mSopNote').value = item.catatanHRD || '';
+
+            applyGroupingToForm('sop', item.grouping);
+            selectSopChoice(item.status === 'revision' ? 'revision' : 'published');
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalApprovalSOP')).show();
+        }
+
+        function selectSopChoice(choice) {
+            const isRevision = choice === 'revision';
+            document.getElementById('optSopApprove').classList.toggle('selected-approve', !isRevision);
+            document.getElementById('optSopRevision').classList.toggle('selected-revision', isRevision);
+            document.getElementById('radioSopApprove').checked = !isRevision;
+            document.getElementById('radioSopRevision').checked = isRevision;
+            document.getElementById('sopGroupingWrapper').classList.toggle('d-none', isRevision);
+            document.getElementById('sopRevisionNoteWrapper').classList.toggle('d-none', !isRevision);
+            document.getElementById('mSopNote').required = isRevision;
+        }
+
+        function submitSopDecision(event) {
+            event.preventDefault();
+            const sopId = document.getElementById('activeSopId').value;
+            const choice = document.querySelector('input[name="sopDecisionRadio"]:checked').value;
+            const note = document.getElementById('mSopNote').value.trim();
+            const item = sopDrafts.find(draft => draft.id === sopId);
+            if (!item) return;
+
+            if (choice === 'published') {
+                const grouping = readGroupingFromForm('sop');
+                if (grouping.divisionScope === 'SELECTED' && grouping.divisions.length === 0) {
+                    showToast('Pilih setidaknya satu divisi untuk grouping.', 'danger');
+                    return;
+                }
+                if (grouping.scope === 'ROLE' && grouping.roles.length === 0) {
+                    showToast('Pilih setidaknya satu role untuk grouping.', 'danger');
+                    return;
+                }
+                item.grouping = grouping;
+            }
+
+            item.status = choice;
+            item.catatanHRD = choice === 'revision' ? note : '';
+            updateSummaryKPI();
+            renderAllTables();
+            bootstrap.Modal.getInstance(document.getElementById('modalApprovalSOP')).hide();
+
+            if (choice === 'revision') {
+                showToast(`Dokumen SOP "${item.judul}" dikembalikan kepada ${item.pengaju} untuk revisi.`, 'danger');
+            } else {
+                showToast(`Dokumen SOP "${item.judul}" disahkan.`, 'success');
+            }
+        }
+        // Toast Helper
+        function showToast(message, type) {
+            const toastEl = document.getElementById('actionToast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = 'fs-5 bi ';
+            if (type === 'success') {
+                toastIcon.className += 'bi-check-circle-fill text-success';
+            } else if (type === 'info') {
+                toastIcon.className += 'bi-info-circle-fill text-info';
+            } else {
+                toastIcon.className += 'bi-exclamation-circle-fill text-danger';
+            }
+
+            const toast = bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 4600 });
+            toast.show();
+        }
+
+        // Inisialisasi awal
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('mSopDriveLink').addEventListener('input', renderSopDriveLinkPreview);
+            updateSummaryKPI();
+            renderAllTables();
+        });
+    </script>
+
+</body>
+</html>
