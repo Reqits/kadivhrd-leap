@@ -503,7 +503,7 @@
                         <li class="nav-item">
                             <a href="absenkalender.html" class="nav-link">
                                 <i class="nav-icon bi bi-clock"></i>
-                                <p>Absensi &amp; Kalender HR</p>
+                                <p>Absensi</p>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -647,39 +647,6 @@
                             </li>
                         </ul>
 
-                        <!-- Global Filter Bar -->
-                        <div class="p-3 p-lg-4 border-bottom bg-light-subtle">
-                            <div class="row g-2 align-items-center">
-                                <div class="col-12 col-md-6">
-                                    <div class="input-group input-group-sm">
-                                        <span class="input-group-text bg-white border-end-0 text-secondary">
-                                            <i class="bi bi-search"></i>
-                                        </span>
-                                        <input type="text" id="globalSearchInput" class="form-control border-start-0 ps-0"
-                                            placeholder="Cari nama karyawan, LEAP ID, divisi, atau nomor SK..." oninput="renderAllTables()">
-                                    </div>
-                                </div>
-                                <div class="col-6 col-md-3">
-                                    <select id="globalDivisiFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
-                                        <option value="ALL">Divisi: Semua Divisi</option>
-                                        <option value="Divisi IT">Divisi IT</option>
-                                        <option value="Finance">Finance</option>
-                                        <option value="Marketing">Marketing</option>
-                                        <option value="Akademik">Akademik</option>
-                                        <option value="HRD">HRD</option>
-                                    </select>
-                                </div>
-                                <div class="col-12 col-md-3">
-                                    <select id="globalStatusFilter" class="form-select form-select-sm rounded-3" onchange="renderAllTables()">
-                                        <option value="ALL">Status: Semua</option>
-                                        <option value="pending">Menunggu Aksi</option>
-                                        <option value="done">Disetujui / Selesai</option>
-                                        <option value="revision">Dikembalikan ke B-12</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-
                         <!-- Tab Content -->
                         <div class="tab-content">
 
@@ -694,7 +661,6 @@
                                                 <th>Karyawan</th>
                                                 <th>Tanggal Last Day</th>
                                                 <th>Status Clearance B-12</th>
-                                                <th>Target Email &amp; Akses IT (PIC IT)</th>
                                                 <th>Status</th>
                                                 <th class="text-end">Tindakan</th>
                                             </tr>
@@ -801,12 +767,6 @@
                         <div class="mb-3">
                             <h6 class="fw-bold small text-uppercase text-secondary mb-2">Checklist Clearance Tahap 2 (Hasil Pemeriksaan Staf HRD)</h6>
                             <div class="d-flex flex-wrap gap-2 p-3 rounded-3 bg-light border" id="mItClearanceList"></div>
-                        </div>
-
-                        <!-- Target Email & Akses IT -->
-                        <div class="mb-3">
-                            <h6 class="fw-bold small text-uppercase text-secondary mb-1">Rincian Email &amp; Akses Sistem yang Akan Dicabut (PIC IT)</h6>
-                            <div class="endorse-box small text-dark" id="mItDetailBox"></div>
                         </div>
 
                         <hr class="my-3">
@@ -1024,7 +984,6 @@
                     laporan: true,
                     suratTugas: true
                 },
-                triggerItDetail: 'Nonaktifkan email nadia.permata@mum-leap.id, cabut akses Meta Business Suite, Google Drive Marketing & CMS Website setelah 15 Des 2026.',
                 status: 'pending',
                 catatanKeputusan: ''
             },
@@ -1046,7 +1005,6 @@
                     laporan: true,
                     suratTugas: true
                 },
-                triggerItDetail: 'Ganti nama email dimas.satrio@leapsurabaya.sch.id menjadi arsip-tax@leapsurabaya.sch.id, cabut akses DJP Online, Accurate & HRIS.',
                 status: 'pending',
                 catatanKeputusan: ''
             }
@@ -1106,36 +1064,21 @@
 
         // Render Semua Tabel
         function renderAllTables() {
-            const query = document.getElementById('globalSearchInput').value.toLowerCase().trim();
-            const divisi = document.getElementById('globalDivisiFilter').value;
-            const status = document.getElementById('globalStatusFilter').value;
-
-            renderTriggerItTable(query, divisi, status);
-            renderPengesahanSkTable(query, divisi, status);
+            renderTriggerItTable();
+            renderPengesahanSkTable();
         }
 
         // Render Tab 1: Persetujuan Trigger IT [A]
-        function renderTriggerItTable(query, divisi, status) {
+        function renderTriggerItTable() {
             const tbody = document.getElementById('triggerItTableBody');
-            const filtered = triggerItItems.filter(item => {
-                const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
-                const matchStatus = status === 'ALL' ||
-                    (status === 'pending' && item.status === 'pending') ||
-                    (status === 'done' && item.status === 'approved') ||
-                    (status === 'revision' && item.status === 'revision');
-                const matchQuery = !query ||
-                    item.nama.toLowerCase().includes(query) ||
-                    item.leapId.toLowerCase().includes(query) ||
-                    item.divisi.toLowerCase().includes(query);
-                return matchDivisi && matchStatus && matchQuery;
-            });
+            const items = triggerItItems;
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada antrean persetujuan Trigger IT yang sesuai filter.</td></tr>';
+            if (items.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="text-center py-4 text-secondary">Tidak ada antrean persetujuan Trigger IT.</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = filtered.map(item => {
+            tbody.innerHTML = items.map(item => {
                 let statusBadge = '';
                 let btnHtml = '';
 
@@ -1172,9 +1115,6 @@
                             </span>
                             <div class="small text-secondary mt-1">Aset GA, Seragam, ID, Utang Jam, Laporan &amp; ST</div>
                         </td>
-                        <td style="max-width: 280px;">
-                            <div class="small text-dark">${item.triggerItDetail}</div>
-                        </td>
                         <td>${statusBadge}</td>
                         <td class="text-end">${btnHtml}</td>
                     </tr>
@@ -1183,27 +1123,16 @@
         }
 
         // Render Tab 2: Pengesahan SK & Paklaring [A]
-        function renderPengesahanSkTable(query, divisi, status) {
+        function renderPengesahanSkTable() {
             const tbody = document.getElementById('pengesahanSkTableBody');
-            const filtered = skApprovalItems.filter(item => {
-                const matchDivisi = divisi === 'ALL' || item.divisi === divisi;
-                const matchStatus = status === 'ALL' ||
-                    (status === 'pending' && item.status === 'pending') ||
-                    (status === 'done' && item.status === 'approved') ||
-                    (status === 'revision' && item.status === 'revision');
-                const matchQuery = !query ||
-                    item.nama.toLowerCase().includes(query) ||
-                    item.leapId.toLowerCase().includes(query) ||
-                    item.skNumber.toLowerCase().includes(query);
-                return matchDivisi && matchStatus && matchQuery;
-            });
+            const items = skApprovalItems;
 
-            if (filtered.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada draf SK / Paklaring yang sesuai filter.</td></tr>';
+            if (items.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-secondary">Tidak ada draf SK / Paklaring.</td></tr>';
                 return;
             }
 
-            tbody.innerHTML = filtered.map(item => {
+            tbody.innerHTML = items.map(item => {
                 let statusBadge = '';
                 let btnHtml = '';
 
@@ -1274,7 +1203,6 @@
                 </span>`
             ).join('');
 
-            document.getElementById('mItDetailBox').textContent = item.triggerItDetail;
             document.getElementById('mItDecisionNote').value = item.catatanKeputusan || '';
 
             const defaultChoice = item.status === 'revision' ? 'revision' : 'approved';

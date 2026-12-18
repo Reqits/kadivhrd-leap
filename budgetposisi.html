@@ -562,7 +562,7 @@
                     <li class="nav-item">
                         <a href="absenkalender.html" class="nav-link">
                             <i class="nav-icon bi bi-clock"></i>
-                            <p>Absensi &amp; Kalender HR</p>
+                            <p>Absensi</p>
                         </a>
                     </li>
                     <li class="nav-item">
@@ -717,36 +717,10 @@
                             </ul>
                         </div>
 
-                        <div class="row g-2 align-items-end">
-                            <div class="col-12 col-sm-4 col-lg-3">
-                                <label class="filter-label" for="filterDivisi">DIVISI PENGAJU</label>
-                                <select class="form-select form-select-sm filter-control w-100"
-                                    id="filterDivisi" onchange="renderTable()">
-                                    <option value="ALL">Semua Divisi</option>
-                                    <option value="IT">IT</option>
-                                    <option value="Marketing">Marketing</option>
-                                    <option value="Akademik">Akademik</option>
-                                    <option value="Finance">Finance</option>
-                                    <option value="HRD">HRD</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12 col-sm-4 col-lg-3">
-                                <label class="filter-label" for="filterTipe">TIPE KERJA</label>
-                                <select class="form-select form-select-sm filter-control w-100"
-                                    id="filterTipe" onchange="renderTable()">
-                                    <option value="ALL">Semua Tipe Kerja</option>
-                                    <option value="Full time">Full time</option>
-                                    <option value="Part time">Part time</option>
-                                    <option value="Freelance">Freelance</option>
-                                </select>
-                            </div>
-
-                            <div class="col-12 col-lg-3 text-lg-end">
-                                <span class="text-secondary" style="font-size:.72rem;" id="tableCountInfo">
-                                    Memuat pengajuan...
-                                </span>
-                            </div>
+                        <div class="d-flex justify-content-end">
+                            <span class="text-secondary" style="font-size:.72rem;" id="tableCountInfo">
+                                Memuat pengajuan...
+                            </span>
                         </div>
                     </div>
 
@@ -755,7 +729,7 @@
                             <thead>
                                 <tr>
                                     <th>Posisi</th>
-                                    <th>Divisi &amp; Kadiv Pengaju</th>
+                                    <th>Divisi &amp; Pengaju</th>
                                     <th>Kuota &amp; Tipe Kerja</th>
                                     <th>Estimasi Budget</th>
                                     <th>Status Pengajuan</th>
@@ -1367,18 +1341,7 @@
     // =============================================================
 
     function renderTable() {
-        const division = $('filterDivisi').value;
-        const workType = $('filterTipe').value;
-
-        const filtered = budgetRequests.filter((request) => {
-            const matchesTab = visibleForTab(request);
-            const matchesDivision = division === 'ALL' || request.division === division;
-            const matchesWork = workType === 'ALL' || request.workType === workType;
-
-            return matchesTab &&
-                matchesDivision &&
-                matchesWork;
-        });
+        const filtered = budgetRequests.filter(visibleForTab);
 
         $('tableCountInfo').textContent =
             `Menampilkan ${filtered.length} dari ${budgetRequests.filter(visibleForTab).length} pengajuan`;
@@ -1388,7 +1351,7 @@
                 <tr>
                     <td colspan="6" class="table-empty">
                         <i class="bi bi-inbox fs-2 d-block mb-2"></i>
-                        Tidak ada pengajuan yang sesuai dengan filter.
+                        Tidak ada pengajuan pada status ini.
                     </td>
                 </tr>
             `;
